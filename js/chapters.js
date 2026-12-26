@@ -15,6 +15,20 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: null,
   },
+  {
+    id: "ch002", num: 2, title: "Letters in the Quiet", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch002-letters-in-the-quiet.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch001" },
+  },
+  {
+    id: "ch003", num: 3, title: "The Ultimatum", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch003-the-ultimatum.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch002" },
+  },
 ];
 
 function auChapterState() {
