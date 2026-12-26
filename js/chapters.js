@@ -1,0 +1,110 @@
+/* =====================================================================
+   Aurelune Journey: comic chapter reader.
+   Data-driven. To add a chapter, append to AU_CHAPTERS and drop the
+   page images under assets/comics/arcNN/.  Loaded before app.js.
+   Chapter fields:
+     id, num, title, arc, pages[] (image paths), text (optional narrative),
+     objective (optional), reward {gold,xp} (optional),
+     requires {level, chapter} (optional unlock rules)
+   ===================================================================== */
+const AU_CHAPTERS = [
+  {
+    id: "ch001", num: 1, title: "Never Enough", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch001-never-enough.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: null,
+  },
+];
+
+function auChapterState() {
+  if (!state.chapters || typeof state.chapters !== "object") state.chapters = { done: {}, last: null };
+  if (!state.chapters.done) state.chapters.done = {};
+  return state.chapters;
+}
+function auChapterIndex(id) { return AU_CHAPTERS.findIndex(c => c.id === id); }
+function auChapterLock(c) {
+  const r = c.requires; if (!r) return null;
+  if (r.level && state.player.level < r.level) return `Reach Level ${r.level}`;
+  if (r.chapter && !auChapterState().done[r.chapter]) {
+    const p = AU_CHAPTERS[auChapterIndex(r.chapter)];
+    return `Finish Chapter ${p ? String(p.num).padStart(3, "0") : "?"} first`;
+  }
+  return null;
+}
+function auChNum(c) { return `Chapter ${String(c.num).padStart(3, "0")}`; }
+
+function openChapters() { ui.chapters = { view: "list", id: null }; render(); }
+function closeChapters() { ui.chapters = null; render(); }
+function openChapter(id) {
+  const c = AU_CHAPTERS[auChapterIndex(id)];
+  if (!c || auChapterLock(c)) return;
+  ui.chapters = { view: "read", id };
+  auChapterState().last = id; save(); render();
+  setTimeout(() => { const el = document.getElementById("auReader"); if (el) el.scrollTop = 0; }, 0);
+}
+function chaptersBack() { ui.chapters = { view: "list", id: null }; render(); }
+function completeChapter(id) {
+  const cs = auChapterState(), c = AU_CHAPTERS[auChapterIndex(id)];
+  if (!c || cs.done[id] || auChapterLock(c)) return;
+  cs.done[id] = Date.now();
+  let msg = `${auChNum(c)} complete!`;
+  if (c.reward) {
+    const up = grantReward(c.reward.gold || 0, c.reward.xp || 0);
+    msg += ` +${c.reward.gold || 0}g, +${c.reward.xp || 0} XP${up ? " · Level up!" : ""}`;
+  }
+  save(); showToast(msg); render();
+}
+
+function chaptersCardHtml() {
+  const cs = auChapterState();
+  const done = AU_CHAPTERS.filter(c => cs.done[c.id]).length;
+  const next = AU_CHAPTERS.find(c => !cs.done[c.id] && !auChapterLock(c));
+  return card(`
+    <div style="padding:16px;display:flex;align-items:center;gap:12px">
+      <div style="width:42px;height:42px;border-radius:12px;background:${C.mageSoft};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:20px">🌙</span></div>
+      <div style="flex:1">
+        <p class="disp" style="font-weight:700;font-size:13px;margin:0">Aurelune Chapters</p>
+        <p style="font-size:11px;color:${C.inkSoft};margin:2px 0 0">${next ? `Next: ${auChNum(next)} · ${next.title}` : done ? "All available chapters read." : "No chapters yet."}</p>
+      </div>
+      <button data-act="openChapters" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;flex-shrink:0;background:${C.mageDeep};color:white">${done ? "Open" : "Read"}</button>
+    </div>`);
+}
+
+function renderChaptersModal() {
+  const v = ui.chapters; if (!v) return "";
+  const cs = auChapterState();
+  const shell = inner => `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
+    <div id="auReader" style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:94vh;overflow-y:auto">${inner}</div></div>`;
+  if (v.view === "list") {
+    const rows = AU_CHAPTERS.map(c => {
+      const lock = auChapterLock(c), isDone = !!cs.done[c.id];
+      return `<button ${lock ? "disabled" : `data-act="openChapter" data-arg="${c.id}"`} class="disp" style="width:100%;display:flex;align-items:center;gap:10px;padding:10px 12px;background:${C.creamDeep};border-radius:14px;margin-bottom:8px;text-align:left;opacity:${lock ? .55 : 1}">
+        <span style="font-size:20px">${lock ? "🔒" : isDone ? "✅" : "📜"}</span>
+        <span style="flex:1"><span style="display:block;font-size:10px;color:${C.inkSoft};font-weight:700">${c.arc} · ${auChNum(c)}</span><span style="display:block;font-weight:700;font-size:13px;color:${C.ink}">${c.title}</span>${lock ? `<span style="display:block;font-size:10.5px;color:${C.inkSoft}">${lock}</span>` : ""}</span>
+        <span style="color:${C.inkSoft};font-size:12px">${lock ? "" : isDone ? "Replay ▶" : "Read ▶"}</span></button>`;
+    }).join("") || `<p style="font-size:12px;color:${C.inkSoft}">No chapters yet.</p>`;
+    return shell(`<div style="padding:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">🌙 Aurelune Chapters</p><button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>${rows}</div>`);
+  }
+  const i = auChapterIndex(v.id), c = AU_CHAPTERS[i]; if (!c) return "";
+  const prev = AU_CHAPTERS[i - 1], next = AU_CHAPTERS[i + 1];
+  const isDone = !!cs.done[c.id];
+  const nav = (ch, label, arrow) => ch && !auChapterLock(ch)
+    ? `<button data-act="openChapter" data-arg="${ch.id}" class="disp" style="flex:1;padding:10px;border-radius:12px;font-size:11.5px;font-weight:700;background:${C.creamDeep};color:${C.ink}">${arrow(label)}</button>`
+    : `<span style="flex:1"></span>`;
+  return shell(`<div style="padding:14px 14px 18px">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <button data-act="chaptersBack" class="disp" style="font-size:11.5px;font-weight:700;color:${C.inkSoft}">◀ Chapters</button>
+      <button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>
+    <p style="font-size:10.5px;font-weight:700;color:${C.inkSoft};margin:0">${c.arc} · ${auChNum(c)}</p>
+    <p class="disp" style="font-weight:700;font-size:17px;margin:0 0 10px">${c.title}</p>
+    ${c.pages.map((p, n) => `<img src="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px" />`).join("")}
+    ${c.text ? `<p style="font-size:12.5px;line-height:1.55;margin:10px 0">${c.text}</p>` : ""}
+    ${c.objective ? `<div style="padding:10px 12px;border-radius:12px;background:${C.creamDeep};margin:10px 0;font-size:12px"><b>Objective:</b> ${c.objective}</div>` : ""}
+    ${isDone
+      ? `<p style="text-align:center;font-size:11.5px;color:${C.inkSoft};margin:10px 0">✅ Chapter complete</p>`
+      : `<button data-act="completeChapter" data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
+    <div style="display:flex;gap:8px">${nav(prev, prev && prev.title, t => `◀ ${t}`)}${nav(next, next && next.title, t => `${t} ▶`)}</div>
+  </div>`);
+}

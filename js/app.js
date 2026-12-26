@@ -1852,7 +1852,7 @@ function defaultState() {
     wilds: null,
     fishing: null,
     mealBuff: null, cookbook: {}, cooked: 0, soelPet: null,
-    habitHistory: {}, habitBoss: null, habitBossWins: 0, treasure: null, gentle: null, balancedPlate: null,
+    chapters: { done: {}, last: null }, habitHistory: {}, habitBoss: null, habitBossWins: 0, treasure: null, gentle: null, balancedPlate: null,
     tavernRankClaimed: 0, eventsClaimed: [], keepsakes: [], unlockedTitles: [], activeTitle: null,
     comeback: null,
     comebackBoostUntil: null,
@@ -5200,7 +5200,7 @@ const ACTIONS = { beginCall, castSpell, claimCall, visitLocation, craft, equip, 
   openBackup, closeBackup, copyBackup, restoreBackup, closeEncounter, toggleTheme, buyFromMimi, buyFromAisy,
   openCompanionQuest, closeCompanionQuest, companionQuestNext, ascend,
   visitLandmark, openZoneDetail, closeZoneDetail,
-  claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
+  openChapters, closeChapters, openChapter, chaptersBack, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
   pickupSideQuest, turninSideQuest,
   toggleReminder, startFocusMode, cancelFocusMode, claimFocusReward,
   exportSaveFile, triggerImportFile,
@@ -5781,7 +5781,7 @@ function renderHome() {
   return `<div style="display:flex;flex-direction:column;gap:16px">
     ${renderCampScene()}
     ${comebackCardHtml()}${quickStripHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${weeklyRecapCard}${eventCardHtml()}${heroStatsCardHtml()}${gentleCardHtml()}${treasureCardHtml()}${nudgeCardHtml()}${focusModeCard}
-    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
+    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
     ${rpgAccordion("well", "🍺", "Tavern & Wellness", "Meals, water, sleep, workouts, supplements", grp(tavernCard, wellnessCard, remindersCard, sleepCard, workoutCard), true)}
     ${rpgAccordion("home", "🏠", "Homestead Ledger", "Bills, notes, cycle, health, Soel's care", grp(billsCard, notebookCard, cyclesCard, sickCard, weighInCard, soelCareCard, prnCard), false)}
     ${rpgAccordion("sat", "🎒", "Satchel", "Materials & potions", satchelCard, false)}
@@ -8057,6 +8057,7 @@ function render() {
     ${ui.showSleepBackfill ? `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(74,59,50,.5)"><div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">📝 Backfill Sleep</p><button data-act="closeSleepBackfill"><span style="color:${C.inkSoft}">✖</span></button></div><p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">If you forgot to start the tracker, enter when you actually fell asleep and when you woke. This is added to your sleep history without changing your live tracker.</p><label style="font-size:10px;color:${C.inkSoft}">Sleep started</label><input id="sleepBackfillStart" type="datetime-local" style="width:100%;margin:4px 0 10px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><label style="font-size:10px;color:${C.inkSoft}">Wake time</label><input id="sleepBackfillEnd" type="datetime-local" style="width:100%;margin:4px 0 12px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><button data-act="saveSleepBackfill" class="disp" style="width:100%;padding:11px;border-radius:16px;font-weight:700;background:${C.mageDeep};color:white">Save Sleep Session</button></div></div>` : ""}
     ${renderAdventure2Modal()}
     ${renderPondModal()}
+    ${renderChaptersModal()}
     ${renderKitchenModal()}
     ${renderSoelModal()}
     ${renderNav()}
