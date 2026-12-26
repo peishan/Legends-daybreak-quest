@@ -36,6 +36,27 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch003" },
   },
+  {
+    id: "ch005", num: 5, title: "The Door Left Closed", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch005-the-door-left-closed.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch004" },
+  },
+  {
+    id: "ch006", num: 6, title: "The Man Behind the Letters", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch006-the-man-behind-the-letters.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch005" },
+  },
+  {
+    id: "ch007", num: 7, title: "A Seat by the Hearth", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch007-a-seat-by-the-hearth.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch006" },
+  },
 ];
 
 function auChapterState() {
