@@ -1,10 +1,10 @@
 {
-  "name": "Legends: Daybreak Quest",
-  "short_name": "Daybreak Quest",
+  "name": "Aurelune Journey",
+  "short_name": "Aurelune",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#FBF4E9",
-  "theme_color": "#8E6FB0",
+  "background_color": "#171B35",
+  "theme_color": "#171B35",
   "icons": [
     {
       "src": "icon-192.png",

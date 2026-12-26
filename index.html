@@ -3,21 +3,50 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no" />
-<title>Legends: Daybreak Quest</title>
+<title>Aurelune Journey</title>
 <link rel="manifest" href="manifest.json" />
-<meta name="theme-color" content="#8E6FB0" />
+<meta name="theme-color" content="#171B35" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-<meta name="apple-mobile-web-app-title" content="Daybreak Quest" />
+<meta name="apple-mobile-web-app-title" content="Aurelune Journey" />
 
 <link rel="stylesheet" href="css/daybreak.css?v=20261025-15.0" />
 <link rel="stylesheet" href="css/adventure.css?v=20261025-15.0" />
 <link rel="stylesheet" href="css/rpg.css?v=20261025-16.0" />
+<link rel="stylesheet" href="css/aurelune.css?v=20261226-17.0" />
 </head>
 <body>
+<div id="aurSplash" role="dialog" aria-label="Aurelune Journey">
+  <div class="au-art">
+    <img src="assets/ui/aurelune-splash.webp" alt="Aurelune Journey: San, Joel and Soel beneath a starlit sky" onerror="document.getElementById('aurSplash').classList.add('noart')" />
+    <div class="au-fallback"><b>Aurelune<br>Journey</b><i>From humble beginnings to the Dual Crown</i></div>
+  </div>
+  <div class="au-bar">
+    <div class="au-load" id="aurLoad"><span class="au-spin"></span>Loading…</div>
+    <button class="au-btn" id="aurGo" hidden></button>
+  </div>
+</div>
+<script>
+(function(){
+  var sp=document.getElementById('aurSplash');
+  var had=false; try{had=localStorage.getItem('legends-save')!==null;}catch(e){}
+  var seen=false; try{seen=sessionStorage.getItem('aurelune-splash-seen')==='1';}catch(e){}
+  if(seen){sp.style.display='none';}
+  window.__aureluneReady=function(){
+    var has=had;
+    var b=document.getElementById('aurGo');
+    document.getElementById('aurLoad').hidden=true;
+    b.textContent=has?'Continue Journey':'Begin Journey'; b.hidden=false;
+    b.onclick=function(){
+      try{sessionStorage.setItem('aurelune-splash-seen','1');}catch(e){}
+      sp.classList.add('gone'); setTimeout(function(){sp.style.display='none';},400);
+    };
+  };
+})();
+</script>
 <div id="app"></div>
 <div id="startupError" style="display:none;position:fixed;inset:0;z-index:999999;background:#211b24;color:#fff;padding:24px;font-family:system-ui,sans-serif;overflow:auto">
-  <h2 style="margin:0 0 12px">Daybreak could not start</h2>
+  <h2 style="margin:0 0 12px">Aurelune Journey could not start</h2>
   <p style="opacity:.85">This is a startup error, not a blank page. Your saved data has not been deleted.</p>
   <pre id="startupErrorText" style="white-space:pre-wrap;background:#120f14;padding:14px;border-radius:12px;font-size:12px"></pre>
   <button onclick="location.reload()" style="padding:12px 18px;border:0;border-radius:12px;font-weight:700">Reload</button>
@@ -41,5 +70,6 @@
 <script src="js/rpg4.js?v=20261025-16.3"></script>
 <script src="js/expansion.js?v=20261025-15.0"></script>
 <script src="js/app.js?v=20261025-15.0"></script>
+<script>if(window.__aureluneReady)window.__aureluneReady();</script>
 </body>
 </html>
