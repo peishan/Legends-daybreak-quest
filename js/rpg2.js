@@ -215,10 +215,22 @@ function rpg2SettingsHtml() {
 }
 
 /* ---------------- portraits for cards ---------------- */
+/* Painted portraits (assets/characters/portraits). Falls back to the drawn sprite if an image is missing. */
+const AU_PORTRAITS = { hero: "san", joel: "joel", aisyah: "aisyah", mezstorm: "mez", eliz: "eliz", senedra: "senedra", zaki: "zaki", soel: "soel" };
+function auFaceImg(id, mood) {
+  const f = AU_PORTRAITS[id]; if (!f) return "";
+  return `<img class="au-face" src="assets/characters/portraits/${f}-${mood || "neutral"}.webp" alt="" data-id="${id}" onerror="auFaceFallback(this)" draggable="false" />`;
+}
+function auFaceFallback(img) {
+  const id = img.dataset.id;
+  img.outerHTML = id === "hero" ? heroFaceSvg()
+    : `<svg viewBox="-17 -52 34 36" width="100%" height="100%" style="display:block">${charBody(id).replace(/<ellipse[^>]*rgba\(0,0,0,\.28\)[^>]*\/>/, "")}</svg>`;
+}
 function portraitHtml(m, px, unlocked) {
   const d = CHAR_DEFS[m.id];
-  const inner = (d && unlocked !== false)
+  const inner = (unlocked !== false && AU_PORTRAITS[m.id]) ? auFaceImg(m.id)
+    : (d && unlocked !== false)
     ? `<svg viewBox="-17 -52 34 36" width="100%" height="100%" style="display:block">${charBody(m.id).replace(/<ellipse[^>]*rgba\(0,0,0,\.28\)[^>]*\/>/, "")}</svg>`
     : `<span style="font-size:${Math.round(px * .5)}px">${unlocked === false ? "🔒" : m.icon}</span>`;
-  return `<div style="width:${px}px;height:${px}px;border-radius:50%;background:radial-gradient(circle at 35% 30%, ${m.color}66, ${m.color}22);border:2px solid ${m.color};box-shadow:0 0 0 2px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0">${inner}</div>`;
+  return `<div style="width:${px}px;height:${px}px;border-radius:50%;background:radial-gradient(circle at 35% 30%, ${m.color}66, ${m.color}22);border:2px solid ${m.color};box-shadow:0 0 0 2px rgba(0,0,0,.25), 0 2px 4px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;${unlocked === false ? "filter:grayscale(1) brightness(.7)" : ""}">${inner}</div>`;
 }

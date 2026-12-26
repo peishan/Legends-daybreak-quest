@@ -15,7 +15,7 @@ let C = LIGHT_THEME;
 const PARTY = [
   { id:"joel", name:"Joel", title:"The Steadfast", icon:"🛡️", color:C.mage, bio:"Your partner and shield. Never lets you fight alone.", passive:"+10% Max HP", unlockLv:1 },
   { id:"aisyah", name:"Aisyah", title:"Sisterblade", icon:"⚔️", color:C.sage, bio:"Your sister, sharp-eyed and sharper-tongued.", passive:"+20% Gold found", unlockLv:1 },
-  { id:"mezstorm", name:"Mezstorm", title:"Stormsinger", icon:"✨", color:C.pink, bio:"Your other sister. Turns chaos into a song.", passive:"+15% XP earned", unlockLv:3 },
+  { id:"mezstorm", name:"Mez", title:"Stormsinger", icon:"✨", color:C.pink, bio:"Your other sister. Turns chaos into a song.", passive:"+15% XP earned", unlockLv:3 },
   { id:"eliz", name:"Eliz", title:"Little Healer", icon:"❤️", color:C.pink, bio:"Your niece. Notices everything, says exactly what she means.", passive:"Slow HP regen each call", unlockLv:4 },
   { id:"senedra", name:"Senedra", title:"Swift Scout", icon:"⭐", color:C.gold, bio:"Your niece. Works fast under pressure, always has.", passive:"+chance of bonus material", unlockLv:6 },
   { id:"zaki", name:"Zaki", title:"Silver Tongue", icon:"🔨", color:C.mageDeep, bio:"Your nephew. Always got an idea, a hustle, or both.", passive:"+Attack power", unlockLv:8 },
@@ -513,10 +513,10 @@ const LOCATIONS = [
     "Aisyah's voice carries from a stall two rows down, haggling loudly.",
     "You pocket a few coins someone dropped near the fountain.",
   ]},
-  { id:"fountain", landmarks:[{id:"banner_wall",name:"The Banner Wall",icon:"🚩"}, {id:"mezstorms_perch",name:"Mezstorm's Perch",icon:"🎵"}], name:"Guildhall Fountain", icon:"🏛️", unlockLv:1, flavor:[
+  { id:"fountain", landmarks:[{id:"banner_wall",name:"The Banner Wall",icon:"🚩"}, {id:"mezstorms_perch",name:"Mez's Perch",icon:"🎵"}], name:"Guildhall Fountain", icon:"🏛️", unlockLv:1, flavor:[
     "Legends banners hang overhead, snapping gently in the wind.",
     "You toss a coin in. It doesn't come back, but you feel lighter.",
-    "Mezstorm is humming something new here. You linger to listen.",
+    "Mez is humming something new here. You linger to listen.",
   ]},
   { id:"lake", landmarks:[{id:"joels_dock",name:"Joel's Dock",icon:"⚓"}, {id:"starlit_shallows",name:"The Starlit Shallows",icon:"✨"}], name:"Moonlit Lake", icon:"🌊", unlockLv:1, flavor:[
     "The water is still enough to see the whole sky in it.",
@@ -553,9 +553,9 @@ const LOCATIONS = [
     "Zaki keeps insisting this canyon would make great content, if he ever brought his gear.",
     "Ember Shards litter the canyon floor like the fire simply gave up and left them.",
   ]},
-  { id:"archive", landmarks:[{id:"mez_writing_nook",name:"Mezstorm's Writing Nook",icon:"📝"}, {id:"unfinished_shelf",name:"The Unfinished Shelf",icon:"📚"}], name:"The Hollow Archive", icon:"📚", unlockLv:25, flavor:[
+  { id:"archive", landmarks:[{id:"mez_writing_nook",name:"Mez's Writing Nook",icon:"📝"}, {id:"unfinished_shelf",name:"The Unfinished Shelf",icon:"📚"}], name:"The Hollow Archive", icon:"📚", unlockLv:25, flavor:[
     "Shelves of unfinished books line the walls, none of them judgmental about it.",
-    "Mezstorm comes here to write when the guild hall gets too loud.",
+    "Mez comes here to write when the guild hall gets too loud.",
     "Something about the quiet here makes finishing things feel possible again.",
   ]},
   { id:"cliffs", landmarks:[{id:"aisyahs_ledge",name:"Aisyah's Ledge",icon:"🌬️"}, {id:"storm_edge",name:"The Storm Edge",icon:"⚡"}], name:"Stormwatch Cliffs", icon:"🌩️", unlockLv:30, flavor:[
@@ -588,9 +588,9 @@ const LOCATIONS = [
     "Joel says he likes it because nothing here demands to be finished. It just returns.",
     "You've noticed you keep returning too, some mornings without even deciding to.",
   ]},
-  { id:"clockwork", landmarks:[{id:"mez_rhythm_room",name:"Mezstorm's Rhythm Room",icon:"⚙️"}, {id:"gear_works",name:"The Gear Works",icon:"🔧"}], name:"The Clockwork Quarter", icon:"⚙️", unlockLv:60, flavor:[
+  { id:"clockwork", landmarks:[{id:"mez_rhythm_room",name:"Mez's Rhythm Room",icon:"⚙️"}, {id:"gear_works",name:"The Gear Works",icon:"🔧"}], name:"The Clockwork Quarter", icon:"⚙️", unlockLv:60, flavor:[
     "Gears turn everywhere here, none of them urgent, all of them steady.",
-    "Mezstorm writes to the rhythm of it, humming along without meaning to.",
+    "Mez writes to the rhythm of it, humming along without meaning to.",
     "It's less about hitting every beat perfectly and more about the beat just continuing.",
   ]},
   { id:"windrest", landmarks:[{id:"elizs_terrace",name:"Eliz's Top Terrace",icon:"🍃"}, {id:"quiet_steps",name:"The Quiet Steps",icon:"🪜"}], name:"Windrest Terraces", icon:"🍃", unlockLv:65, flavor:[
@@ -603,8 +603,8 @@ const LOCATIONS = [
     "Senedra says even she doesn't have a plan for what's out here. She seems to like it that way.",
     "It occurs to you that nothing here was ever going to have a final page. That was always kind of the point.",
   ]},
-  { id:"stormcorner", landmarks:[{id:"mez_sheet_pile",name:"Mezstorm's Sheet Pile",icon:"🎼"}, {id:"half_verse_nook",name:"The Half-Verse Nook",icon:"🎶"}], name:"Stormsinger's Corner", icon:"🎶", unlockLv:3, flavor:[
-    "Mezstorm's claimed this corner of the guild hall as hers, sheet music stacked in organized chaos.",
+  { id:"stormcorner", landmarks:[{id:"mez_sheet_pile",name:"Mez's Sheet Pile",icon:"🎼"}, {id:"half_verse_nook",name:"The Half-Verse Nook",icon:"🎶"}], name:"Stormsinger's Corner", icon:"🎶", unlockLv:3, flavor:[
+    "Mez's claimed this corner of the guild hall as hers, sheet music stacked in organized chaos.",
     "She hums half-finished melodies at you like they're inside jokes you're supposed to get.",
     "A verse catches in your head for the rest of the day. You don't mind.",
   ]},
@@ -652,7 +652,7 @@ const ENCOUNTER_CYCLE = ["Gathering Day", "Crafting Day", "Boss Day", "Guild Day
 const BIRTHDAYS = {
   "09-18": { name:"San", icon:"🎂", type:"birthday" },
   "10-08": { name:"Joel", icon:"🎂", type:"birthday" },
-  "10-06": { name:"Mezstorm", icon:"🎂", type:"birthday" },
+  "10-06": { name:"Mez", icon:"🎂", type:"birthday" },
   "12-21": { name:"Aisyah", icon:"🎂", type:"birthday" },
   "01-03": { name:"Eliz", icon:"🎂", type:"birthday" },
   "01-24": { name:"Senedra", icon:"🎂", type:"birthday" },
@@ -674,7 +674,7 @@ const BIRTHDAY_MOMENTS = [
     ], reward:{gold:30,xp:25} },
   { id:"bday_mezstorm", companionId:"mezstorm", month:10, day:6, title:"An Audience, Please", icon:"🎂",
     pages:[
-      "Mezstorm's birthday request is, as always, just \"an audience, please\" — and you deliver, dragging half the guild hall to hear whatever she's been working on.",
+      "Mez's birthday request is, as always, just \"an audience, please\" — and you deliver, dragging half the guild hall to hear whatever she's been working on.",
       "She plays like it's just practice. It is very clearly not just practice. Happy birthday, apparently, means something different when you're a musician.",
     ], reward:{gold:30,xp:25} },
   { id:"bday_aisyah", companionId:"aisyah", month:12, day:21, title:"The Day After", icon:"🎂",
@@ -1049,7 +1049,7 @@ const DAY_QUESTS = [
     type:"fetch", track:"visit:watchtower", goal:1,
     complete:"Soel curls up there, one slow blink of thanks.",
     reward:{gold:10,xp:10} },
-  { id:"dq_mez_song", title:"Mezstorm's Missing Verse", giver:"mezstorm", icon:"✨",
+  { id:"dq_mez_song", title:"Mez's Missing Verse", giver:"mezstorm", icon:"✨",
     intro:'"I need quiet to finish this verse. Rest today instead of grinding?"',
     type:"fetch", track:"restToday", goal:1,
     complete:"She hums the finished line back to you. It's about you, a little.",
@@ -1085,7 +1085,7 @@ const STORY_CHAPTERS = [
     ], reward:{gold:10,xp:10} },
   { id:"ch2", title:"Cracks in the Feed", icon:"📜", unlockLv:3,
     pages:[
-      "Mezstorm noticed it first — a hum under the market noise, low and constant, like something scrolling that never stops.",
+      "Mez noticed it first — a hum under the market noise, low and constant, like something scrolling that never stops.",
       "\"It's getting louder,\" she said. \"Not because it's stronger. Because we're listening for it now.\"",
       "That's the trick of a Scroll Wraith: it doesn't grow until you feed it. Every ignored Call is a scrap it gets to keep.",
       "You started answering more Calls that week — not because you had to, but because you finally understood what you were choosing between.",
@@ -1107,7 +1107,7 @@ const STORY_CHAPTERS = [
   { id:"ch5", title:"The Notification King's Shadow", icon:"👑", unlockLv:9,
     pages:[
       "Word reached the guild hall before you did: something crowned in badges was gathering strength near the old signal towers.",
-      "\"He feeds on the ping before the message,\" Mezstorm said. \"The dread of checking, more than what's actually there.\"",
+      "\"He feeds on the ping before the message,\" Mez said. \"The dread of checking, more than what's actually there.\"",
       "Joel offered to face him alongside you. Aisyah offered gold for information instead — hire it out, keep your energy for yourself.",
       "Both are good instincts. The guild's never been about doing it alone, but it's not about never trusting yourself either. What feels right, this time?",
     ], choice:{
@@ -1132,7 +1132,7 @@ const STORY_CHAPTERS = [
   { id:"ch8", title:"Daybreak", icon:"🌅", unlockLv:16,
     pages:[
       "There's no final wraith to slay. That was never really the shape of this story.",
-      "The guild hall looks the same as it always has — Joel by the door, Aisyah counting coin she'll spend by evening, Mezstorm humming something new, Soel claiming the warmest spot without asking.",
+      "The guild hall looks the same as it always has — Joel by the door, Aisyah counting coin she'll spend by evening, Mez humming something new, Soel claiming the warmest spot without asking.",
       "What's different is you. Quieter mornings. Fewer scrolls you didn't mean to fall into. A streak that means something because you kept choosing it, not because you had to.",
       "Daybreak was never a place you'd arrive at once and stay. It's just what it's called every time you answer the Call instead of the feed. Which, lately, is most days.",
     ], reward:{gold:40,xp:40} },
@@ -1153,9 +1153,9 @@ const STORY_CHAPTERS = [
   { id:"ch11", title:"The Hollow Archive's Quiet", icon:"📚", unlockLv:25,
     pages:[
       "Shelves of half-finished books line the Hollow Archive, and somehow none of them make you feel bad about your own unfinished things.",
-      "Mezstorm's here often, scribbling verses she'll abandon halfway. \"Not everything needs finishing,\" she says. \"Some things just need starting enough times.\"",
+      "Mez's here often, scribbling verses she'll abandon halfway. \"Not everything needs finishing,\" she says. \"Some things just need starting enough times.\"",
       "You browse a shelf of old guild records — decades of half-logged Calls, streaks broken and rebuilt, nothing that reads like failure so much as just... continuing.",
-      "You leave with one of Mezstorm's verses stuck in your head and the quiet certainty that unfinished isn't the same as unworthy.",
+      "You leave with one of Mez's verses stuck in your head and the quiet certainty that unfinished isn't the same as unworthy.",
     ], reward:{gold:28,xp:24} },
   { id:"ch12", title:"Leaning Into the Wind", icon:"🌩️", unlockLv:30,
     pages:[
@@ -1192,7 +1192,7 @@ const STORY_CHAPTERS = [
   { id:"ch16", title:"The Second Daybreak", icon:"🌅", unlockLv:50,
     pages:[
       "Daybreak Spire is the highest point on the whole map, built — the old records say — from nothing but every Call anyone in the guild ever answered.",
-      "The whole party's here when you reach the top: Joel, Aisyah, Mezstorm, Eliz, Senedra, Zaki, Soel curled smugly somewhere warm. Nobody looks surprised you made it.",
+      "The whole party's here when you reach the top: Joel, Aisyah, Mez, Eliz, Senedra, Zaki, Soel curled smugly somewhere warm. Nobody looks surprised you made it.",
       "You'd think there'd be more ceremony to it. There isn't. Just familiar faces, ordinary light, and the quiet, solid feeling of having kept showing up.",
       "Turns out Daybreak was never a single sunrise. It's just what it's called, every time. This one included.",
     ], reward:{gold:60,xp:60} },
@@ -1206,7 +1206,7 @@ const STORY_CHAPTERS = [
   { id:"ch18", title:"Steady Gears", icon:"⚙️", unlockLv:60,
     pages:[
       "The Clockwork Quarter runs on nothing but rhythm — no single gear matters more than the turning itself.",
-      "Mezstorm's found a new verse here, one that doesn't resolve so much as loop, comfortably, on purpose.",
+      "Mez's found a new verse here, one that doesn't resolve so much as loop, comfortably, on purpose.",
       "You realize most of what's carried you this far wasn't any one big moment. It was just the turning. Day after day, gear after gear.",
       "Nobody throws a parade for consistency. But here, in the Quarter, it's the only thing anyone's actually celebrating.",
     ], reward:{gold:75,xp:70} },
@@ -1226,7 +1226,7 @@ const STORY_CHAPTERS = [
     ], reward:{gold:120,xp:120} },
   { id:"ch21", title:"Half-Finished Melodies", icon:"🎶", unlockLv:3,
     pages:[
-      "Mezstorm's corner of the guild hall looks like chaos until you realize every scrap of paper is numbered, in order, by a system only she understands.",
+      "Mez's corner of the guild hall looks like chaos until you realize every scrap of paper is numbered, in order, by a system only she understands.",
       "\"Most of these never get finished,\" she admits, not sounding bothered by it. \"Some songs are just for the writing, not the performing.\"",
       "You ask if that ever feels like a waste. She looks genuinely confused by the question. \"It's practice. Practice isn't wasted, it's just quiet.\"",
       "You think about that walking back — how much of what you do here isn't a finished song either. Just practice. Just quiet, useful practice.",
@@ -1268,7 +1268,7 @@ const STORY_CHAPTERS = [
     ], reward:{gold:40,xp:36} },
   { id:"ch27", title:"Three Houses, One Family", icon:"🏠", unlockLv:10,
     pages:[
-      "It comes up sideways, the way these things always do — Mezstorm mentions, half-joking, that she's the only one of the three of you still \"unclaimed,\" and Aisyah nearly chokes on her tea defending herself. San's got her steady thing in Joel. Aisyah's got a husband of her own, even if he's currently a very long way from here. Growing up, none of you even shared the same house at the same time — three sisters, three different roofs, spaced out by years and, later, by an ocean or two.",
+      "It comes up sideways, the way these things always do — Mez mentions, half-joking, that she's the only one of the three of you still \"unclaimed,\" and Aisyah nearly chokes on her tea defending herself. San's got her steady thing in Joel. Aisyah's got a husband of her own, even if he's currently a very long way from here. Growing up, none of you even shared the same house at the same time — three sisters, three different roofs, spaced out by years and, later, by an ocean or two.",
       "\"Do you miss him?\" San asks Aisyah later, quieter, meaning it. Aisyah considers the question like she's actually going to answer it honestly instead of deflecting. \"Every day,\" she admits. \"But we make it work. Guess it runs in the family — Mom and Dad still haven't lived in the same house in years, and they're still just as married as ever.\" She says it like a fact, not a complaint. You're starting to think that might be exactly the point.",
     ], reward:{gold:35,xp:30} },
 ];
@@ -1285,12 +1285,12 @@ const STRONGHOLD_STAGES = [
     pages:[
       "A traveling mage arrives at the tower's door, unimpressed, insisting the tower was promised to her guild years ago.",
       "She's not wrong, exactly. The paperwork is real. It's just also thirty years old and nobody's touched it since.",
-      "Joel offers to handle it quietly — guild contacts, a fair settlement. Mezstorm just wants to duel her for it, mostly for the drama.",
+      "Joel offers to handle it quietly — guild contacts, a fair settlement. Mez just wants to duel her for it, mostly for the drama.",
       "Either way, the tower's future gets decided today.",
     ], choice:{
       options:[
         { label:"Let Joel negotiate a settlement", effect:{gold:60,xp:20}, result:"Joel handles it in an afternoon, calm as ever. The rival mage leaves with coin and no hard feelings." },
-        { label:"Let Mezstorm duel for it", effect:{gold:20,xp:60}, result:"Mezstorm wins in three moves, mostly on style. The rival mage leaves impressed despite herself." },
+        { label:"Let Mez duel for it", effect:{gold:20,xp:60}, result:"Mez wins in three moves, mostly on style. The rival mage leaves impressed despite herself." },
       ]} },
   { id:"sh3", title:"First Apprentice", icon:"📚", unlockLv:30,
     pages:[
@@ -1409,7 +1409,7 @@ const BOND_ACTIVITIES = {
     "She drags you to look at a stall \"just for fun,\" then somehow talks the vendor down anyway.",
   ]},
   mezstorm: { label:"Watch Her Play", icon:"🎵", lines:[
-    "You sit in on one of Mezstorm's practice sessions, no audience pressure, just her and the half-finished songs.",
+    "You sit in on one of Mez's practice sessions, no audience pressure, just her and the half-finished songs.",
     "She plays you something new, still rough at the edges. You tell her it's good. You mean it.",
     "Halfway through a song she stops, laughs at herself, and starts over. You wouldn't want it any other way.",
     "She hands you a spare instrument and insists you \"just try,\" badly, together.",
@@ -1444,7 +1444,7 @@ const GIFT_COOLDOWN_MS = 12 * 60 * 60 * 1000;
 const COMPANION_GIFTS = {
   joel: { material:"Silver Ingot", line:"Joel turns it over in his hands, already thinking about what he'll reinforce with it. \"Good find,\" he says, meaning it." },
   aisyah: { material:"Starlight Weave", line:"Aisyah's eyes light up doing mental math on resale value, then she pockets it anyway, unsold. \"...I'm keeping this one.\"" },
-  mezstorm: { material:"Starlight Thread", line:"Mezstorm holds it up to the light, already humming something new. \"This one's got a sound to it,\" she says, delighted." },
+  mezstorm: { material:"Starlight Thread", line:"Mez holds it up to the light, already humming something new. \"This one's got a sound to it,\" she says, delighted." },
   eliz: { material:"Ember Shard", line:"Eliz examines it with total focus, turning it slowly to catch the light from every angle. She adds it to a very particular pile." },
   senedra: { material:"Gel Solvent", line:"Senedra checks it over fast, professional, then actually smiles. \"Perfect, I was just about to run out.\"" },
   zaki: { material:"Herbal Extract", line:"Zaki's already narrating a new menu item in his head. \"This could be huge,\" he says, dead serious about a leaf." },
@@ -1497,7 +1497,7 @@ const SNIPPETS = {
   ],
   aisyah: [
     { at:3, line:'"See, this is more useful than doomscrolling."' },
-    { at:8, line:'"Don\'t tell Mezstorm, but I\'m proud of you."' },
+    { at:8, line:'"Don\'t tell Mez, but I\'m proud of you."' },
     { at:15, line:'"Little sister energy: unstoppable today."' },
   ],
   mezstorm: [
@@ -1590,31 +1590,31 @@ const COMPANION_QUESTS = {
   ],
   mezstorm: [
     { id:"cq_mez_1", title:"The Unfinished Verse", icon:"✨", affReq:5, pages:[
-      "Mezstorm's been humming the same four bars for weeks, never finishing them. You finally ask why.",
+      "Mez's been humming the same four bars for weeks, never finishing them. You finally ask why.",
       "\"Finished songs have to be good,\" she says. \"Unfinished ones just have to exist.\" It's the most honest thing she's said about her own fear.",
       "You tell her the four bars are already good. She looks genuinely startled that you meant it.",
       "She doesn't finish the song that day. But she keeps humming it where you can hear, which feels like its own kind of progress.",
     ], reward:{gold:30,xp:25} },
     { id:"cq_mez_2", title:"Stage Fright, Loudly", icon:"✨", affReq:12, pages:[
-      "The guild hall wants Mezstorm to actually perform something, publicly, for once. She's been dodging it for a year.",
+      "The guild hall wants Mez to actually perform something, publicly, for once. She's been dodging it for a year.",
       "\"What if it's not as good out loud as it is in my head,\" she admits, quieter than you've ever heard her.",
       "You remind her that half of what she's already given you — the little verses, the hummed jokes — was never polished either. It mattered anyway.",
       "She performs three shaky, wonderful minutes at the next Guild Day. Doesn't stick the landing. Gets an ovation regardless.",
     ], reward:{gold:55,xp:50} },
     { id:"cq_mez_3", title:"The Song About You", icon:"✨", affReq:20, pages:[
-      "Mezstorm finally plays you the song she's been circling all this time. It's about you, mostly. She doesn't say that part out loud.",
+      "Mez finally plays you the song she's been circling all this time. It's about you, mostly. She doesn't say that part out loud.",
       "It's not perfect. A few chords are clearly patched together last-minute. You don't care even slightly.",
       "\"Working title's still 'San Logs Off,'\" she admits, almost shy. \"Never found anything better to call it.\"",
       "You tell her not to change it. Some things are exactly right the way they started.",
     ], reward:{gold:90,xp:75} },
     { id:"cq_mezstorm_4", title:"The Song Without Words", icon:"✨", affReq:28, pages:[
-      "Mezstorm hums something at the fire that you've never heard before. When you ask, she says it isn't finished.",
+      "Mez hums something at the fire that you've never heard before. When you ask, she says it isn't finished.",
       "\"It doesn't have words yet,\" she says. \"Words make it a promise. I'm not sure I'm ready to promise it.\"",
       "You tell her songs are allowed to be drafts. She looks at you like that's news.",
       "She hums it again, slower. By the end you're humming along, and neither of you pretends otherwise.",
     ], reward:{gold:110,xp:90} },
     { id:"cq_mezstorm_5", title:"Chaos, Arranged", icon:"✨", affReq:36, pages:[
-      "The Guild hall is a storm of half-built decorations, and Mezstorm is conducting it like an orchestra.",
+      "The Guild hall is a storm of half-built decorations, and Mez is conducting it like an orchestra.",
       "\"It looks like a mess,\" she says. \"It's a mess with a plan. Those are different.\"",
       "You realise this has always been her gift: she doesn't tidy the chaos, she gives it a rhythm.",
       "When the last lantern is hung, the whole room hums. She bows, ridiculous and glowing, and you applaud anyway.",
@@ -5304,7 +5304,7 @@ function renderHeaderLegacy() {
             stroke-dasharray="${(state.player.xp / xpToNext(state.player.level)) * 188.5} 188.5"
             stroke-linecap="round" transform="rotate(-90 34 34)"/>
         </svg>
-        <span style="position:absolute;font-size:26px">🪄</span>
+        <span style="position:absolute;width:50px;height:50px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px">${auFaceImg("hero") || "🪄"}</span>
       </div>
       <div style="flex:1">
         <p class="disp" style="font-weight:700;font-size:16px;margin:0">${escapeHtml(state.player.name)} ${escapeHtml(activeTitle())} · Lv.${state.player.level}</p>
@@ -6205,7 +6205,7 @@ function renderCharacterSheet() {
     <div style="background:linear-gradient(160deg, ${stoneBg}, ${stoneDark});border:3px solid ${outerBorder};border-radius:10px;padding:3px;box-shadow:0 4px 14px rgba(0,0,0,.35)">
       <div style="border:1px solid ${gold};border-radius:8px;padding:14px">
         <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
-          <div style="width:52px;height:52px;border-radius:9999px;background:radial-gradient(circle at 35% 30%, ${portraitAccent}, ${stonePanel});border:2px solid ${gold};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0">🪄</div>
+          <div style="width:52px;height:52px;border-radius:9999px;background:radial-gradient(circle at 35% 30%, ${portraitAccent}, ${stonePanel});border:2px solid ${gold};display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;overflow:hidden">${auFaceImg("hero") || "🪄"}</div>
           <div>
             <p class="disp" style="font-weight:700;font-size:15px;margin:0;color:${goldBright};letter-spacing:0.5px">${escapeHtml(state.player.name)}</p>
             <p style="font-size:10.5px;color:${parchDim};margin:1px 0 0">Level ${state.player.level} Mage${spec ? ` · ${spec.name}` : ""}</p>

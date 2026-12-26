@@ -100,7 +100,7 @@ function renderHeader() {
   return `
   <div class="hud">
     <div class="hud-row">
-      <div class="hud-portrait">${heroFaceSvg()}<span class="hud-lv">${state.player.level}</span></div>
+      <div class="hud-portrait">${auFaceImg("hero")}<span class="hud-lv">${state.player.level}</span></div>
       <div style="flex:1;min-width:0">
         <p class="hud-name disp" style="padding-right:140px">${escapeHtml(state.player.name)} ${escapeHtml(activeTitle())}</p>
         <p class="hud-sub">${tLog.encounter} · Aurelune Journey</p>
@@ -261,7 +261,8 @@ function renderCampScene() {
     ${wx}
     <rect width="420" height="250" fill="${dim}" pointer-events="none"/>
   </svg></div>
-  <div class="dialog" data-act="sceneTalk" data-arg="${ui.sceneSpeaker || ""}">
+  <div class="dialog${AU_PORTRAITS[ui.sceneSpeaker] ? " has-face" : ""}" data-act="sceneTalk" data-arg="${ui.sceneSpeaker || ""}">
+    ${AU_PORTRAITS[ui.sceneSpeaker] ? `<div class="dlg-face">${auFaceImg(ui.sceneSpeaker)}</div>` : ""}
     <span class="plate disp">${escapeHtml(spk.name)}</span>
     <p>${escapeHtml(spk.text)}</p>
     ${ui.sceneSpeaker === "soel" ? `<button data-act="openSoelCorner" class="disp" style="position:absolute;right:10px;top:-14px;padding:5px 12px;border-radius:9px;font-size:11px;font-weight:800;background:var(--brass);color:#2b1c08">🐾 Soel's Corner</button>` : ""}

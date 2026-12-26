@@ -1,25 +1,33 @@
-const CACHE="aurelune-journey-v17.2";
+const CACHE="aurelune-journey-v17.3";
 const CORE=[
   "./",
   "./index.html",
   "./css/daybreak.css?v=20261025-15.0",
   "./css/adventure.css?v=20261025-15.0",
   "./css/rpg.css?v=20261025-16.0",
-  "./css/aurelune.css?v=20261226-17.1",
+  "./css/aurelune.css?v=20261226-17.3",
   "./assets/ui/aurelune-splash.webp",
+  "./assets/characters/portraits/san-neutral.webp",
+  "./assets/characters/portraits/joel-neutral.webp",
+  "./assets/characters/portraits/aisyah-neutral.webp",
+  "./assets/characters/portraits/mez-neutral.webp",
+  "./assets/characters/portraits/eliz-neutral.webp",
+  "./assets/characters/portraits/senedra-neutral.webp",
+  "./assets/characters/portraits/zaki-neutral.webp",
+  "./assets/characters/portraits/soel-neutral.webp",
   "./assets/fonts/nunito-latin-400-normal.woff2",
   "./assets/fonts/nunito-latin-700-normal.woff2",
   "./assets/fonts/nunito-latin-800-normal.woff2",
   "./assets/fonts/cinzel-latin-600-normal.woff2",
   "./assets/fonts/cinzel-latin-700-normal.woff2",
-  "./js/rpg.js?v=20261226-17.2",
-  "./js/rpg2.js?v=20261226-17.2",
+  "./js/rpg.js?v=20261226-17.3",
+  "./js/rpg2.js?v=20261226-17.3",
   "./js/rpg3.js?v=20261226-17.2",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261025-15.0",
   "./js/worldmap.js?v=20261226-17.1",
   "./js/chapters.js?v=20261226-17.0",
-  "./js/app.js?v=20261025-15.0",
+  "./js/app.js?v=20261226-17.3",
   "./manifest.json"
 ];
 
