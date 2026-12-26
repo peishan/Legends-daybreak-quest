@@ -113,44 +113,48 @@ function battleStageHtml(enc) {
 function chibiStatic(id) { const d = CHAR_DEFS[id] || CHAR_DEFS.hero; return `<g transform="scale(${d.s * .92})"><g class="bob" style="animation-delay:${(Math.random()).toFixed(2)}s">${charBody(id)}</g></g>`; }
 
 /* ---------------- tab banners ---------------- */
+function bannerStars() {
+  return [[30,14],[88,32],[150,10],[212,26],[268,12],[330,34],[384,16],[60,60],[240,58],[356,62]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?1:1.5}" fill="#F5F0E6" opacity="${i%2?.45:.75}"/>`).join("");
+}
 function tabBannerHtml(tab) {
   if (tab === "home") return "";
   const sky = rpgSky(), night = sky.kind === "night" || sky.kind === "evening";
   const wrap = (title, sub, inner, bgA, bgB) => `<div class="scene" style="margin-bottom:14px"><svg viewBox="0 0 420 120" preserveAspectRatio="xMidYMid slice">
     <defs><linearGradient id="tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bgA}"/><stop offset="1" stop-color="${bgB}"/></linearGradient></defs>
-    <rect width="420" height="120" fill="url(#tb)"/>${inner}
-    <rect x="0" y="86" width="420" height="34" fill="rgba(0,0,0,.45)"/>
-    <text x="14" y="106" font-size="16" font-weight="700" fill="#fff3d6" style="letter-spacing:1px" font-variant="small-caps">${title}</text>
-    <text x="14" y="117" font-size="8.5" fill="#d9c39a">${sub}</text></svg></div>`;
+    <rect width="420" height="120" fill="url(#tb)"/>${bannerStars()}${inner}
+    <rect x="0" y="86" width="420" height="34" fill="rgba(23,27,53,.72)"/><rect x="0" y="86" width="420" height="1.5" fill="#D6B36A" opacity=".7"/>
+    <text x="14" y="106" font-size="16" font-weight="700" fill="#F5F0E6" style="letter-spacing:1.2px;font-family:Cinzel,Georgia,serif">${title}</text>
+    <text x="14" y="117" font-size="8.5" fill="#C6B4E7">${sub}</text>
+    <path d="M392 98a9 9 0 1 0 6 16a7 7 0 1 1 -6 -16z" fill="#D6B36A" opacity=".85"/></svg></div>`;
   const ids = ["hero"].concat((state.activeParty || []).slice(0, 4));
   if (tab === "party") {
     const roster = ["hero", "joel", "aisyah", "mezstorm", "eliz", "senedra", "zaki"].filter(id => id === "hero" || (PARTY.find(p => p.id === id) && state.player.level >= PARTY.find(p => p.id === id).unlockLv));
     const step = 360 / Math.max(roster.length, 1);
     const figs = roster.map((id, i) => { const d = CHAR_DEFS[id]; return `<g transform="translate(${46 + i * step} 90) scale(${d.s * .9})"><g class="bob" style="animation-delay:${(i * .3).toFixed(1)}s">${charBody(id)}</g></g>`; }).join("");
-    return wrap("The Roster", "Your party, standing ready", `<rect y="80" width="420" height="10" fill="#6b5a73"/>${figs}`, "#3a2a58", "#8e6fb0");
+    return wrap("The Roster", "Your party, standing ready", `<rect y="80" width="420" height="10" fill="#293B78"/>${figs}`, "#171B35", "#8063B7");
   }
   if (tab === "bond") {
     const sit = ids.slice(0, 4).map((id, i) => { const d = CHAR_DEFS[id] || CHAR_DEFS.hero; const x = [120, 170, 270, 320][i]; return `<g transform="translate(${x} 90) scale(${d.s * .9})"><g class="bob" style="animation-delay:${(i * .5).toFixed(1)}s">${charBody(id)}</g></g>`; }).join("");
-    return wrap("The Fireside", "Spend time. Hear stories. Grow closer", `<circle cx="210" cy="60" r="60" fill="#ff8a1f" opacity=".12"/>${campFireSvg(220, 92)}${sit}`, "#2a1c3a", "#6b3b3b");
+    return wrap("The Fireside", "Spend time. Hear stories. Grow closer", `<circle cx="210" cy="60" r="60" fill="#D6B36A" opacity=".14"/>${campFireSvg(220, 92)}${sit}`, "#171B35", "#863B50");
   }
   if (tab === "quests") {
-    const notes = [[40, 18, -6, "#f6e7a8"], [120, 26, 4, "#e8d3a2"], [205, 16, -3, "#f3c7c7"], [290, 24, 5, "#cfe6d0"], [360, 14, -4, "#f6e7a8"]].map(([x, y, r, c]) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="50" height="52" fill="${c}" stroke="rgba(0,0,0,.3)"/><circle cx="25" cy="5" r="3" fill="#c0392b"/><rect x="7" y="16" width="36" height="2" fill="rgba(0,0,0,.35)"/><rect x="7" y="23" width="30" height="2" fill="rgba(0,0,0,.3)"/><rect x="7" y="30" width="34" height="2" fill="rgba(0,0,0,.3)"/></g>`).join("");
-    return wrap("The Quest Board", "Errands, bounties and stories", `<rect width="420" height="86" fill="#7a5436"/><g opacity=".25">${Array.from({ length: 12 }).map((_, i) => `<rect x="${i * 36}" width="2" height="86" fill="#000"/>`).join("")}</g>${notes}`, "#5a3d27", "#8a5a38");
+    const notes = [[40, 18, -6, "#F5F0E6"], [120, 26, 4, "#C6B4E7"], [205, 16, -3, "#E9D7A4"], [290, 24, 5, "#E7DEF5"], [360, 14, -4, "#F5F0E6"]].map(([x, y, r, c]) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect width="50" height="52" fill="${c}" stroke="rgba(0,0,0,.3)"/><circle cx="25" cy="5" r="3" fill="#863B50"/><rect x="7" y="16" width="36" height="2" fill="rgba(0,0,0,.35)"/><rect x="7" y="23" width="30" height="2" fill="rgba(0,0,0,.3)"/><rect x="7" y="30" width="34" height="2" fill="rgba(0,0,0,.3)"/></g>`).join("");
+    return wrap("The Quest Board", "Errands, bounties and stories", `<rect width="420" height="86" fill="#293B78"/><g opacity=".22">${Array.from({ length: 12 }).map((_, i) => `<rect x="${i * 36}" width="2" height="86" fill="#000"/>`).join("")}</g>${notes}`, "#171B35", "#293B78");
   }
   if (tab === "craft") {
-    return wrap("Alchemy & Forge", "Turn gathered things into good ones", `<rect y="70" width="420" height="16" fill="#3a3a44"/><g transform="translate(300 70)"><rect x="-26" y="-14" width="52" height="14" fill="#55555f"/><rect x="-34" y="-24" width="68" height="10" rx="3" fill="#3c3c46"/><path d="M34 -22 L52 -18 L34 -14Z" fill="#3c3c46"/></g>
-      <g transform="translate(90 80)"><ellipse cx="0" cy="4" rx="40" ry="8" fill="rgba(0,0,0,.4)"/><path d="M-34 0 Q0 -50 34 0Z" fill="#ff7a1a" class="flame"/><path d="M-20 0 Q0 -30 20 0Z" fill="#ffd34d" class="flame"/></g>
+    return wrap("Alchemy & Forge", "Turn gathered things into good ones", `<rect y="70" width="420" height="16" fill="#232A5E"/><g transform="translate(300 70)"><rect x="-26" y="-14" width="52" height="14" fill="#3B4F95"/><rect x="-34" y="-24" width="68" height="10" rx="3" fill="#293B78"/><path d="M34 -22 L52 -18 L34 -14Z" fill="#293B78"/></g>
+      <g transform="translate(90 80)"><ellipse cx="0" cy="4" rx="40" ry="8" fill="rgba(0,0,0,.4)"/><path d="M-34 0 Q0 -50 34 0Z" fill="#B8607A" class="flame"/><path d="M-20 0 Q0 -30 20 0Z" fill="#F2D58F" class="flame"/></g>
       ${Array.from({ length: 8 }).map((_, i) => `<circle class="fly" cx="${80 + i * 22}" cy="${50 - (i % 3) * 8}" r="1.6" fill="#ffb347" style="animation-delay:${i * .4}s"/>`).join("")}
-      <g transform="translate(200 90)"><g class="bob">${charBody("hero")}</g></g>`, "#241a1a", "#5a2a1a");
+      <g transform="translate(200 90)"><g class="bob">${charBody("hero")}</g></g>`, "#171B35", "#863B50");
   }
   if (tab === "calendar") {
     const phases = ["🌑", "🌒", "🌓", "🌔", "🌕", "🌖", "🌗", "🌘"].map((p, i) => `<text x="${34 + i * 50}" y="52" font-size="26" text-anchor="middle" opacity="${.45 + .1 * (i % 3)}">${p}</text>`).join("");
-    return wrap("The Almanac", "Days, moons, holidays and cycles", `${night ? "" : ""}<path d="M0 70 Q210 20 420 70" stroke="rgba(255,255,255,.25)" stroke-width="2" fill="none" stroke-dasharray="4 5"/>${phases}`, "#14122b", "#3b3a7a");
+    return wrap("The Almanac", "Days, moons, holidays and cycles", `${night ? "" : ""}<path d="M0 70 Q210 20 420 70" stroke="#D6B36A" stroke-opacity=".5" stroke-width="2" fill="none" stroke-dasharray="4 5"/>${phases}`, "#171B35", "#293B78");
   }
   if (tab === "explore") {
-    const route = `<path d="M30 70 C90 20 130 90 200 50 S320 20 390 62" stroke="#7a5436" stroke-width="3" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/>`;
+    const route = `<path d="M30 70 C90 20 130 90 200 50 S320 20 390 62" stroke="#D6B36A" stroke-width="2.5" fill="none" stroke-dasharray="3 6" stroke-linecap="round"/>`;
     const marks = [[30, 70, "🏕️"], [118, 48, "🌲"], [200, 50, "🏪"], [290, 40, "⛰️"], [390, 62, "🏰"]].map(([x, y, e]) => `<text x="${x}" y="${y + 6}" font-size="20" text-anchor="middle">${e}</text>`).join("");
-    return wrap("The World Map", "Roads, zones, landmarks and the Wilds", `<rect width="420" height="86" fill="#e8d3a2"/><rect width="420" height="86" fill="rgba(122,84,54,.12)"/>${route}${marks}<text x="372" y="26" font-size="22">🧭</text>`, "#c9a86a", "#e8d3a2");
+    return wrap("The World Map", "Roads, zones, landmarks and the Wilds", `<rect width="420" height="86" fill="#232A5E"/><rect width="420" height="86" fill="rgba(128,99,183,.18)"/>${route}${marks}<text x="372" y="26" font-size="22">🧭</text>`, "#171B35", "#293B78");
   }
   return "";
 }

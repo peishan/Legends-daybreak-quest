@@ -46,9 +46,9 @@ function campDecorSvg(night) {
   // camp growth from stronghold chapters read
   const n = (state.strongholdProgress && state.strongholdProgress.read) ? state.strongholdProgress.read.length : 0;
   if (n >= 1) out += `<g fill="#6b4a33">${Array.from({ length: 12 }).map((_, i) => `<rect x="${158 + i * 8}" y="${200}" width="3" height="10"/>`).join("")}<rect x="158" y="204" width="96" height="2"/></g>`;
-  if (n >= 3) out += `<g transform="translate(404 190)"><rect x="-8" y="-46" width="16" height="46" fill="#7a6a8a"/><path d="M-11 -46 L0 -60 L11 -46Z" fill="#4b3d63"/><rect x="-3" y="-34" width="6" height="8" fill="${night ? "#ffd27a" : "#9fc4d8"}"/></g>`;
+  if (n >= 3) out += `<g transform="translate(404 190)"><rect x="-8" y="-46" width="16" height="46" fill="#C6B4E7"/><path d="M-13 -44 Q-8 -46 -5 -52 L0 -62 L5 -52 Q8 -46 13 -44 Q0 -49 -13 -44Z" fill="#293B78" stroke="#D6B36A"/><rect x="-3" y="-34" width="6" height="8" fill="${night ? "#ffd27a" : "#9fc4d8"}"/></g>`;
   if (n >= 6) out += `<g><line x1="150" y1="198" x2="150" y2="160" stroke="#6b4a33" stroke-width="2"/><path d="M150 160 l18 6 l-18 6Z" fill="#d9a441"/></g>`;
-  if (n >= 10) out += `<g transform="translate(24 190)"><rect x="-6" y="-30" width="12" height="30" fill="#7a6a8a"/><path d="M-9 -30 L0 -42 L9 -30Z" fill="#4b3d63"/></g>`;
+  if (n >= 10) out += `<g transform="translate(24 190)"><rect x="-6" y="-30" width="12" height="30" fill="#C6B4E7"/><path d="M-11 -28 Q-6 -30 -4 -35 L0 -43 L4 -35 Q6 -30 11 -28 Q0 -33 -11 -28Z" fill="#293B78" stroke="#D6B36A"/></g>`;
   return out;
 }
 function heroAuraSvg(x, y) {

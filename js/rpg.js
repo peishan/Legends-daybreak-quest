@@ -156,11 +156,11 @@ function toggleSection(id) {
 function rpgSky() {
   const d = new Date(), h = d.getHours() + d.getMinutes() / 60;
   let top, bot, kind;
-  if (h < 5 || h >= 21) { top = "#0e0c24"; bot = "#2b2357"; kind = "night"; }
-  else if (h < 7.5) { top = "#5b4a8f"; bot = "#f6b99a"; kind = "dawn"; }
-  else if (h < 17) { top = "#6db6e6"; bot = "#e6f3dc"; kind = "day"; }
-  else if (h < 19.5) { top = "#5b3f7a"; bot = "#f0a07a"; kind = "dusk"; }
-  else { top = "#1e1740"; bot = "#5b3f7a"; kind = "evening"; }
+  if (h < 5 || h >= 21) { top = "#171B35"; bot = "#293B78"; kind = "night"; }
+  else if (h < 7.5) { top = "#8063B7"; bot = "#F2C9A8"; kind = "dawn"; }
+  else if (h < 17) { top = "#7FA2E6"; bot = "#F5F0E6"; kind = "day"; }
+  else if (h < 19.5) { top = "#4E3F8F"; bot = "#D98C7E"; kind = "dusk"; }
+  else { top = "#171B35"; bot = "#4E3F8F"; kind = "evening"; }
   return { top, bot, kind, h };
 }
 function chibi(x, y, o) {
@@ -208,22 +208,22 @@ function renderCampScene() {
   const clouds = !night ? `<g class="cloud" opacity=".85"><ellipse cx="0" cy="38" rx="28" ry="8" fill="#fff"/><ellipse cx="14" cy="32" rx="16" ry="8" fill="#fff"/></g>` : "";
   const winGlow = night || sky.kind === "dusk" ? "#ffd27a" : "#9fc4d8";
   const dim = night ? "rgba(10,8,30,.25)" : "rgba(0,0,0,0)";
-  const hero = chibi(174, 224, { id: "hero", cloak: "#6f4f92", hat: "#8e6fb0", staff: true, emblem: "" });
+  const hero = chibi(174, 224, { id: "hero", cloak: "#5A4799", hat: "#8063B7", staff: true, emblem: "" });
   const spk = ui.sceneSpeaker ? sceneLine(ui.sceneSpeaker) : sceneLine(null);
   return `<div>
   <div class="scene"><svg viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your camp">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bot}"/></linearGradient>
-    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? "#27402f" : "#7fae63"}"/><stop offset="1" stop-color="${night ? "#16241b" : "#4d7a43"}"/></linearGradient></defs>
+    <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? "#1F3548" : "#86B09A"}"/><stop offset="1" stop-color="${night ? "#141C35" : "#5C8C7C"}"/></linearGradient></defs>
     <rect width="420" height="250" fill="url(#sky)"/>
     ${stars}${orb}${clouds}
-    <path d="M0 170 Q60 120 130 160 T260 150 T420 165 V250 H0Z" fill="${night ? "#1d2a3a" : "#6f9a9e"}" opacity=".9"/>
-    <path d="M0 185 Q90 140 180 178 T340 170 T420 182 V250 H0Z" fill="${night ? "#1a3326" : "#5e9a5a"}"/>
+    <path d="M0 170 Q60 120 130 160 T260 150 T420 165 V250 H0Z" fill="${night ? "#232A5E" : "#A99AD6"}" opacity=".9"/>
+    <path d="M0 185 Q90 140 180 178 T340 170 T420 182 V250 H0Z" fill="${night ? "#1B2150" : "#8E7DC4"}"/>
     <rect y="188" width="420" height="62" fill="url(#gr)"/>
-    <g fill="${night ? "#0f1f17" : "#2f5a37"}"><path d="M14 190 l12 -44 l12 44Z"/><path d="M30 192 l10 -34 l10 34Z"/><path d="M392 192 l14 -50 l14 50Z"/></g>
+    <g fill="${night ? "#0F1430" : "#3F6B63"}"><path d="M14 190 l12 -44 l12 44Z"/><path d="M30 192 l10 -34 l10 34Z"/><path d="M392 192 l14 -50 l14 50Z"/></g>
 
     <!-- Tavern (left) -->
     <g class="hot" data-act="openTavern" transform="translate(54 186)">
-      <rect x="-30" y="-34" width="60" height="34" fill="#8a5a38"/><path d="M-36 -34 L0 -62 L36 -34Z" fill="#a43d3d"/>
+      <rect x="-30" y="-34" width="60" height="34" fill="#6D4A5C"/><path d="M-42 -31 Q-30 -33 -22 -44 L0 -60 L22 -44 Q30 -33 42 -31 Q0 -39 -42 -31Z" fill="#863B50" stroke="#D6B36A" stroke-width="1.2"/>
       <rect x="-7" y="-20" width="14" height="20" fill="#3a2414"/><rect x="-24" y="-26" width="11" height="10" fill="${winGlow}"/><rect x="13" y="-26" width="11" height="10" fill="${winGlow}"/>
       <rect x="-1" y="-54" width="2" height="14" fill="#3a2414"/><text x="0" y="-44" font-size="12" text-anchor="middle">🍺</text>
       <rect class="hl" x="-38" y="-64" width="76" height="68" fill="none" stroke="#fff3d6" stroke-width="2" rx="4"/>
@@ -231,27 +231,28 @@ function renderCampScene() {
 
     <!-- Forge (left-mid) -->
     <g class="hot" data-act="setTab" data-arg="craft" transform="translate(120 196)">
-      <rect x="-14" y="-12" width="28" height="12" fill="#55555f"/><rect x="-18" y="-18" width="36" height="7" rx="2" fill="#3c3c46"/><path d="M14 -16 L26 -13 L14 -11Z" fill="#3c3c46"/>
-      <circle cx="-2" cy="-26" r="3" fill="#ff8a1f" opacity=".85"/><circle cx="3" cy="-33" r="2" fill="#ffd34d" opacity=".6"/>
+      <rect x="-14" y="-12" width="28" height="12" fill="#3B4F95"/><rect x="-18" y="-18" width="36" height="7" rx="2" fill="#293B78"/><path d="M14 -16 L26 -13 L14 -11Z" fill="#293B78"/>
+      <circle cx="-2" cy="-26" r="3" fill="#D98C7E" opacity=".9"/><circle cx="3" cy="-33" r="2" fill="#F2D58F" opacity=".7"/>
       <rect class="hl" x="-22" y="-40" width="52" height="46" fill="none" stroke="#fff3d6" stroke-width="2" rx="4"/>
       <text class="hotlabel" x="2" y="49" text-anchor="middle">Forge</text></g>
 
     <!-- Signpost to the World (right-mid) -->
     <g class="hot" data-act="setTab" data-arg="explore" transform="translate(286 196)">
-      <rect x="-2" y="-46" width="4" height="46" fill="#6b4a33"/>
-      <path d="M-26 -42 h34 l6 6 l-6 6 h-34Z" fill="#c99a5b"/><path d="M26 -30 h-30 l-6 6 l6 6 h30Z" fill="#b5834a"/>
-      <text x="-9" y="-35" font-size="7" text-anchor="middle" fill="#3a2414">World</text><text x="12" y="-23" font-size="7" text-anchor="middle" fill="#3a2414">Wilds</text>
+      <rect x="-2" y="-46" width="4" height="46" fill="#4a3a6a"/>
+      <path d="M-26 -42 h34 l6 6 l-6 6 h-34Z" fill="#D6B36A"/><path d="M26 -30 h-30 l-6 6 l6 6 h30Z" fill="#C6B4E7"/>
+      <text x="-9" y="-35" font-size="7" text-anchor="middle" fill="#171B35">World</text><text x="12" y="-23" font-size="7" text-anchor="middle" fill="#171B35">Wilds</text>
       <rect class="hl" x="-30" y="-50" width="64" height="56" fill="none" stroke="#fff3d6" stroke-width="2" rx="4"/>
       <text class="hotlabel" x="0" y="49" text-anchor="middle">World Map</text></g>
 
     <!-- Guild hall + quest board (right) -->
     <g class="hot" data-act="setTab" data-arg="quests" transform="translate(372 186)">
-      <rect x="-26" y="-40" width="52" height="40" fill="#7a6a8a"/><path d="M-31 -40 L0 -66 L31 -40Z" fill="#4b3d63"/>
-      <rect x="-6" y="-22" width="12" height="22" fill="#2e2440"/><rect x="-21" y="-30" width="9" height="9" fill="${winGlow}"/><rect x="12" y="-30" width="9" height="9" fill="${winGlow}"/>
-      <rect x="-20" y="-6" width="12" height="9" fill="#e8d3a2" transform="translate(-20 -2)"/><text x="-34" y="3" font-size="8">📜</text>
+      <rect x="-26" y="-40" width="52" height="40" fill="#C6B4E7"/><path d="M-38 -37 Q-26 -39 -18 -50 L0 -66 L18 -50 Q26 -39 38 -37 Q0 -45 -38 -37Z" fill="#293B78" stroke="#D6B36A" stroke-width="1.2"/>
+      <rect x="-6" y="-22" width="12" height="22" fill="#171B35"/><rect x="-21" y="-30" width="9" height="9" fill="${winGlow}"/><rect x="12" y="-30" width="9" height="9" fill="${winGlow}"/>
+      <rect x="-20" y="-6" width="12" height="9" fill="#F5F0E6" transform="translate(-20 -2)"/><text x="-34" y="3" font-size="8">📜</text>
       <rect class="hl" x="-42" y="-68" width="86" height="76" fill="none" stroke="#fff3d6" stroke-width="2" rx="4"/>
       <text class="hotlabel" x="0" y="59" text-anchor="middle">Quest Board</text></g>
 
+    ${auLanternsSvg(night)}
     ${campDecorSvg(night)}
     <!-- Pond -->
     <g class="hot" data-act="openPond" transform="translate(376 228)"><ellipse cx="0" cy="0" rx="30" ry="8" fill="${night ? "#1f3a5a" : "#5fb3d9"}" stroke="#2f5a7a" stroke-width="1.5"/><ellipse cx="-6" cy="-1" rx="8" ry="2" fill="#fff" opacity=".35"/><g transform="translate(8 -2)"><circle r="2.6" fill="#fff"/><path d="M-2.6 0 A2.6 2.6 0 0 0 2.6 0Z" fill="#d9232d"/></g><rect class="hl" x="-34" y="-12" width="68" height="24" fill="none" stroke="#fff3d6" stroke-width="2" rx="6"/><text class="hotlabel" x="0" y="-12" text-anchor="middle">Pond</text></g>
@@ -322,4 +323,15 @@ function rpgSettingsHtml() {
   return `<p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">🔊 Sound & Feel</p>
     <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Little chiptune blips, fanfares and a touch of vibration. Quiet by design.</p>
     <div style="display:flex;gap:6px;margin-bottom:16px">${btn("toggleSound", on(state.settings.sound) ? "Sound: On" : "Sound: Off", on(state.settings.sound))}${btn("toggleHaptics", on(state.settings.haptics) ? "Vibration: On" : "Vibration: Off", on(state.settings.haptics))}</div>`;
+}
+
+
+/* Aurelune camp dressing: wisteria hanging off the left edge, lanterns on a string */
+function auLanternsSvg(night) {
+  const glow = night ? "#F2D58F" : "#D6B36A";
+  const lamp = (x, y) => `<g transform="translate(${x} ${y})"><line x1="0" y1="-8" x2="0" y2="0" stroke="#9A7B3A" stroke-width="1"/><ellipse cx="0" cy="5" rx="4.2" ry="5.6" fill="${glow}" ${night ? 'opacity=".95"' : 'opacity=".85"'}/><rect x="-2.4" y="-1" width="4.8" height="1.6" fill="#863B50"/><rect x="-2.4" y="10" width="4.8" height="1.6" fill="#863B50"/>${night ? `<circle cx="0" cy="5" r="11" fill="${glow}" opacity=".18"/>` : ""}</g>`;
+  const wist = (x, y, h) => `<g transform="translate(${x} ${y})"><line x1="0" y1="0" x2="0" y2="${h}" stroke="#5E8F7C" stroke-width="1.2"/>${Array.from({ length: Math.round(h / 6) }).map((_, i) => `<ellipse cx="${(i % 2 ? 2.2 : -2.2)}" cy="${4 + i * 6}" rx="${3.4 - i * .18}" ry="3" fill="${i % 2 ? "#8063B7" : "#C6B4E7"}" opacity=".92"/>`).join("")}</g>`;
+  return `<path d="M54 130 Q130 152 210 138 T372 132" fill="none" stroke="#9A7B3A" stroke-width="1" opacity=".75"/>
+    ${lamp(96, 143)}${lamp(150, 148)}${lamp(212, 139)}${lamp(282, 143)}${lamp(336, 137)}
+    <path d="M0 0 H70 Q40 18 0 22Z" fill="#5E8F7C" opacity=".55"/>${wist(10, 6, 38)}${wist(24, 6, 26)}${wist(40, 8, 44)}${wist(56, 6, 30)}`;
 }
