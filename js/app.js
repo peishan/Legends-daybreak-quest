@@ -1,13 +1,13 @@
 /* ================= palette ================= */
 const LIGHT_THEME = {
-  cream:"#FBF4E9", creamDeep:"#F3E7D3", ink:"#4A3B32", inkSoft:"#8A7566",
-  mage:"#8E6FB0", mageDeep:"#6F4F92", mageSoft:"#EDE3F7", pink:"#E9A8B4",
-  gold:"#D9A441", sage:"#8FA982", sageSoft:"#E6EFDF", card:"#FFFDF8", border:"#E4D4BC",
+  cream:"#F5F0E6", creamDeep:"#EAE3F1", ink:"#171B35", inkSoft:"#5D6190",
+  mage:"#8063B7", mageDeep:"#5A4799", mageSoft:"#E7DEF5", pink:"#D58AA3",
+  gold:"#C79F4C", sage:"#6FA08C", sageSoft:"#E0EEE8", card:"#FBF8F2", border:"#D6CCE6",
 };
 const DARK_THEME = {
-  cream:"#1E1815", creamDeep:"#241D19", ink:"#F0E6D8", inkSoft:"#B5A38E",
-  mage:"#B79ADB", mageDeep:"#8A6BB8", mageSoft:"#332944", pink:"#EFB3BE",
-  gold:"#E8B854", sage:"#9DBB8F", sageSoft:"#2A3527", card:"#2A211C", border:"#4A3D31",
+  cream:"#171B35", creamDeep:"#1F2547", ink:"#F5F0E6", inkSoft:"#B3B0D6",
+  mage:"#C6B4E7", mageDeep:"#8063B7", mageSoft:"#2C2A5C", pink:"#E3A1B6",
+  gold:"#D6B36A", sage:"#9CC4B0", sageSoft:"#223A3C", card:"#212850", border:"#3A4580",
 };
 let C = LIGHT_THEME;
 
@@ -4921,7 +4921,7 @@ async function pushToGist() {
   ui.gistBusy = true; ui.gistMsg = ""; render();
   try {
     const body = {
-      description: "Legends: Daybreak Quest — save backup",
+      description: "Aurelune Journey — save backup",
       public: false,
       files: { "legends-save.json": { content: JSON.stringify(state, null, 2) } },
     };
@@ -5283,7 +5283,7 @@ function renderHeaderLegacy() {
     <div style="display:flex;align-items:center;justify-content:space-between">
       <div>
         <p style="color:${C.inkSoft};font-size:12px;margin:0">${tLog.encounter} · ${charges}/${effectiveChargeCap()} Focus</p>
-        <h1 class="disp" style="font-weight:700;font-size:22px;color:${C.mageDeep};margin:2px 0 0">Legends: Daybreak Quest</h1>
+        <h1 class="disp" style="font-weight:700;font-size:22px;color:${C.mageDeep};margin:2px 0 0">Aurelune Journey</h1>
       </div>
       <div style="display:flex;align-items:center;gap:12px">
         <div style="display:flex;align-items:center;gap:4px;color:${C.gold}">
@@ -6082,14 +6082,10 @@ function renderExplore() {
     ${wildsCardHtml()}
     ${trainingCard}
     <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 -2px">
-      <p style="color:${C.inkSoft};font-size:12px;margin:0">${isListView ? "Your unlocked stops — tap one to look around inside." : "Your path through the Legends map — tap a stop to look around inside."}</p>
+      <p style="color:${C.inkSoft};font-size:12px;margin:0">${isListView ? "Your unlocked stops — tap one to look around inside." : "Your path through the world of Aurelune — tap a stop to look around inside."}</p>
       ${mapToggle}
     </div>
-    ${isListView ? `<div>${listRows}</div>` : `
-    <div style="position:relative;padding:4px 4px 0">
-      <div style="position:absolute;left:50%;top:0;bottom:24px;width:3px;background:${C.border};transform:translateX(-50%);z-index:0"></div>
-      ${nodes}
-    </div>`}
+    ${isListView ? `<div>${listRows}</div>` : renderWorldMapSvg()}
   </div>`;
 }
 
@@ -6098,14 +6094,14 @@ function renderCharacterSheet() {
   const eb = equippedBonus();
   const abs = { str: abilityMod(scores.str), dex: abilityMod(scores.dex), con: abilityMod(scores.con), int: abilityMod(scores.int), wis: abilityMod(scores.wis), cha: abilityMod(scores.cha) };
   const useDarkStone = state.theme !== "dark";
-  const gold = useDarkStone ? "#c9a746" : "#A9832F";
-  const goldBright = useDarkStone ? "#e0c568" : "#8B6F1F";
-  const parchment = useDarkStone ? "#e8dcc0" : "#4A3B32";
-  const parchDim = useDarkStone ? "#a99b7c" : "#8A7566";
-  const stoneDark = useDarkStone ? "#1a1411" : "#D9C9A8";
-  const stoneBg = useDarkStone ? "#241d18" : "#EDE0C4";
-  const stonePanel = useDarkStone ? "#2c2119" : "#F3E9D6";
-  const panelBorder = useDarkStone ? "#3d3226" : "#D3C09A";
+  const gold = useDarkStone ? "#D6B36A" : "#8A6B2A";
+  const goldBright = useDarkStone ? "#E6C98A" : "#6F5418";
+  const parchment = useDarkStone ? "#F5F0E6" : "#171B35";
+  const parchDim = useDarkStone ? "#B3B0D6" : "#5D6190";
+  const stoneDark = useDarkStone ? "#12152B" : "#D9D2E8";
+  const stoneBg = useDarkStone ? "#171B35" : "#EDE7F4";
+  const stonePanel = useDarkStone ? "#1F2547" : "#F7F3EC";
+  const panelBorder = useDarkStone ? "#3A4580" : "#CFC4E2";
   const green = useDarkStone ? "#7fbf7f" : "#4A8F4A";
   const red = useDarkStone ? "#d67a7a" : "#B84040";
   const outerBorder = useDarkStone ? "#6b5330" : "#B89A5E";

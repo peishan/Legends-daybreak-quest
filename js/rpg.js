@@ -103,7 +103,7 @@ function renderHeader() {
       <div class="hud-portrait">${heroFaceSvg()}<span class="hud-lv">${state.player.level}</span></div>
       <div style="flex:1;min-width:0">
         <p class="hud-name disp" style="padding-right:140px">${escapeHtml(state.player.name)} ${escapeHtml(activeTitle())}</p>
-        <p class="hud-sub">${tLog.encounter} · Legends: Daybreak Quest</p>
+        <p class="hud-sub">${tLog.encounter} · Aurelune Journey</p>
         ${rpgBar("hp", state.player.hp, maxHp())}
         ${rpgBar("mp", state.player.mp, state.player.maxMp)}
         ${rpgBar("xp", state.player.xp, need)}
@@ -277,14 +277,14 @@ const SCENE_LINES = {
   senedra: ["Race you to the ridge! ...kidding. Mostly.", "I found a shortcut. It's scenic, I swear.", "Faster isn't always better. I'm learning!"],
   zaki: ["I have an idea. It might explode. It's a good idea.", "Almost finished the lantern. Almost.", "Wrong is allowed. Draft one!"],
   soel: ["*slow blink*", "*purrs, deeply unimpressed, deeply approving*", "*curls up beside the fire and guards everyone*"],
-  hero: ["Another day at Daybreak Camp.", "The fire's warm, the road's open.", "One step, then another. That's the whole quest."],
+  hero: ["Another day at Aurelune Camp.", "The fire's warm, the road's open.", "One step, then another. That's the whole quest."],
 };
 function sceneLine(id) {
-  const who = id && id !== "hero" ? (PARTY.find(p => p.id === id) || { name: "You", id: "hero" }) : { name: "Daybreak Camp", id: "camp" };
+  const who = id && id !== "hero" ? (PARTY.find(p => p.id === id) || { name: "You", id: "hero" }) : { name: "Aurelune Camp", id: "camp" };
   if (!id) {
     const sky = rpgSky();
     const greet = { night: "The camp is quiet. Stars out, fire low.", dawn: "First light over the ridge. A good day to begin.", day: "Sunlight and a busy camp.", dusk: "The sky's turning gold. Wind down when you're ready.", evening: "Evening settles over the camp." }[sky.kind];
-    return { name: "Daybreak Camp", text: `${greet} Tap a friend to chat, or a building to go there.` };
+    return { name: "Aurelune Camp", text: `${greet} Tap a friend to chat, or a building to go there.` };
   }
   const key = who.id;
   let line = null;
