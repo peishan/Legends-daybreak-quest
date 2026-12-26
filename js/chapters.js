@@ -29,6 +29,13 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch002" },
   },
+  {
+    id: "ch004", num: 4, title: "The Maiden Home", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch004-the-maiden-home.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch003" },
+  },
 ];
 
 function auChapterState() {
