@@ -12,7 +12,8 @@ const WM_W = 1000, WM_H = 1400;
 const WM_REGIONS = [
   { id: "home",    name: "Home Lands", from: 1,  to: 17,   art: "assets/maps/home-lands.webp", camp: true },
   { id: "reaches", name: "Reaches",    from: 18, to: 39,   art: "assets/maps/reaches.webp" },
-  { id: "heights", name: "Heights",    from: 40, to: 9999, art: "assets/maps/heights.webp" },   // includes the former "Beyond" stops (Lv 100+)
+  { id: "heights", name: "Heights",    from: 40, to: 99,   art: "assets/maps/heights.webp" },
+  { id: "beyond",  name: "Beyond",     from: 100, to: 9999, art: "assets/maps/beyond.webp" },   // Lv 100+; drawn map until its painting exists
 ];
 // label side per stop where the default (toward the map centre) would collide: "l" or "r"
 const WM_SIDE = { forest: "r", lake: "r", watchtower: "l", waypost: "r" };
@@ -24,6 +25,9 @@ const WM_OVERRIDE = {
   // Reaches painting (assets/maps/reaches.webp)
   quietstacks: [745, 155], canyon: [715, 335], archive: [445, 470], fernlight: [235, 655],
   cliffs: [255, 835], glassdesert: [695, 960], waypost: [600, 1165],
+  // Heights painting (assets/maps/heights.webp)
+  duskmere: [720, 130], riftgardens: [800, 258], lastrise: [790, 392], daybreakspire: [500, 525],
+  evertide: [480, 785], clockwork: [270, 875], windrest: [250, 1072], unwritten: [335, 1310],
 };
 
 function wmOrder() {
@@ -44,7 +48,8 @@ function wmFrontierRegion() {
   let r = WM_REGIONS[0]; wmOrder().forEach(l => { if (state.player.level >= (l.unlockLv || 1)) r = wmRegionOf(l.unlockLv || 1); }); return r;
 }
 function setWmRegion(id) { ui.wmRegion = id; render(); }
-function wmArtFail(img) { const f = img.closest(".wm-frame"); if (f) f.classList.remove("has-art"); img.remove(); }
+const WM_ART_MISSING = new Set();   // paintings that failed to load; not requested again this session
+function wmArtFail(img) { WM_ART_MISSING.add(img.getAttribute("src")); const f = img.closest(".wm-frame"); if (f) f.classList.remove("has-art"); img.remove(); }
 
 function renderWorldMapSvg() {
   const region = WM_REGIONS.find(r => r.id === ui.wmRegion) || wmFrontierRegion();
@@ -81,7 +86,8 @@ function renderWorldMapSvg() {
   }).join("");
   const fp = fi >= 0 ? pts[fi] : null;
   const wiz = fp ? `<text x="${(fp.x + (fp.x > 500 ? 70 : -70)).toFixed(0)}" y="${(fp.y - 52).toFixed(0)}" text-anchor="middle" font-size="40" class="wm-bob">🧙</text>` : "";
-  return `${tabs}<div class="wm-frame has-art" style="aspect-ratio:${WM_W}/${WM_H}">${drawn}
-    <img class="wm-art" src="${region.art}" alt="${region.name} map" decoding="sync" onerror="wmArtFail(this)" draggable="false" />
+  const haveArt = !WM_ART_MISSING.has(region.art);
+  return `${tabs}<div class="wm-frame${haveArt ? " has-art" : ""}" style="aspect-ratio:${WM_W}/${WM_H}">${drawn}
+    ${haveArt ? `<img class="wm-art" src="${region.art}" alt="${region.name} map" decoding="sync" onerror="wmArtFail(this)" draggable="false" />` : ""}
     <svg class="wm-marks" viewBox="0 0 ${WM_W} ${WM_H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the ${region.name}">${marks}${wiz}</svg></div>`;
 }
