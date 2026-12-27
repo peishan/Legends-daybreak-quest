@@ -14,7 +14,14 @@ const WM_REGIONS = [
   { id: "reaches", name: "Reaches",    from: 18, to: 39,   art: "assets/maps/reaches.webp" },
   { id: "heights", name: "Heights",    from: 40, to: 9999, art: "assets/maps/heights.webp" },   // includes the former "Beyond" stops (Lv 100+)
 ];
-const WM_OVERRIDE = {};
+// label side per stop where the default (toward the map centre) would collide: "l" or "r"
+const WM_SIDE = { forest: "r", lake: "r", watchtower: "l" };
+const WM_OVERRIDE = {
+  // Home Lands painting (assets/maps/home-lands.webp)
+  camp: [150, 105], forest: [605, 150], market: [770, 228], fountain: [790, 335], lake: [690, 478],
+  watchtower: [440, 505], stormcorner: [290, 648], ruins: [150, 790], senedrahideout: [335, 890],
+  peak: [485, 955], grove: [715, 1075], causeway: [790, 1240],
+};
 
 function wmOrder() {
   return LOCATIONS.map((l, i) => ({ l, i })).sort((a, b) => (a.l.unlockLv || 1) - (b.l.unlockLv || 1) || a.i - b.i).map(o => o.l);
@@ -56,7 +63,7 @@ function renderWorldMapSvg() {
     <path d="${trail}" fill="none" stroke="#D6B36A" stroke-width="6" stroke-dasharray="8 18" stroke-linecap="round"/></svg>`;
   let fi = -1; stops.forEach((s, i) => { if (!s.loc || state.player.level >= (s.loc.unlockLv || 1)) fi = i; });
   const marks = stops.map((s, i) => {
-    const p = pts[i], left = p.x > 500, lx = left ? p.x - 58 : p.x + 58, anchor = left ? "end" : "start";
+    const p = pts[i], left = WM_SIDE[s.id] ? WM_SIDE[s.id] === "l" : p.x > 500, lx = left ? p.x - 58 : p.x + 58, anchor = left ? "end" : "start";
     if (!s.loc) return `<g data-act="setTab" data-arg="home" style="cursor:pointer"><circle cx="${p.x.toFixed(0)}" cy="${p.y.toFixed(0)}" r="44" fill="#863B50" stroke="#D6B36A" stroke-width="7"/><text x="${p.x.toFixed(0)}" y="${(p.y + 15).toFixed(0)}" text-anchor="middle" font-size="42">🏕️</text><text x="${lx.toFixed(0)}" y="${(p.y + 4).toFixed(0)}" text-anchor="${anchor}" class="wm-name">Aurelune Camp</text><text x="${lx.toFixed(0)}" y="${(p.y + 34).toFixed(0)}" text-anchor="${anchor}" class="wm-sub" fill="#D6B36A">Start here</text></g>`;
     const loc = s.loc, unlocked = state.player.level >= (loc.unlockLv || 1);
     const remaining = LOCATION_COOLDOWN_MS - (ui.now - (state.locations[loc.id] || 0)), ready = unlocked && remaining <= 0;
