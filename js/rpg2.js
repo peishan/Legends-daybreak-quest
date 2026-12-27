@@ -113,18 +113,18 @@ function battleStageHtml(enc) {
   const crew = party.map((m, i) => `<g transform="translate(${[30, 118][i]} ${[150, 148][i]})" opacity=".96"><g class="hot0">${chibiStatic(m.id)}</g></g>`).join("");
   const stageBg = night ? ["#1a1538", "#3b2a63", "#1d3a2b", "#12261c"] : ["#7cbfe8", "#e9f4dc", "#6fa05a", "#497a43"];
   return `<div style="position:relative;margin-bottom:10px"><div class="scene" style="border-width:2px">
-    <svg viewBox="0 0 420 170" preserveAspectRatio="xMidYMid slice">
+    <svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet">
       <defs><linearGradient id="bsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${stageBg[0]}"/><stop offset="1" stop-color="${stageBg[1]}"/></linearGradient>
       <linearGradient id="bgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${stageBg[2]}"/><stop offset="1" stop-color="${stageBg[3]}"/></linearGradient></defs>
-      <rect width="420" height="170" fill="url(#bsky)"/>
+      <g transform="translate(0 66)"><rect y="-66" width="420" height="236" fill="url(#bsky)"/>
       <path d="M0 110 Q70 70 150 105 T300 98 T420 108 V170 H0Z" fill="${night ? "#1f2f3f" : "#6f9a9e"}" opacity=".9"/>
-      <rect y="120" width="420" height="50" fill="url(#bgr)"/>
-      <image href="${auBattleBg(enc, night)}" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
-      ${night && auBattleBg(enc, night) !== "assets/battle/night.webp" ? '<rect width="420" height="170" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="170" fill="#7a4b8f" opacity=".18"/>' : ""}
-      <g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
-      ${crew}${ens}
+      <rect y="120" width="420" height="50" fill="url(#bgr)"/></g>
+      <image href="${auBattleBg(enc, night)}" x="0" y="0" width="420" height="236" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/>
+      ${night && auBattleBg(enc, night) !== "assets/battle/night.webp" ? '<rect width="420" height="236" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="236" fill="#7a4b8f" opacity=".18"/>' : ""}
+      <g transform="translate(0 66)"><g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
+      ${crew}${ens}</g>
     </svg></div>
-    ${renderFxOverlay("enemy") ? `<div style="position:absolute;right:${list.length === 1 ? 70 : 60}px;top:30px;width:0;height:0">${renderFxOverlay("enemy")}</div>` : ""}
+    ${renderFxOverlay("enemy") ? `<div style="position:absolute;right:${list.length === 1 ? 70 : 60}px;top:80px;width:0;height:0">${renderFxOverlay("enemy")}</div>` : ""}
   </div>`;
 }
 function chibiStatic(id) { const d = CHAR_DEFS[id] || CHAR_DEFS.hero; return `<g transform="scale(${d.s * .92})"><g class="bob" style="animation-delay:${(Math.random()).toFixed(2)}s">${charBody(id)}</g></g>`; }
