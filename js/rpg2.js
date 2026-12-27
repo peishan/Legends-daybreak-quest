@@ -80,6 +80,7 @@ const AU_BATTLE_BG = {
   duskmere: "assets/battle/cave.webp", riftgardens: "assets/battle/cave.webp", // Duskmere Hollow, Rift Gardens
   peak: "assets/battle/mountain.webp", cliffs: "assets/battle/mountain.webp",   // Frost Ledge peak, Stormwatch Cliffs
   lastrise: "assets/battle/mountain.webp", daybreakspire: "assets/battle/mountain.webp",
+  evertide: "assets/battle/shore.webp", lake: "assets/battle/shore.webp",           // Evertide Shore, Moonlit Lake
 };
 function auBattleBg(enc) {
   let z = enc && enc.zone;
