@@ -104,6 +104,8 @@ function battleStageHtml(enc) {
       <rect width="420" height="170" fill="url(#bsky)"/>
       <path d="M0 110 Q70 70 150 105 T300 98 T420 108 V170 H0Z" fill="${night ? "#1f2f3f" : "#6f9a9e"}" opacity=".9"/>
       <rect y="120" width="420" height="50" fill="url(#bgr)"/>
+      <image href="assets/battle/forest.webp" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
+      ${night ? '<rect width="420" height="170" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="170" fill="#7a4b8f" opacity=".18"/>' : ""}
       <g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
       ${crew}${ens}
     </svg></div>
