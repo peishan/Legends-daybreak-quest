@@ -994,7 +994,7 @@ const RECIPES = [
 
 const QUEST_CHAINS = [
   { id:"chain_light", title:"First Light", icon:"🌅", steps:[
-      { desc:"Answer 3 Calls", goal:3, track:"totalCheckIns", reward:{gold:20,xp:15} },
+      { desc:"Win 3 Skirmishes", goal:3, track:"totalCheckIns", reward:{gold:20,xp:15} },
       { desc:"Reach a 5-day streak", goal:5, track:"streak", reward:{gold:30,xp:25} },
       { desc:"Craft your first item", goal:1, track:"craftCount", reward:{gold:35,xp:30} },
   ]},
@@ -1011,14 +1011,14 @@ const QUEST_CHAINS = [
 ];
 
 const MILESTONE_QUESTS = [
-  { id:"q_fullmoon", name:"The Full Moon", desc:"Answer 25 Calls total", goal:25, track:"totalCheckIns", reward:{gold:100,xp:80} },
+  { id:"q_fullmoon", name:"The Full Moon", desc:"Win 25 Skirmishes total", goal:25, track:"totalCheckIns", reward:{gold:100,xp:80} },
   { id:"q_bonded", name:"Bonded", desc:"Fully bond with any companion", goal:1, track:"maxBond", reward:{gold:50,xp:40} },
   { id:"q_lv20", name:"Seasoned Mage", desc:"Reach Level 20", goal:20, track:"level", reward:{gold:150,xp:0} },
-  { id:"q_calls100", name:"Century of Calls", desc:"Answer 100 Calls total", goal:100, track:"totalCheckIns", reward:{gold:200,xp:150} },
+  { id:"q_calls100", name:"Century of Skirmishes", desc:"Win 100 Skirmishes total", goal:100, track:"totalCheckIns", reward:{gold:200,xp:150} },
   { id:"q_streak30", name:"Unbroken", desc:"Reach a 30-day streak", goal:30, track:"streak", reward:{gold:180,xp:140} },
   { id:"q_lv35", name:"Veteran of Daybreak", desc:"Reach Level 35", goal:35, track:"level", reward:{gold:280,xp:0} },
   { id:"q_bosses10", name:"Boss Slayer", desc:"Defeat 10 bosses", goal:10, track:"bossesDefeated", reward:{gold:250,xp:200} },
-  { id:"q_calls250", name:"The Long Habit", desc:"Answer 250 Calls total", goal:250, track:"totalCheckIns", reward:{gold:350,xp:280} },
+  { id:"q_calls250", name:"The Long Habit", desc:"Win 250 Skirmishes total", goal:250, track:"totalCheckIns", reward:{gold:350,xp:280} },
   { id:"q_lv50", name:"Living Legend", desc:"Reach Level 50", goal:50, track:"level", reward:{gold:500,xp:0} },
   { id:"q_bosses25", name:"Colossus Slayer", desc:"Defeat 25 bosses", goal:25, track:"bossesDefeated", reward:{gold:450,xp:350} },
   { id:"q_lv60", name:"Beyond Daybreak", desc:"Reach Level 60", goal:60, track:"level", reward:{gold:650,xp:0} },
@@ -1026,7 +1026,7 @@ const MILESTONE_QUESTS = [
 ];
 
 const TASK_POOL = [
-  { id:"t_calls2", desc:"Answer 2 Calls today", goal:2, calc: () => todayLog().count, reward:{gold:8,xp:6} },
+  { id:"t_calls2", desc:"Win 2 Skirmishes today", goal:2, calc: () => todayLog().count, reward:{gold:8,xp:6} },
   { id:"t_roam2", desc:"Visit 2 different locations today", goal:2, calc: () => questValue("locationsToday"), reward:{gold:8,xp:0} },
   { id:"t_make1", desc:"Craft or refine 1 item today", goal:1, calc: () => (state.dailyLog.crafted||0) + (state.dailyLog.refined||0), reward:{gold:10,xp:8} },
   { id:"t_potion1", desc:"Use a potion today", goal:1, calc: () => state.dailyLog.potionsUsed||0, reward:{gold:6,xp:6} },
@@ -1385,12 +1385,12 @@ const AISY_STOCK = [
   { id:"comp_cloak_shadow", price:85 },
 ];
 
-const WEEKLY_TASK = { desc:"Answer 10 Calls this week", goal:10, reward:{gold:80,xp:60} };
+const WEEKLY_TASK = { desc:"Win 10 Skirmishes this week", goal:10, reward:{gold:80,xp:60} };
 
 const BOUNTY_POOL = [
   { id:"b_skirmish2", icon:"⚔️", desc:"Defeat 2 wandering monsters today", goal:2, calc: () => state.dailyLog.skirmishToday||0, reward:{gold:14,xp:10} },
   { id:"b_rest1", icon:"🌙", desc:"Rest at least once today", goal:1, calc: () => state.dailyLog.restToday||0, reward:{gold:10,xp:8} },
-  { id:"b_calls3", icon:"🪄", desc:"Answer 3 Calls today", goal:3, calc: () => todayLog().count, reward:{gold:12,xp:10} },
+  { id:"b_calls3", icon:"🪄", desc:"Win 3 Skirmishes today", goal:3, calc: () => todayLog().count, reward:{gold:12,xp:10} },
   { id:"b_explore3", icon:"🧭", desc:"Visit 3 different locations today", goal:3, calc: () => questValue("locationsToday"), reward:{gold:12,xp:0} },
 ];
 
@@ -1471,7 +1471,7 @@ const ACHIEVEMENTS = [
   { id:"ach_level50", title:"Halfway There", icon:"⭐", desc:"Reach Level 50", check: () => state.player.level >= 50, reward:{gold:60,xp:0} },
   { id:"ach_ascend1", title:"Ascended", icon:"🌟", desc:"Reach Ascension Rank 1", check: () => (state.ascensionRank||0) >= 1, reward:{gold:100,xp:0} },
   { id:"ach_ascend5", title:"Beyond Ascension", icon:"🌠", desc:"Reach Ascension Rank 5", check: () => (state.ascensionRank||0) >= 5, reward:{gold:300,xp:0} },
-  { id:"ach_century", title:"Century Club", icon:"🪄", desc:"Answer 100 Calls", check: () => state.totalCheckIns >= 100, reward:{gold:50,xp:40} },
+  { id:"ach_century", title:"Century Club", icon:"🪄", desc:"Win 100 Skirmishes", check: () => state.totalCheckIns >= 100, reward:{gold:50,xp:40} },
   { id:"ach_bossslayer", title:"Boss Slayer", icon:"💀", desc:"Defeat 10 bosses", check: () => (state.bossesDefeated||0) >= 10, reward:{gold:60,xp:50} },
   { id:"ach_everyshadow", title:"Every Shadow", icon:"👑", desc:"Defeat every unique boss at least once", check: () => BOSSES.every(b => (state.bossesKilled[b.id]||0) > 0), reward:{gold:150,xp:120} },
   { id:"ach_raidvet", title:"Raid Veteran", icon:"🛡️", desc:"Complete 10 Raids", check: () => (state.raidsCompleted||0) >= 10, reward:{gold:70,xp:60} },
@@ -1488,6 +1488,7 @@ const ACHIEVEMENTS = [
 ];
 
 ACHIEVEMENTS.push(...EXPANSION_ACHIEVEMENTS, ...FISHING_ACHIEVEMENTS, ...KITCHEN_ACHIEVEMENTS);
+auHideLifestyleAchievements();
 
 const SNIPPETS = {
   joel: [
@@ -1829,6 +1830,7 @@ function spendCharge(s, now, amount) {
 function defaultState() {
   return {
     saveSchemaVersion: 5,
+    schema: 2,
     theme: "light",
     player: { name:"San", level:1, xp:0, gold:15, hp:60, maxHp:60, mp:30, maxMp:30 },
     equipment: { weapon:null, armor:null, trinket:null, ring1:null, ring2:null, amulet:null, cloak:null },
@@ -5184,7 +5186,7 @@ function ad2Attack(kind){
 }
 
 /* ================= action dispatch ================= */
-const ACTIONS = { beginCall, castSpell, claimCall, visitLocation, craft, equip, equipRing, usePotion, claimQuest,
+const ACTIONS = { buyTavernMeal, beginCall, castSpell, claimCall, visitLocation, craft, equip, equipRing, usePotion, claimQuest,
   claimChainStep, claimTask, claimWeeklyTask, drinkWater, orderTavernItem, claimVigil, chestChoice,
   restNow, fightSkirmish, claimDayQuest, chooseDayQuest, sellMaterial, sellPotion, sellEquipment, usePotionInFight,
   openStory, closeStory, storyNext, storyChoice, claimHitList, trainingAttack,
@@ -5335,8 +5337,8 @@ function renderHome() {
 
   const callCard = card(`
     <div style="padding:20px;text-align:center">
-      <p style="color:${C.inkSoft};font-size:13px;margin:0 0 4px">${isBossDay ? "A boss looms today — takes a bit longer, pays out a lot better." : (charges > 0 ? "A Scroll Wraith stirs nearby. Answer the call instead of the feed." : "Out of Focus for now — but the world's still open to wander.")}</p>
-      <h2 class="disp" style="font-weight:700;font-size:18px;margin:0 0 14px">${isBossDay ? "Boss Day" : "Answer the Call"}</h2>
+      <p style="color:${C.inkSoft};font-size:13px;margin:0 0 4px">${isBossDay ? "A boss looms today — takes a bit longer, pays out a lot better." : (charges > 0 ? "A Scroll Wraith stirs nearby. Step in and fight." : "Out of Focus for now — but the world's still open to wander.")}</p>
+      <h2 class="disp" style="font-weight:700;font-size:18px;margin:0 0 14px">${isBossDay ? "Boss Day" : "Skirmish"}</h2>
       <button data-act="beginCall" ${ready ? "" : "disabled"} style="width:100%;padding:12px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;
         background:${ready ? (isBossDay ? `linear-gradient(135deg, ${C.gold}, ${C.pink})` : `linear-gradient(135deg, ${C.mage}, ${C.mageDeep})`) : C.creamDeep};
         color:${ready ? "white" : C.inkSoft}" class="disp">
@@ -5780,10 +5782,8 @@ function renderHome() {
   const grp = (...parts) => parts.join("");
   return `<div style="display:flex;flex-direction:column;gap:16px">
     ${renderCampScene()}
-    ${comebackCardHtml()}${quickStripHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${weeklyRecapCard}${eventCardHtml()}${heroStatsCardHtml()}${gentleCardHtml()}${treasureCardHtml()}${nudgeCardHtml()}${focusModeCard}
+    ${comebackCardHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${eventCardHtml()}${treasureCardHtml()}
     ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
-    ${rpgAccordion("well", "🍺", "Tavern & Wellness", "Meals, water, sleep, workouts, supplements", grp(tavernCard, wellnessCard, remindersCard, sleepCard, workoutCard), true)}
-    ${rpgAccordion("home", "🏠", "Homestead Ledger", "Bills, notes, cycle, health, Soel's care", grp(billsCard, notebookCard, cyclesCard, sickCard, weighInCard, soelCareCard, prnCard), false)}
     ${rpgAccordion("sat", "🎒", "Satchel", "Materials & potions", satchelCard, false)}
   </div>`;
 }
@@ -5902,6 +5902,9 @@ function renderTavern() {
 }
 
 function renderTavernModal() {
+  return renderTavernShopModal();
+}
+function renderTavernModalLegacy() {
   if (!ui.showTavern) return "";
   const logDate = activeTavernLogDate();
   const isToday = logDate === today();

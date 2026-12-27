@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v17.9";
+const CACHE="aurelune-journey-v18.0";
 const CORE=[
   "./",
   "./index.html",
@@ -27,14 +27,15 @@ const CORE=[
   "./assets/fonts/nunito-latin-800-normal.woff2",
   "./assets/fonts/cinzel-latin-600-normal.woff2",
   "./assets/fonts/cinzel-latin-700-normal.woff2",
-  "./js/rpg.js?v=20261226-17.4",
+  "./js/journey.js?v=20261227-18.0",
+  "./js/rpg.js?v=20261227-18.0.4",
   "./js/rpg2.js?v=20261226-17.3",
   "./js/rpg3.js?v=20261226-17.4",
   "./js/rpg4.js?v=20261025-16.3",
-  "./js/expansion.js?v=20261025-15.0",
+  "./js/expansion.js?v=20261227-18.0.0",
   "./js/worldmap.js?v=20261226-17.9",
   "./js/chapters.js?v=20261226-17.0",
-  "./js/app.js?v=20261226-17.3",
+  "./js/app.js?v=20261227-18.0",
   "./manifest.json"
 ];
 
@@ -58,7 +59,7 @@ self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   const isAppAsset = url.origin === self.location.origin &&
-    (url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("app.js") || url.pathname.endsWith("expansion.js") || url.pathname.endsWith("chapters.js") || url.pathname.endsWith("worldmap.js") || url.pathname.endsWith("rpg.js") || url.pathname.endsWith("rpg2.js") || url.pathname.endsWith("rpg3.js") || url.pathname.endsWith("rpg4.js") || url.pathname.endsWith("rpg.css") || url.pathname.endsWith("aurelune.css") || url.pathname.endsWith("daybreak.css") || url.pathname.endsWith("adventure.css"));
+    (url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("app.js") || url.pathname.endsWith("expansion.js") || url.pathname.endsWith("chapters.js") || url.pathname.endsWith("journey.js") || url.pathname.endsWith("worldmap.js") || url.pathname.endsWith("rpg.js") || url.pathname.endsWith("rpg2.js") || url.pathname.endsWith("rpg3.js") || url.pathname.endsWith("rpg4.js") || url.pathname.endsWith("rpg.css") || url.pathname.endsWith("aurelune.css") || url.pathname.endsWith("daybreak.css") || url.pathname.endsWith("adventure.css"));
 
   if (isAppAsset) {
     event.respondWith(

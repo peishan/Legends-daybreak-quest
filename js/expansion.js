@@ -53,9 +53,9 @@ function habitBuffs() {
   const h = habitDayCompute(today());
   return { water:!!h.w, food:!!h.f, sleep:!!h.s, move:!!h.m, supps:!!h.u, aura:!!(h.w && h.f && h.s && h.m) };
 }
-function habitGoldMult() { const b = habitBuffs(); return (b.water ? 1.1 : 1) * (b.aura ? 1.1 : 1) * mealMult("gold"); }
-function habitXpMult() { const b = habitBuffs(); return (b.food ? 1.1 : 1) * (b.aura ? 1.1 : 1) * (comebackBoostActive() ? 1.5 : 1) * mealMult("xp"); }
-function habitFocusBonus() { return (habitBuffs().move ? 1 : 0) + mealFocus(); }
+function habitGoldMult() { return mealMult("gold"); }   // Aurelune: lifestyle buffs retired
+function habitXpMult() { return (comebackBoostActive() ? 1.5 : 1) * mealMult("xp"); }
+function habitFocusBonus() { return 1 + mealFocus(); }   // flat +1 Focus capacity
 // Persist today's flags so history survives log pruning. Only saves when something changed.
 function recordHabitDay() {
   if (!state.habitHistory || typeof state.habitHistory !== "object") state.habitHistory = {};
@@ -253,7 +253,7 @@ function treasureCardHtml() {
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
         <div style="width:42px;height:42px;border-radius:12px;background:${C.gold}33;display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:22px">${claimed ? "📭" : "🎁"}</span></div>
         <div style="flex:1">
-          <p class="disp" style="font-weight:700;font-size:13px;margin:0">Daily Treasure</p>
+          <p class="disp" style="font-weight:700;font-size:13px;margin:0">Daily Journey Chest</p>
           <p style="font-size:10.5px;color:${C.inkSoft};margin:2px 0 0">${claimed ? (tr.last ? `Today: ${tr.last.icon} ${tr.last.text}` : "Claimed today.") : "One chest a day. Better odds the longer your streak."} · ${got >= 5 || tr.grandClaimed ? "Grand Prize earned ✔️" : `${got}/5 days for this week's Grand Prize`}</p>
         </div>
         ${claimed ? "" : `<button data-act="claimDailyTreasure" class="disp" style="padding:8px 16px;border-radius:9999px;font-size:11.5px;font-weight:700;background:${C.gold};color:white">Open</button>`}
@@ -473,6 +473,7 @@ let habitReminderTimer = null;
 function scheduleHabitReminder() {
   clearTimeout(habitReminderTimer);
   const hour = state.settings && state.settings.reminderHour;
+  return;   // Aurelune: no lifestyle reminders
   if (!state.settings || !state.settings.notificationsEnabled || hour == null || hour < 0) return;
   if (typeof Notification === "undefined" || Notification.permission !== "granted") return;
   const now = new Date(), at = new Date(now);

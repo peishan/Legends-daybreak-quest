@@ -127,7 +127,7 @@ function renderHeader() {
 
 /* ---------------- bottom nav ---------------- */
 function renderNav() {
-  const tabs = [["home", "🏕️", "Camp"], ["explore", "🗺️", "World"], ["party", "🛡️", "Party"], ["bond", "💞", "Bonds"], ["quests", "📜", "Quests"], ["craft", "⚒️", "Forge"], ["calendar", "📅", "Almanac"]];
+  const tabs = [["home", "🏕️", "Camp"], ["explore", "🗺️", "World"], ["party", "🛡️", "Party"], ["bond", "💞", "Bonds"], ["quests", "📜", "Quests"], ["craft", "⚒️", "Forge"]];
   return `<div class="rnav">${tabs.map(([id, ic, lb]) => `<button data-act="setTab" data-arg="${id}" class="${ui.tab === id ? "on" : ""}"><span class="ic">${ic}</span><span class="lb">${lb}</span></button>`).join("")}</div>`;
 }
 
