@@ -82,10 +82,11 @@ const AU_BATTLE_BG = {
   lastrise: "assets/battle/mountain.webp", daybreakspire: "assets/battle/mountain.webp",
   evertide: "assets/battle/shore.webp", lake: "assets/battle/shore.webp",           // Evertide Shore, Moonlit Lake
 };
-function auBattleBg(enc) {
+function auBattleBg(enc, night) {
   let z = enc && enc.zone;
   if (!z) { const L = state.locations || {}; z = Object.keys(L).sort((a, b) => (L[b] || 0) - (L[a] || 0))[0]; }
-  return AU_BATTLE_BG[z] || "assets/battle/forest.webp";
+  if (AU_BATTLE_BG[z]) return AU_BATTLE_BG[z];
+  return night ? "assets/battle/night.webp" : "assets/battle/forest.webp";   // open-field fights get the painted night sky after dark
 }
 function battleStageHtml(enc) {
   const list = encEnemyList(enc);
@@ -118,8 +119,8 @@ function battleStageHtml(enc) {
       <rect width="420" height="170" fill="url(#bsky)"/>
       <path d="M0 110 Q70 70 150 105 T300 98 T420 108 V170 H0Z" fill="${night ? "#1f2f3f" : "#6f9a9e"}" opacity=".9"/>
       <rect y="120" width="420" height="50" fill="url(#bgr)"/>
-      <image href="${auBattleBg(enc)}" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
-      ${night ? '<rect width="420" height="170" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="170" fill="#7a4b8f" opacity=".18"/>' : ""}
+      <image href="${auBattleBg(enc, night)}" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
+      ${night && auBattleBg(enc, night) !== "assets/battle/night.webp" ? '<rect width="420" height="170" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="170" fill="#7a4b8f" opacity=".18"/>' : ""}
       <g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
       ${crew}${ens}
     </svg></div>
