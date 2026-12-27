@@ -15,12 +15,15 @@ const WM_REGIONS = [
   { id: "heights", name: "Heights",    from: 40, to: 9999, art: "assets/maps/heights.webp" },   // includes the former "Beyond" stops (Lv 100+)
 ];
 // label side per stop where the default (toward the map centre) would collide: "l" or "r"
-const WM_SIDE = { forest: "r", lake: "r", watchtower: "l" };
+const WM_SIDE = { forest: "r", lake: "r", watchtower: "l", waypost: "r" };
 const WM_OVERRIDE = {
   // Home Lands painting (assets/maps/home-lands.webp)
   camp: [150, 105], forest: [605, 150], market: [770, 228], fountain: [790, 335], lake: [690, 478],
   watchtower: [440, 505], stormcorner: [290, 648], ruins: [150, 790], senedrahideout: [335, 890],
   peak: [485, 955], grove: [715, 1075], causeway: [790, 1240],
+  // Reaches painting (assets/maps/reaches.webp)
+  quietstacks: [745, 155], canyon: [715, 335], archive: [445, 470], fernlight: [235, 655],
+  cliffs: [255, 835], glassdesert: [695, 960], waypost: [600, 1165],
 };
 
 function wmOrder() {
