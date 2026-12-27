@@ -78,6 +78,8 @@ const AU_BATTLE_BG = {
   ruins: "assets/battle/ruins.webp",
   archive: "assets/battle/cave.webp", fernlight: "assets/battle/cave.webp",   // Hollow Archive, Fernlight Hollow
   duskmere: "assets/battle/cave.webp", riftgardens: "assets/battle/cave.webp", // Duskmere Hollow, Rift Gardens
+  peak: "assets/battle/mountain.webp", cliffs: "assets/battle/mountain.webp",   // Frost Ledge peak, Stormwatch Cliffs
+  lastrise: "assets/battle/mountain.webp", daybreakspire: "assets/battle/mountain.webp",
 };
 function auBattleBg(enc) {
   let z = enc && enc.zone;
