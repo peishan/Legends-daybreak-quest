@@ -73,6 +73,13 @@ function encEnemyList(enc) {
   if (enc.enemies) return enc.enemies.map((e, i) => ({ name: e.name, hp: e.hp, maxHp: e.maxHp, boss: false, target: i === enc.targetIndex }));
   return [{ name: enc.enemyName, hp: enc.enemyHp, maxHp: enc.enemyMaxHp, boss: !!enc.isBoss, target: true }];
 }
+/* Battle backdrop by zone: an encounter's own zone, else the most recently visited location. */
+const AU_BATTLE_BG = { ruins: "assets/battle/ruins.webp" };
+function auBattleBg(enc) {
+  let z = enc && enc.zone;
+  if (!z) { const L = state.locations || {}; z = Object.keys(L).sort((a, b) => (L[b] || 0) - (L[a] || 0))[0]; }
+  return AU_BATTLE_BG[z] || "assets/battle/forest.webp";
+}
 function battleStageHtml(enc) {
   const list = encEnemyList(enc);
   const hitE = ui.fx && ui.fx.enemy, hurtP = ui.fx && ui.fx.player;
@@ -104,7 +111,7 @@ function battleStageHtml(enc) {
       <rect width="420" height="170" fill="url(#bsky)"/>
       <path d="M0 110 Q70 70 150 105 T300 98 T420 108 V170 H0Z" fill="${night ? "#1f2f3f" : "#6f9a9e"}" opacity=".9"/>
       <rect y="120" width="420" height="50" fill="url(#bgr)"/>
-      <image href="assets/battle/forest.webp" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
+      <image href="${auBattleBg(enc)}" x="0" y="0" width="420" height="170" preserveAspectRatio="xMidYMax slice" onerror="this.remove()"/>
       ${night ? '<rect width="420" height="170" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="170" fill="#7a4b8f" opacity=".18"/>' : ""}
       <g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
       ${crew}${ens}

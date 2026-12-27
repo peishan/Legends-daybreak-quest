@@ -600,7 +600,7 @@ function wildsFight() {
   const w = wildsEnsure(), loc = wildsZone(), monster = wildsPickMonster();
   w.actions++; w.fights++; w.fightsTotal++; w.total++;
   const hp = Math.round((20 + state.player.level * 5.5) * monster.hpMod * challengeScale(state.player.level) * (state.eliteMode ? 1.5 : 1));
-  ui.encounter = { isBoss:false, isFree:true, cost:0, enemies:[{ name:monster.name, hp, maxHp:hp }], targetIndex:0, log:[`${loc.icon} ${loc.name}: ${monster.intro}`], resolved:false };
+  ui.encounter = { isBoss:false, isFree:true, zone:loc.id, cost:0, enemies:[{ name:monster.name, hp, maxHp:hp }], targetIndex:0, log:[`${loc.icon} ${loc.name}: ${monster.intro}`], resolved:false };
   save(); render();
 }
 function wildsScaleRewards(enc, reward) {
