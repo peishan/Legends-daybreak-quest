@@ -74,7 +74,11 @@ function encEnemyList(enc) {
   return [{ name: enc.enemyName, hp: enc.enemyHp, maxHp: enc.enemyMaxHp, boss: !!enc.isBoss, target: true }];
 }
 /* Battle backdrop by zone: an encounter's own zone, else the most recently visited location. */
-const AU_BATTLE_BG = { ruins: "assets/battle/ruins.webp" };
+const AU_BATTLE_BG = {
+  ruins: "assets/battle/ruins.webp",
+  archive: "assets/battle/cave.webp", fernlight: "assets/battle/cave.webp",   // Hollow Archive, Fernlight Hollow
+  duskmere: "assets/battle/cave.webp", riftgardens: "assets/battle/cave.webp", // Duskmere Hollow, Rift Gardens
+};
 function auBattleBg(enc) {
   let z = enc && enc.zone;
   if (!z) { const L = state.locations || {}; z = Object.keys(L).sort((a, b) => (L[b] || 0) - (L[a] || 0))[0]; }
