@@ -17,7 +17,18 @@ function enemyKind(name, boss) {
   if (/colossus|titan|golem|giant/.test(n)) return "golem";
   return boss ? "golem" : (["ghost", "blob", "imp"][hashDay(n) % 3]);
 }
+/* Painted enemy sprites (cropped to the figure; feet on y=0). Kinds without art keep the drawn sprite.
+   If an image fails to load the drawn sprite is shown instead. */
+const AU_ENEMY_ART = {
+  blob: { src: "assets/enemies/blob.webp", w: 62, h: 49 },   // Jade Blob (Idle Slime etc.)
+};
 function enemyBody(name, boss) {
+  const kind = enemyKind(name, boss), a = AU_ENEMY_ART[kind];
+  const drawn = enemyBodyDrawn(name, boss);
+  if (!a) return drawn;
+  return `<g style="display:none">${drawn}</g><image href="${a.src}" x="${-a.w / 2}" y="${-a.h}" width="${a.w}" height="${a.h}" onerror="this.previousSibling.style.display='';this.remove()"/>`;
+}
+function enemyBodyDrawn(name, boss) {
   const kind = enemyKind(name, boss), col = ENEMY_PALETTE[hashDay(String(name).replace(/\s*\(.*\)$/, "")) % ENEMY_PALETTE.length];
   const eye = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r || 2.6}" fill="#fff"/><circle cx="${x + .6}" cy="${y + .4}" r="${(r || 2.6) * .5}" fill="#1b1220"/>`;
   const glow = `<ellipse cx="0" cy="-22" rx="30" ry="26" fill="${col}" opacity=".16"/>`;

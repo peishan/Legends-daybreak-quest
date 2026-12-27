@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v18.8";
+const CACHE="aurelune-journey-v18.9";
 const CORE=[
   "./",
   "./index.html",
@@ -25,6 +25,7 @@ const CORE=[
   "./assets/battle/mountain.webp",
   "./assets/battle/shore.webp",
   "./assets/battle/night.webp",
+  "./assets/enemies/blob.webp",
   "./assets/camp/camp-day.webp",
   "./assets/camp/camp-dusk.webp",
   "./assets/camp/camp-night.webp",
@@ -36,7 +37,7 @@ const CORE=[
   "./js/journey.js?v=20261227-18.8.2.0",
   "./js/rpg.js?v=20261227-18.0.4",
   "./js/rpg2.js?v=20261227-18.7.6.5.4.3.1.3",
-  "./js/rpg3.js?v=20261226-17.4",
+  "./js/rpg3.js?v=20261227-18.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
