@@ -21,6 +21,7 @@ function enemyKind(name, boss) {
    If an image fails to load the drawn sprite is shown instead. */
 const AU_ENEMY_ART = {
   blob: { src: "assets/enemies/blob.webp", w: 62, h: 49 },   // Jade Blob (Idle Slime etc.)
+  serpent: { src: "assets/enemies/serpent.webp", w: 58, h: 64 },   // Sapphire Serpent
 };
 function enemyBody(name, boss) {
   const kind = enemyKind(name, boss), a = AU_ENEMY_ART[kind];
