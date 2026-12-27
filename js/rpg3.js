@@ -24,12 +24,13 @@ const AU_ENEMY_ART = {
   serpent: { src: "assets/enemies/serpent.webp", w: 58, h: 64 },   // Sapphire Serpent
   drake: { src: "assets/enemies/drake.webp", w: 76, h: 49 },   // Amethyst Drake
   imp: { src: "assets/enemies/imp.webp", w: 70, h: 48 },   // Crimson Imp (Notification Imp/Gnat, Feed Sprite)
+  wisp: { src: "assets/enemies/wisp.webp", w: 38, h: 50, lift: 8 },   // Moonlight Wisp (floats above its shadow)
 };
 function enemyBody(name, boss) {
   const kind = enemyKind(name, boss), a = AU_ENEMY_ART[kind];
   const drawn = enemyBodyDrawn(name, boss);
   if (!a) return drawn;
-  return `<g style="display:none">${drawn}</g><image href="${a.src}" x="${-a.w / 2}" y="${-a.h}" width="${a.w}" height="${a.h}" onerror="this.previousSibling.style.display='';this.remove()"/>`;
+  return `<g style="display:none">${drawn}</g><image href="${a.src}" x="${-a.w / 2}" y="${-a.h - (a.lift || 0)}" width="${a.w}" height="${a.h}" onerror="this.previousSibling.style.display='';this.remove()"/>`;
 }
 function enemyBodyDrawn(name, boss) {
   const kind = enemyKind(name, boss), col = ENEMY_PALETTE[hashDay(String(name).replace(/\s*\(.*\)$/, "")) % ENEMY_PALETTE.length];
