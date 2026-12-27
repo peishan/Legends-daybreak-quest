@@ -22,6 +22,7 @@ function enemyKind(name, boss) {
 const AU_ENEMY_ART = {
   blob: { src: "assets/enemies/blob.webp", w: 62, h: 49 },   // Jade Blob (Idle Slime etc.)
   serpent: { src: "assets/enemies/serpent.webp", w: 58, h: 64 },   // Sapphire Serpent
+  drake: { src: "assets/enemies/drake.webp", w: 76, h: 49 },   // Amethyst Drake
 };
 function enemyBody(name, boss) {
   const kind = enemyKind(name, boss), a = AU_ENEMY_ART[kind];
