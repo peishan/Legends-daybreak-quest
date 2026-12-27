@@ -211,7 +211,7 @@ function renderCampScene() {
   const hero = chibi(174, 224, { id: "hero", cloak: "#5A4799", hat: "#8063B7", staff: true, emblem: "" });
   const spk = ui.sceneSpeaker ? sceneLine(ui.sceneSpeaker) : sceneLine(null);
   return `<div>
-  <div class="scene"><svg viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your camp">
+  <div class="scene au-camp has-art"><svg class="au-old" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Your camp">
     <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky.top}"/><stop offset="1" stop-color="${sky.bot}"/></linearGradient>
     <linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${night ? "#1F3548" : "#86B09A"}"/><stop offset="1" stop-color="${night ? "#141C35" : "#5C8C7C"}"/></linearGradient></defs>
     <rect width="420" height="250" fill="url(#sky)"/>
@@ -260,7 +260,18 @@ function renderCampScene() {
     ${heroAuraSvg(174, 224)}${hero}${crew.join("")}${soelSprite(236, 232)}
     ${wx}
     <rect width="420" height="250" fill="${dim}" pointer-events="none"/>
-  </svg></div>
+  </svg>
+  <img class="au-camp-art" src="assets/camp/camp-${auCampArt(sky.kind)}.webp" alt="Your camp" decoding="sync" onerror="auCampArtFail(this)" draggable="false" />
+  <svg class="au-camp-hot" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" aria-hidden="false">
+    <g class="hot" data-act="openTavern"><rect x="0" y="60" width="108" height="106" fill="transparent"/><rect class="hl" x="2" y="62" width="104" height="102" rx="6" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="54" y="176" text-anchor="middle">Tavern</text></g>
+    <g class="hot" data-act="setTab" data-arg="craft"><rect x="94" y="98" width="76" height="66" fill="transparent"/><rect class="hl" x="95" y="99" width="74" height="64" rx="6" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="132" y="176" text-anchor="middle">Forge</text></g>
+    <g class="hot" data-act="setTab" data-arg="explore"><rect x="254" y="98" width="46" height="74" fill="transparent"/><rect class="hl" x="255" y="99" width="44" height="72" rx="6" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="277" y="182" text-anchor="middle">World Map</text></g>
+    <g class="hot" data-act="setTab" data-arg="quests"><rect x="306" y="56" width="114" height="108" fill="transparent"/><rect class="hl" x="308" y="58" width="110" height="104" rx="6" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="364" y="176" text-anchor="middle">Quest Board</text></g>
+    <g class="hot" data-act="openKitchen"><rect x="160" y="146" width="66" height="66" fill="transparent"/><rect class="hl" x="161" y="147" width="64" height="64" rx="8" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="193" y="222" text-anchor="middle">Kitchen</text></g>
+    <g class="hot" data-act="openPond"><rect x="288" y="192" width="132" height="48" fill="transparent"/><rect class="hl" x="290" y="194" width="128" height="44" rx="10" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="354" y="222" text-anchor="middle">Pond</text></g>
+    ${campDecorSvg(night, true)}${wx}
+  </svg>
+  <div class="au-crew">${auCrewHtml()}</div></div>
   <div class="dialog${AU_PORTRAITS[ui.sceneSpeaker] ? " has-face" : ""}" data-act="sceneTalk" data-arg="${ui.sceneSpeaker || ""}">
     ${AU_PORTRAITS[ui.sceneSpeaker] ? `<div class="dlg-face">${auFaceImg(ui.sceneSpeaker)}</div>` : ""}
     <span class="plate disp">${escapeHtml(spk.name)}</span>
@@ -335,4 +346,14 @@ function auLanternsSvg(night) {
   return `<path d="M54 130 Q130 152 210 138 T372 132" fill="none" stroke="#9A7B3A" stroke-width="1" opacity=".75"/>
     ${lamp(96, 143)}${lamp(150, 148)}${lamp(212, 139)}${lamp(282, 143)}${lamp(336, 137)}
     <path d="M0 0 H70 Q40 18 0 22Z" fill="#5E8F7C" opacity=".55"/>${wist(10, 6, 38)}${wist(24, 6, 26)}${wist(40, 8, 44)}${wist(56, 6, 30)}`;
+}
+
+
+/* Painted camp (assets/camp): pick the image for the time of day */
+function auCampArt(kind) { return kind === "day" ? "day" : (kind === "dawn" || kind === "dusk") ? "dusk" : "night"; }
+function auCampArtFail(img) { const sc = img.closest(".au-camp"); if (sc) sc.classList.remove("has-art"); img.remove(); }
+/* Who is at camp: the hero, the active party and Soel, as tappable portraits */
+function auCrewHtml() {
+  const ids = ["hero"].concat((state.activeParty || []).filter(id => id !== "soel").slice(0, 3), ["soel"]);
+  return ids.filter(id => AU_PORTRAITS[id]).map(id => `<button data-act="sceneTalk" data-arg="${id}" class="au-crew-face${ui.sceneSpeaker === id ? " on" : ""}" aria-label="Talk to ${id === "hero" ? "yourself" : id}">${auFaceImg(id)}</button>`).join("");
 }

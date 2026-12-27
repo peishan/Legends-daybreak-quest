@@ -33,7 +33,7 @@ function enemyBody(name, boss) {
 }
 
 /* ---------------- camp decor ---------------- */
-function campDecorSvg(night) {
+function campDecorSvg(night, seasonOnly) {
   const t = today(), ev = (typeof activeSeasonalEvent === "function") ? activeSeasonalEvent() : null;
   let out = "";
   const month = parseInt(t.slice(5, 7), 10);
@@ -43,6 +43,7 @@ function campDecorSvg(night) {
   if (ev && ev.id.startsWith("national")) out += `<path d="M0 150 Q105 175 210 150 T420 150" stroke="#f2c14e" stroke-width="1.5" fill="none"/>${Array.from({ length: 8 }).map((_, i) => `<path d="M${25 + i * 52} ${158 + (i % 2 ? 6 : 0)} l8 0 l-4 10Z" fill="${["#f2c14e", "#fff", "#d9232d"][i % 3]}"/>`).join("")}`;
   if (ev && ev.id.startsWith("raya")) out += Array.from({ length: 6 }).map((_, i) => `<g transform="translate(${34 + i * 70} 236)"><rect x="-4" y="-3" width="8" height="4" fill="#9c6f1e"/><ellipse class="flame" cx="0" cy="-7" rx="2.4" ry="4" fill="#ffb347"/></g>`).join("");
   if (!ev && month === 12) out += Array.from({ length: 22 }).map((_, i) => `<circle class="drop" cx="${(i * 19) % 420}" cy="0" r="1.6" fill="#fff" style="animation-duration:3s;animation-delay:${((i * 53) % 30) / 10}s"/>`).join("");
+  if (seasonOnly) return out;   // painted camp already has its own scenery
   // camp growth from stronghold chapters read
   const n = (state.strongholdProgress && state.strongholdProgress.read) ? state.strongholdProgress.read.length : 0;
   if (n >= 1) out += `<g fill="#6b4a33">${Array.from({ length: 12 }).map((_, i) => `<rect x="${158 + i * 8}" y="${200}" width="3" height="10"/>`).join("")}<rect x="158" y="204" width="96" height="2"/></g>`;
