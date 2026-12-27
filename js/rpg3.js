@@ -26,6 +26,7 @@ const AU_ENEMY_ART = {
   imp: { src: "assets/enemies/imp.webp", w: 70, h: 48 },   // Crimson Imp (Notification Imp/Gnat, Feed Sprite)
   wisp: { src: "assets/enemies/wisp.webp", w: 38, h: 50, lift: 8 },   // Moonlight Wisp (floats above its shadow)
   ghost: { src: "assets/enemies/ghost.webp", w: 45, h: 56, lift: 4 },   // Twilight Ghost (Wraith, Specter, Wraithling...)
+  golem: { src: "assets/enemies/golem.webp", w: 49, h: 48 },   // Jadeheart Golem (colossus/titan/giant, and bosses with no other match)
 };
 function enemyBody(name, boss) {
   const kind = enemyKind(name, boss), a = AU_ENEMY_ART[kind];
