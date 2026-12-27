@@ -28,6 +28,8 @@ const WM_OVERRIDE = {
   // Heights painting (assets/maps/heights.webp)
   duskmere: [720, 130], riftgardens: [800, 258], lastrise: [790, 392], daybreakspire: [500, 525],
   evertide: [480, 785], clockwork: [270, 875], windrest: [250, 1072], unwritten: [335, 1310],
+  // Beyond painting (assets/maps/beyond.webp)
+  dawnless: [745, 310], horizon: [405, 895],
 };
 
 function wmOrder() {
