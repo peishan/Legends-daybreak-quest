@@ -78,20 +78,26 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch009" },
   },
-  // Arc II — objectives are live; the chapters stay hidden/locked until their artwork is supplied.
+  // Arc II
   {
-    id: "ch011", num: 11, title: "The First Lesson", arc: "Arc 2", pending: true,
-    pages: [], text: null, trial: "t11",
+    id: "ch011", num: 11, title: "The First Lesson", arc: "Arc 2",
+    pages: ["assets/comics/arc02/aj-ch011-the-first-lesson.png"], text: null, trial: "t11",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch010" },
   },
   {
-    id: "ch012", num: 12, title: "Beyond the Gates", arc: "Arc 2", pending: true,
-    pages: [], text: null, trial: "t12",
+    id: "ch012", num: 12, title: "Beyond the Gates", arc: "Arc 2",
+    pages: ["assets/comics/arc02/aj-ch012-beyond-the-gates.png"], text: null, trial: "t12",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch011" },
   },
-  // 013 "The First Reward": awaiting supplied chapter
+  {
+    id: "ch013", num: 13, title: "The First Reward", arc: "Arc 2",
+    pages: ["assets/comics/arc02/aj-ch013-the-first-reward.png"], text: null, trial: "t13",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch012" },
+  },
+  // 014 "More Than Combat": awaiting supplied chapter
 ];
 
 function auChapterState() {

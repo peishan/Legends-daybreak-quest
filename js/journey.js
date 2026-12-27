@@ -95,6 +95,8 @@ const AU_TRIALS = {
          calc: () => Math.min(1, auChoosing().counters.training || 0) + Math.min(1, auEquippedCount()) },
   t12: { apt: "coop",     name: "Out the Gates",     text: "Complete an Expedition and win a fight with 2+ companions", goal: 2,
          calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, auChoosing().counters.coop || 0) },
+  t13: { apt: "lead",     name: "Return and Claim",  text: "Complete an Expedition and open a Daily Journey Chest", goal: 2,
+         calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0) },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }
