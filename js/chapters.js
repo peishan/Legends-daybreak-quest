@@ -57,6 +57,27 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch006" },
   },
+  {
+    id: "ch008", num: 8, title: "Nothing to Lose", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch008-nothing-to-lose.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch007" },
+  },
+  {
+    id: "ch009", num: 9, title: "The Weight He Carried", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch009-the-weight-he-carried.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch008" },
+  },
+  {
+    id: "ch010", num: 10, title: "The Sorting", arc: "Arc 1",
+    pages: ["assets/comics/arc01/aj-ch010-the-sorting.png"],
+    text: null, objective: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch009" },
+  },
 ];
 
 function auChapterState() {
