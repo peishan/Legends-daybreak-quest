@@ -11,73 +11,87 @@ const AU_CHAPTERS = [
   {
     id: "ch001", num: 1, title: "Never Enough", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch001-never-enough.png"],
-    text: null, objective: null,
+    text: null, trial: "t01",
     reward: { gold: 100, xp: 50 },
     requires: null,
   },
   {
     id: "ch002", num: 2, title: "Letters in the Quiet", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch002-letters-in-the-quiet.png"],
-    text: null, objective: null,
+    text: null, trial: "t02",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch001" },
   },
   {
     id: "ch003", num: 3, title: "The Ultimatum", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch003-the-ultimatum.png"],
-    text: null, objective: null,
+    text: null, trial: "t03",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch002" },
   },
   {
     id: "ch004", num: 4, title: "The Maiden Home", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch004-the-maiden-home.png"],
-    text: null, objective: null,
+    text: null, trial: "t04",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch003" },
   },
   {
     id: "ch005", num: 5, title: "The Door Left Closed", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch005-the-door-left-closed.png"],
-    text: null, objective: null,
+    text: null, trial: "t05",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch004" },
   },
   {
     id: "ch006", num: 6, title: "The Man Behind the Letters", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch006-the-man-behind-the-letters.png"],
-    text: null, objective: null,
+    text: null, trial: "t06",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch005" },
   },
   {
     id: "ch007", num: 7, title: "A Seat by the Hearth", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch007-a-seat-by-the-hearth.png"],
-    text: null, objective: null,
+    text: null, trial: "t07",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch006" },
   },
   {
     id: "ch008", num: 8, title: "Nothing to Lose", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch008-nothing-to-lose.png"],
-    text: null, objective: null,
+    text: null, trial: "t08",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch007" },
   },
   {
     id: "ch009", num: 9, title: "The Weight He Carried", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch009-the-weight-he-carried.png"],
-    text: null, objective: null,
+    text: null, trial: "t09",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch008" },
   },
   {
     id: "ch010", num: 10, title: "The Sorting", arc: "Arc 1",
     pages: ["assets/comics/arc01/aj-ch010-the-sorting.png"],
-    text: null, objective: null,
+    text: null, trial: "t10",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch009" },
   },
+  // Arc II — objectives are live; the chapters stay hidden/locked until their artwork is supplied.
+  {
+    id: "ch011", num: 11, title: "The First Lesson", arc: "Arc 2", pending: true,
+    pages: [], text: null, trial: "t11",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch010" },
+  },
+  {
+    id: "ch012", num: 12, title: "Beyond the Gates", arc: "Arc 2", pending: true,
+    pages: [], text: null, trial: "t12",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch011" },
+  },
+  // 013 "The First Reward": awaiting supplied chapter
 ];
 
 function auChapterState() {
@@ -87,6 +101,7 @@ function auChapterState() {
 }
 function auChapterIndex(id) { return AU_CHAPTERS.findIndex(c => c.id === id); }
 function auChapterLock(c) {
+  if (c.pending && !(c.pages && c.pages.length)) return "Awaiting artwork";
   const r = c.requires; if (!r) return null;
   if (r.level && state.player.level < r.level) return `Reach Level ${r.level}`;
   if (r.chapter && !auChapterState().done[r.chapter]) {
@@ -110,6 +125,7 @@ function chaptersBack() { ui.chapters = { view: "list", id: null }; render(); }
 function completeChapter(id) {
   const cs = auChapterState(), c = AU_CHAPTERS[auChapterIndex(id)];
   if (!c || cs.done[id] || auChapterLock(c)) return;
+  if (c.trial && !auTrialDone(c.trial)) { const t = AU_TRIALS[c.trial]; showToast(`Trial first: ${t.text}`); return; }
   cs.done[id] = Date.now();
   let msg = `${auChNum(c)} complete!`;
   if (c.reward) {
@@ -119,6 +135,14 @@ function completeChapter(id) {
   save(); showToast(msg); render();
 }
 
+function auTrialBoxHtml(id, isDone) {
+  const t = AU_TRIALS[id]; if (!t) return "";
+  const [cur, goal] = auTrialProgress(id), ok = cur >= goal;
+  return `<div style="padding:10px 12px;border-radius:12px;background:${C.creamDeep};margin:10px 0;font-size:12px">
+    <b>Trial · ${t.name}</b> <span style="color:${C.inkSoft}">(${AU_APTITUDES[t.apt]})</span><br>${t.text}
+    <div style="height:6px;border-radius:9999px;background:${C.card};margin-top:6px;overflow:hidden"><div style="height:6px;width:${cur / goal * 100}%;background:${ok ? C.gold : C.mageDeep}"></div></div>
+    <span style="font-size:11px;color:${C.inkSoft}">${isDone ? "Reward claimed" : ok ? "Trial passed — claim the reward below" : `${cur}/${goal}`}</span></div>`;
+}
 function chaptersCardHtml() {
   const cs = auChapterState();
   const done = AU_CHAPTERS.filter(c => cs.done[c.id]).length;
@@ -148,7 +172,7 @@ function renderChaptersModal() {
         <span style="color:${C.inkSoft};font-size:12px">${lock ? "" : isDone ? "Replay ▶" : "Read ▶"}</span></button>`;
     }).join("") || `<p style="font-size:12px;color:${C.inkSoft}">No chapters yet.</p>`;
     return shell(`<div style="padding:18px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">🌙 Aurelune Chapters</p><button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>${rows}</div>`);
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">🌙 Aurelune Chapters</p><button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>${auChoosingCardHtml()}${rows}</div>`);
   }
   const i = auChapterIndex(v.id), c = AU_CHAPTERS[i]; if (!c) return "";
   const prev = AU_CHAPTERS[i - 1], next = AU_CHAPTERS[i + 1];
@@ -164,10 +188,10 @@ function renderChaptersModal() {
     <p class="disp" style="font-weight:700;font-size:17px;margin:0 0 10px">${c.title}</p>
     ${c.pages.map((p, n) => `<img src="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px" />`).join("")}
     ${c.text ? `<p style="font-size:12.5px;line-height:1.55;margin:10px 0">${c.text}</p>` : ""}
-    ${c.objective ? `<div style="padding:10px 12px;border-radius:12px;background:${C.creamDeep};margin:10px 0;font-size:12px"><b>Objective:</b> ${c.objective}</div>` : ""}
+    ${c.trial ? auTrialBoxHtml(c.trial, isDone) : ""}
     ${isDone
       ? `<p style="text-align:center;font-size:11.5px;color:${C.inkSoft};margin:10px 0">✅ Chapter complete</p>`
-      : `<button data-act="completeChapter" data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
+      : `<button data-act="completeChapter" ${c.trial && !auTrialDone(c.trial) ? "disabled" : ""} data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
     <div style="display:flex;gap:8px">${nav(prev, prev && prev.title, t => `◀ ${t}`)}${nav(next, next && next.title, t => `${t} ▶`)}</div>
   </div>`);
 }

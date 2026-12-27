@@ -58,3 +58,84 @@ function renderTavernShopModal() {
       ${meals}${potions}
     </div></div>`;
 }
+
+/* =====================================================================
+   The Choosing — aptitude trials.
+   Trials only READ existing counters (skirmishes, zones, crafting, bosses,
+   expeditions, raids, bonds, party). Two small counters (training, coop) are
+   bumped by hooks in claimFocusReward / claimCall. Rewards are paid by the
+   chapter a trial belongs to, once (state.chapters.done), so nothing re-awards.
+   ===================================================================== */
+const AU_APTITUDES = {
+  magic: "Magical", martial: "Martial", coop: "Cooperation", explore: "Exploration",
+  resource: "Resourcefulness", diplomacy: "Diplomacy", lead: "Leadership",
+};
+function auChoosing() {
+  if (!state.choosing || typeof state.choosing !== "object") state.choosing = {};
+  if (!state.choosing.counters) state.choosing.counters = { training: 0, coop: 0 };
+  return state.choosing;
+}
+function auNote(kind) { const c = auChoosing().counters; c[kind] = (c[kind] || 0) + 1; }
+const auZonesVisited = () => Object.keys(state.locations || {}).filter(k => state.locations[k]).length;
+const auEquippedCount = () => Object.values(state.equipment || {}).filter(Boolean).length;
+const auBonded = () => Object.values(state.affinity || {}).filter(v => v > 0).length;
+const AU_TRIALS = {
+  t01: { apt: "martial",  name: "First Blood",       text: "Win 5 Skirmishes",                 goal: 5,  calc: () => state.totalCheckIns || 0 },
+  t02: { apt: "explore",  name: "Beyond the Camp",   text: "Visit 3 locations",                goal: 3,  calc: auZonesVisited },
+  t03: { apt: "resource", name: "Make Do",           text: "Craft 3 items at the Forge",       goal: 3,  calc: () => state.craftCount || 0 },
+  t04: { apt: "magic",    name: "Amethyst Spark",    text: "Reach Level 5",                    goal: 5,  calc: () => state.player.level },
+  t05: { apt: "coop",     name: "Two by Two",        text: "Have 2 companions in your party",  goal: 2,  calc: () => (state.activeParty || []).length },
+  t06: { apt: "diplomacy",name: "Common Ground",     text: "Build a bond with 2 companions",   goal: 2,  calc: auBonded },
+  t07: { apt: "lead",     name: "Lead the Way",      text: "Complete an Expedition",           goal: 1,  calc: () => state.expeditionsCompleted || 0 },
+  t08: { apt: "martial",  name: "Face the Shadow",   text: "Defeat a boss",                    goal: 1,  calc: () => state.bossesDefeated || 0 },
+  t09: { apt: "explore",  name: "Wider Roads",       text: "Visit 6 locations",                goal: 6,  calc: auZonesVisited },
+  t10: { apt: "coop",     name: "Shield Wall",       text: "Complete a Raid",                  goal: 1,  calc: () => state.raidsCompleted || 0 },
+  // Arc II — wired to the existing Focus/equipment, expedition and combat hooks
+  t11: { apt: "magic",    name: "Focus & Gear",      text: "Equip a crafted item and finish a Focus session", goal: 2,
+         calc: () => Math.min(1, auChoosing().counters.training || 0) + Math.min(1, auEquippedCount()) },
+  t12: { apt: "coop",     name: "Out the Gates",     text: "Complete an Expedition and win a fight with 2+ companions", goal: 2,
+         calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, auChoosing().counters.coop || 0) },
+};
+function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
+function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }
+/* aptitude score = trials passed; a path is "qualified" once any trial in it is passed.
+   Kingdom matching is deliberately NOT mapped yet (needs the kingdom list). */
+function auAptitudeScores() {
+  const sc = {}; Object.keys(AU_APTITUDES).forEach(k => sc[k] = 0);
+  Object.keys(AU_TRIALS).forEach(id => { if (auTrialDone(id)) sc[AU_TRIALS[id].apt]++; });
+  return sc;
+}
+const AU_KINGDOM_MATCH = {};   // aptitude -> [kingdom ids]; filled in when kingdoms are defined
+function auChoosingCardHtml() {
+  const sc = auAptitudeScores();
+  const chips = Object.keys(AU_APTITUDES).map(k => `<span style="font-size:10.5px;padding:4px 10px;border-radius:9999px;background:${sc[k] ? C.mageSoft : C.creamDeep};color:${sc[k] ? C.mageDeep : C.inkSoft};font-weight:700">${AU_APTITUDES[k]} ${sc[k]}</span>`).join("");
+  return `<div style="padding:12px 14px;border-radius:14px;background:${C.creamDeep};margin-bottom:12px">
+    <p class="disp" style="font-weight:700;font-size:13px;margin:0 0 2px">The Choosing</p>
+    <p style="font-size:11px;color:${C.inkSoft};margin:0 0 8px">Every trial you pass shows where you shine. No one wins alone — different aptitudes open different paths.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div></div>`;
+}
+
+/* =====================================================================
+   PREPARED, NOT ACTIVE — nothing below is shown or reachable in the UI.
+   ===================================================================== */
+/* Royal progression stays locked: no royal title is ever returned for San or Joel. */
+function auRoyalTitle(/* id */) { return null; }
+const AU_ROYAL_PLAN = {
+  san:  ["Adventurer", "(locked) Queen — after Aurelune's assignment"],
+  joel: ["Adventurer", "(locked) Protector → Consort → equal Sovereign King, via his own achievements"],
+};
+const AU_REALM = {   // roles only; no story text
+  family:  ["san", "joel", "aisyah", "mezstorm", "eliz", "senedra", "zaki", "soel"],   // internal ids unchanged
+  later:   ["atejoy"],                                                                 // joins later
+  notes:   { mezstorm: "No male transformation.", soel: "Passive familiar: luck and danger detection." },
+  sovereigns: { lewis: { advisor: "jonathan" }, mimi: {} },
+  others:  { aisy: "financial administration (distinct from Aisyah)", jorvin: "independent arcane tinkerer", zul: "logistics officer, licensed inter-kingdom courier" },
+};
+/* Optional commissions / trade / supply deliveries. Empty until quests are written.
+   Level gates are ALWAYS enforced — a courier licence (Zul) never bypasses them. */
+const AU_COMMISSIONS = [];   // { id, giver, kind:"commission"|"trade"|"supply", minLevel, needs:{}, reward:{} }
+function auCommissionAvailable(c) { return !!c && state.player.level >= (c.minLevel || 1); }
+const AU_STRONGHOLD_NEXT = ["settlement", "palace", "treasury", "trade routes", "population & prosperity", "diplomatic relations", "Royal Conclave"];
+const AU_DECREES = [   // reserved for after ascension; each needs its own council interaction + quest + implementation objective
+  "Dissolution of Vows", "Equal Recognition of Children", "Fair Labour", "Freedom of Trade", "Mutual Defence", "Arcane Education",
+].map(name => ({ name, unlocked: false }));

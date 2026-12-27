@@ -1831,6 +1831,7 @@ function defaultState() {
   return {
     saveSchemaVersion: 5,
     schema: 2,
+    choosing: { counters: { training: 0, coop: 0 } },
     theme: "light",
     player: { name:"San", level:1, xp:0, gold:15, hp:60, maxHp:60, mp:30, maxMp:30 },
     equipment: { weapon:null, armor:null, trinket:null, ring1:null, ring2:null, amulet:null, cloak:null },
@@ -3043,6 +3044,7 @@ function claimCall() {
   if (enc.isFree) return claimFreeFight();
   const { gold, xp, drops } = enc.reward;
   const cost = enc.cost || 1;
+  if ((state.activeParty || []).length >= 2) auNote("coop");
   const wasBoss = enc.isBoss;
   const t = today();
   const tLog = todayLog();
@@ -4750,6 +4752,7 @@ function claimFocusReward() {
   const gold = dur * 2, xp = dur * 2;
   state.focusSession = null;
   clearTimeout(focusNotifyTimeout);
+  auNote("training");
   state.dailyLog.focusSessionsToday = (state.dailyLog.focusSessionsToday||0) + 1;
   const leveledUp = grantReward(gold, xp);
   save(); render();
