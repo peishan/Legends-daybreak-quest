@@ -97,7 +97,92 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch012" },
   },
-  // 014 "More Than Combat": awaiting supplied chapter
+  {
+    id: "ch014", num: 14, title: "More Than Combat", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch014-more-than-combat.webp"], text: null, trial: "t14",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch013" },
+  },
+  {
+    id: "ch015", num: 15, title: "A Merchant's Bargain", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch015-a-merchants-bargain.webp"], text: null, trial: "t15",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch014" },
+  },
+  {
+    id: "ch016", num: 16, title: "The Road Ahead", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch016-the-road-ahead.webp"], text: null, trial: "t16",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch015" },
+  },
+  {
+    id: "ch017", num: 17, title: "Hold On", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch017-hold-on.webp"], text: null, trial: "t17",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch016" },
+  },
+  {
+    id: "ch018", num: 18, title: "Beyond the Cave Entrance", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch018-beyond-the-cave-entrance.webp"], text: null, trial: "t18",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch017" },
+  },
+  {
+    id: "ch019", num: 19, title: "What We Almost Lost", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch019-what-we-almost-lost.webp"], text: null, trial: "t19",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch018" },
+  },
+  {
+    id: "ch020", num: 20, title: "A New Dawn", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch020-a-new-dawn.webp"], text: null, trial: "t20",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch019" },
+  },
+  {
+    id: "ch021", num: 21, title: "The Next Trial", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch021-the-next-trial.webp"], text: null, trial: "t21",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch020" },
+  },
+  {
+    id: "ch022", num: 22, title: "Beyond Strength", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch022-beyond-strength.webp"], text: null, trial: "t22",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch021" },
+  },
+  {
+    id: "ch023", num: 23, title: "Letters Across the Distance", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch023-letters-across-the-distance.webp"], text: null, trial: "t23",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch022" },
+  },
+  {
+    id: "ch024", num: 24, title: "The Road Beyond", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch024-the-road-beyond.webp"], text: null, trial: "t24",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch023" },
+  },
+  {
+    id: "ch025", num: 25, title: "Guardian of the Ruins", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch025-guardian-of-the-ruins.webp"], text: null, trial: "t25",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch024" },
+  },
+  {
+    id: "ch026", num: 26, title: "Treasures of the Past", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch026-treasures-of-the-past.webp"], text: null, trial: "t26",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch025" },
+  },
+  {
+    id: "ch027", num: 27, title: "A Gathering of Contestants", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch027-a-gathering-of-contestants.webp"], text: null, trial: "t27",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch026" },
+    introduces: ["lewis", "mimi"],
+  },
+  // 028 onward: awaiting supplied chapters
 ];
 
 function auChapterState() {
@@ -138,6 +223,7 @@ function completeChapter(id) {
     const up = grantReward(c.reward.gold || 0, c.reward.xp || 0);
     msg += ` +${c.reward.gold || 0}g, +${c.reward.xp || 0} XP${up ? " · Level up!" : ""}`;
   }
+  (c.introduces || []).forEach(id => { auCaelora().introduced[id] = true; });   // story hook: characters met in this chapter
   save(); showToast(msg); render();
 }
 

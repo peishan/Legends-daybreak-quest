@@ -362,7 +362,7 @@ const AU_CAMP_SPOTS = {   // id: [x, feetY, depth scale]
 };
 function auCampFolkHtml(kind) {
   const lvl = state.player.level, u = 0.06;
-  const who = ["soel", "hero"].concat(PARTY.filter(p => p.id !== "soel" && (p.unlockLv || 1) <= lvl).map(p => p.id));
+  const who = (passiveActive("soel") ? ["soel"] : []).concat(["hero"]).concat(PARTY.filter(p => p.id !== "soel" && (p.unlockLv || 1) <= lvl).map(p => p.id));
   const mood = kind === "night" || kind === "evening" ? "night" : kind === "dusk" || kind === "dawn" ? "dusk" : "day";
   const figs = who.filter(id => AU_CAMP_SPOTS[id]).map((id, i) => {
     const [x, y, d] = AU_CAMP_SPOTS[id], file = id === "hero" ? "san" : id === "mezstorm" ? "mez" : id;
@@ -375,6 +375,6 @@ function auCampFolkHtml(kind) {
   return `<svg class="au-camp-folk ${mood}" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" aria-label="The camp family">${mood === "day" ? "" : '<ellipse cx="198" cy="214" rx="70" ry="26" fill="#ffb85c" opacity=".18" pointer-events="none"/>'}${figs}</svg>`;
 }
 function auCrewHtml() {
-  const ids = ["hero"].concat((state.activeParty || []).filter(id => id !== "soel").slice(0, 3), ["soel"]);
+  const ids = ["hero"].concat((state.activeParty || []).filter(id => id !== "soel").slice(0, 3), passiveActive("soel") ? ["soel"] : []);
   return ids.filter(id => AU_PORTRAITS[id]).map(id => `<button data-act="sceneTalk" data-arg="${id}" class="au-crew-face${ui.sceneSpeaker === id ? " on" : ""}" aria-label="Talk to ${id === "hero" ? "yourself" : id}">${auFaceImg(id)}</button>`).join("");
 }

@@ -97,6 +97,20 @@ const AU_TRIALS = {
          calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, auChoosing().counters.coop || 0) },
   t13: { apt: "lead",     name: "Return and Claim",  text: "Complete an Expedition and open a Daily Journey Chest", goal: 2,
          calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0) },
+  t14: { apt: "resource", name: "Supplies for All",  text: "Craft 5 items at the Forge",           goal: 5,  calc: () => state.craftCount || 0 },
+  t15: { apt: "diplomacy",name: "Fair Dealing",      text: "Open 2 Daily Journey Chests",          goal: 2,  calc: () => (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0 },
+  t16: { apt: "martial",  name: "Hold the Line",     text: "Defeat 2 bosses",                      goal: 2,  calc: () => state.bossesDefeated || 0 },
+  t17: { apt: "coop",     name: "Side by Side",      text: "Win 10 fights with 2+ companions",     goal: 10, calc: () => auChoosing().counters.coop || 0 },
+  t18: { apt: "martial",  name: "Clear the Cavern",  text: "Win 20 Skirmishes",                    goal: 20, calc: () => state.totalCheckIns || 0 },
+  t19: { apt: "diplomacy",name: "Closer Bonds",      text: "Build a bond with 3 companions",       goal: 3,  calc: auBonded },
+  t20: { apt: "lead",     name: "Onward",            text: "Complete 3 Expeditions",               goal: 3,  calc: () => state.expeditionsCompleted || 0 },
+  t21: { apt: "explore",  name: "A Wider Map",       text: "Visit 10 locations",                   goal: 10, calc: auZonesVisited },
+  t22: { apt: "resource", name: "Fill the Stores",   text: "Craft 10 items at the Forge",          goal: 10, calc: () => state.craftCount || 0 },
+  t23: { apt: "diplomacy",name: "Shared Burdens",    text: "Build a bond with 4 companions",       goal: 4,  calc: auBonded },
+  t24: { apt: "explore",  name: "Off the Trail",     text: "Visit 12 locations",                   goal: 12, calc: auZonesVisited },
+  t25: { apt: "martial",  name: "Break the Guardian",text: "Defeat 3 bosses",                      goal: 3,  calc: () => state.bossesDefeated || 0 },
+  t26: { apt: "resource", name: "Make the Most",     text: "Refine 3 materials",                   goal: 3,  calc: () => state.refineCount || 0 },
+  t27: { apt: "diplomacy",name: "New Faces",         text: "Build a bond with 5 companions",       goal: 5,  calc: auBonded },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }
