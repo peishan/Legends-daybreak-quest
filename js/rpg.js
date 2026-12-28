@@ -271,6 +271,7 @@ function renderCampScene() {
     <g class="hot" data-act="openPond"><rect x="288" y="192" width="132" height="48" fill="transparent"/><rect class="hl" x="290" y="194" width="128" height="44" rx="10" fill="none" stroke="#F5F0E6" stroke-width="2"/><text class="hotlabel" x="354" y="222" text-anchor="middle">Pond</text></g>
     ${campDecorSvg(night, true)}${wx}
   </svg>
+  ${auCampFolkHtml(sky.kind)}
   <div class="au-crew">${auCrewHtml()}</div></div>
   <div class="dialog${AU_PORTRAITS[ui.sceneSpeaker] ? " has-face" : ""}" data-act="sceneTalk" data-arg="${ui.sceneSpeaker || ""}">
     ${AU_PORTRAITS[ui.sceneSpeaker] ? `<div class="dlg-face">${auFaceImg(ui.sceneSpeaker)}</div>` : ""}
@@ -353,6 +354,26 @@ function auLanternsSvg(night) {
 function auCampArt(kind) { return kind === "day" ? "day" : (kind === "dawn" || kind === "dusk") ? "dusk" : "night"; }
 function auCampArtFail(img) { const sc = img.closest(".au-camp"); if (sc) sc.classList.remove("has-art"); img.remove(); }
 /* Who is at camp: the hero, the active party and Soel, as tappable portraits */
+/* Living camp: painted idle sprites placed on the camp painting (viewBox 420x250, feet at y).
+   Tap a figure to talk (same sceneTalk as the portrait chips). Soel is a passive familiar at cat scale. */
+const AU_CAMP_SPOTS = {   // id: [x, feetY, depth scale]
+  soel: [140, 238, 1.0], hero: [170, 226, 1.05], joel: [228, 228, 1.05],
+  aisyah: [62, 172, 0.9], zaki: [132, 172, 0.9], senedra: [288, 184, 0.92], mezstorm: [334, 178, 0.9], eliz: [262, 234, 1.0],
+};
+function auCampFolkHtml(kind) {
+  const lvl = state.player.level, u = 0.06;
+  const who = ["soel", "hero"].concat(PARTY.filter(p => p.id !== "soel" && (p.unlockLv || 1) <= lvl).map(p => p.id));
+  const mood = kind === "night" || kind === "evening" ? "night" : kind === "dusk" || kind === "dawn" ? "dusk" : "day";
+  const figs = who.filter(id => AU_CAMP_SPOTS[id]).map((id, i) => {
+    const [x, y, d] = AU_CAMP_SPOTS[id], file = id === "hero" ? "san" : id === "mezstorm" ? "mez" : id;
+    const k = (typeof AU_PARTY_K !== "undefined" && AU_PARTY_K[id] || 1) * u * d, w = 512 * k, h = 768 * k;
+    return `<g class="au-folk" data-act="sceneTalk" data-arg="${id}" transform="translate(${x} ${y})" style="--d:${(i * 0.45).toFixed(2)}s">
+      <ellipse cx="0" cy="1" rx="${id === "soel" ? 6 : 11 * d}" ry="2.2" fill="rgba(0,0,0,.3)"/>
+      <rect x="${-w * .3}" y="${-720 * k}" width="${w * .6}" height="${720 * k}" fill="transparent"/>
+      <g class="au-folk-in"><image href="assets/party/${file}-idle.webp" x="${-w / 2}" y="${-720 * k}" width="${w}" height="${h}" onerror="this.closest('.au-folk').remove()"/></g></g>`;
+  }).join("");
+  return `<svg class="au-camp-folk ${mood}" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" aria-label="The camp family">${mood === "day" ? "" : '<ellipse cx="198" cy="214" rx="70" ry="26" fill="#ffb85c" opacity=".18" pointer-events="none"/>'}${figs}</svg>`;
+}
 function auCrewHtml() {
   const ids = ["hero"].concat((state.activeParty || []).filter(id => id !== "soel").slice(0, 3), ["soel"]);
   return ids.filter(id => AU_PORTRAITS[id]).map(id => `<button data-act="sceneTalk" data-arg="${id}" class="au-crew-face${ui.sceneSpeaker === id ? " on" : ""}" aria-label="Talk to ${id === "hero" ? "yourself" : id}">${auFaceImg(id)}</button>`).join("");

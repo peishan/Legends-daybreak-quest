@@ -1,11 +1,11 @@
-const CACHE="aurelune-journey-v20.0";
+const CACHE="aurelune-journey-v20.2";
 const CORE=[
   "./",
   "./index.html",
   "./css/daybreak.css?v=20261025-15.0",
   "./css/adventure.css?v=20261025-15.0",
   "./css/rpg.css?v=20261025-16.0",
-  "./css/aurelune.css?v=20261226-17.5",
+  "./css/aurelune.css?v=20261228-20.2",
   "./assets/ui/aurelune-splash.webp",
   "./assets/characters/portraits/san-neutral.webp",
   "./assets/characters/portraits/joel-neutral.webp",
@@ -39,6 +39,7 @@ const CORE=[
   "./assets/party/eliz-idle.webp",
   "./assets/party/senedra-idle.webp",
   "./assets/party/zaki-idle.webp",
+  "./assets/party/soel-idle.webp",
   "./assets/camp/camp-day.webp",
   "./assets/camp/camp-dusk.webp",
   "./assets/camp/camp-night.webp",
@@ -49,7 +50,7 @@ const CORE=[
   "./assets/fonts/cinzel-latin-700-normal.woff2",
   "./js/commissions.js?v=20261228-20.0",
   "./js/journey.js?v=20261227-18.8.2.0",
-  "./js/rpg.js?v=20261227-18.0.4",
+  "./js/rpg.js?v=20261228-20.2.0.4",
   "./js/rpg2.js?v=20261228-19.7.6.7.6.5.4.3.1.3",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
