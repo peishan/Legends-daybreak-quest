@@ -155,3 +155,8 @@ const AU_STRONGHOLD_NEXT = ["settlement", "palace", "treasury", "trade routes", 
 const AU_DECREES = [   // reserved for after ascension; each needs its own council interaction + quest + implementation objective
   "Dissolution of Vows", "Equal Recognition of Children", "Fair Labour", "Freedom of Trade", "Mutual Defence", "Arcane Education",
 ].map(name => ({ name, unlocked: false }));
+
+/* Soel's story beats (comic only). Gameplay unlock stays at Lv 10 so existing saves keep him; these chapter ids are
+   hooks for the story: he is met in ch032 and officially adopted in ch034. Existing familiar mechanics (+1 Luck to-hit,
+   +2 trap sense, Collar, Silver Bell, play) are unchanged; extra Aurelune abilities are deferred until dungeon mechanics need them. */
+const AU_SOEL_STORY = { met: "ch032", adopted: "ch034" };
