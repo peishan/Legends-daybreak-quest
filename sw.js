@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v19.6";
+const CACHE="aurelune-journey-v19.7";
 const CORE=[
   "./",
   "./index.html",
@@ -32,6 +32,13 @@ const CORE=[
   "./assets/enemies/wisp.webp",
   "./assets/enemies/ghost.webp",
   "./assets/enemies/golem.webp",
+  "./assets/party/san-idle.webp",
+  "./assets/party/joel-idle.webp",
+  "./assets/party/aisyah-idle.webp",
+  "./assets/party/mez-idle.webp",
+  "./assets/party/eliz-idle.webp",
+  "./assets/party/senedra-idle.webp",
+  "./assets/party/zaki-idle.webp",
   "./assets/camp/camp-day.webp",
   "./assets/camp/camp-dusk.webp",
   "./assets/camp/camp-night.webp",
@@ -42,7 +49,7 @@ const CORE=[
   "./assets/fonts/cinzel-latin-700-normal.woff2",
   "./js/journey.js?v=20261227-18.8.2.0",
   "./js/rpg.js?v=20261227-18.0.4",
-  "./js/rpg2.js?v=20261227-19.6.7.6.5.4.3.1.3",
+  "./js/rpg2.js?v=20261228-19.7.6.7.6.5.4.3.1.3",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",

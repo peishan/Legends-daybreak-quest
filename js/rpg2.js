@@ -88,6 +88,19 @@ function auBattleBg(enc, night) {
   if (AU_BATTLE_BG[z]) return AU_BATTLE_BG[z];
   return night ? "assets/battle/night.webp" : "assets/battle/forest.webp";   // open-field fights get the painted night sky after dark
 }
+/* Painted party idle poses: 512x768 canvas, face right, feet on y=720. One shared scale keeps relative heights
+   (San = 64 stage units tall); `k` nudges Zaki to ~1.14x San. Missing art falls back to the drawn chibi.
+   Soel is a passive familiar and is never drawn as a combatant. */
+const AU_PARTY_ART = {
+  hero: "san", joel: "joel", aisyah: "aisyah", mezstorm: "mez", eliz: "eliz", senedra: "senedra", zaki: "zaki",
+};
+const AU_PARTY_K = { zaki: 1.098 };
+function auPartySprite(id, drawn) {
+  const f = AU_PARTY_ART[id]; if (!f) return drawn;
+  const u = 0.0936 * (AU_PARTY_K[id] || 1), w = 512 * u, h = 768 * u;
+  return `<g style="display:none">${drawn}</g><ellipse cx="0" cy="2" rx="14" ry="3.5" fill="rgba(0,0,0,.32)"/>` +
+    `<image href="assets/party/${f}-idle.webp" x="${-w / 2}" y="${-720 * u}" width="${w}" height="${h}" onerror="this.previousSibling.previousSibling.style.display='';this.previousSibling.remove();this.remove()"/>`;
+}
 function battleStageHtml(enc) {
   const list = encEnemyList(enc);
   const hitE = ui.fx && ui.fx.enemy, hurtP = ui.fx && ui.fx.player;
@@ -110,7 +123,7 @@ function battleStageHtml(enc) {
       ${lunge && e.target ? `<circle class="burst" cx="0" cy="${big ? -30 : -14}" r="${big ? 34 : 20}" fill="${hitKind === "crit" ? "#ffd34d" : "#ffffff"}"/>` : ""}
     </g>`;
   }).join("");
-  const crew = party.map((m, i) => `<g transform="translate(${[30, 118][i]} ${[150, 148][i]})" opacity=".96"><g class="hot0">${chibiStatic(m.id)}</g></g>`).join("");
+  const crew = party.map((m, i) => `<g transform="translate(${[30, 118][i]} ${[150, 148][i]})" opacity=".96"><g class="hot0">${auPartySprite(m.id, chibiStatic(m.id))}</g></g>`).join("");
   const stageBg = night ? ["#1a1538", "#3b2a63", "#1d3a2b", "#12261c"] : ["#7cbfe8", "#e9f4dc", "#6fa05a", "#497a43"];
   return `<div style="position:relative;margin-bottom:10px"><div class="scene" style="border-width:2px">
     <svg viewBox="0 0 420 236" preserveAspectRatio="xMidYMid meet">
@@ -121,7 +134,7 @@ function battleStageHtml(enc) {
       <rect y="120" width="420" height="50" fill="url(#bgr)"/></g>
       <image href="${auBattleBg(enc, night)}" x="0" y="0" width="420" height="236" preserveAspectRatio="xMidYMid meet" onerror="this.remove()"/>
       ${night && auBattleBg(enc, night) !== "assets/battle/night.webp" ? '<rect width="420" height="236" fill="#0f1230" opacity=".5"/>' : sky.kind === "dusk" || sky.kind === "dawn" ? '<rect width="420" height="236" fill="#7a4b8f" opacity=".18"/>' : ""}
-      <g transform="translate(0 66)"><g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${charBody("hero")}</g></g></g></g></g>
+      <g transform="translate(0 66)"><g class="${heroCls}"><g transform="translate(${lunge ? 0 : 0} 0)"><g style="${lunge ? "animation:lunge .45s ease-out" : ""}"><g transform="translate(78 150)"><g class="bob">${auPartySprite("hero", charBody("hero"))}</g></g></g></g></g>
       ${crew}${ens}</g>
     </svg></div>
     ${renderFxOverlay("enemy") ? `<div style="position:absolute;right:${list.length === 1 ? 70 : 60}px;top:80px;width:0;height:0">${renderFxOverlay("enemy")}</div>` : ""}
