@@ -1832,6 +1832,8 @@ function defaultState() {
     saveSchemaVersion: 5,
     schema: 2,
     choosing: { counters: { training: 0, coop: 0 } },
+    caelora: { milestones: {}, discovered: {}, introduced: {}, affinity: {} },
+    commissions: { items: {}, aidDay: {}, completedCount: 0 },
     theme: "light",
     player: { name:"San", level:1, xp:0, gold:15, hp:60, maxHp:60, mp:30, maxMp:30 },
     equipment: { weapon:null, armor:null, trinket:null, ring1:null, ring2:null, amulet:null, cloak:null },
@@ -5189,7 +5191,7 @@ function ad2Attack(kind){
 }
 
 /* ================= action dispatch ================= */
-const ACTIONS = { buyTavernMeal, beginCall, castSpell, claimCall, visitLocation, craft, equip, equipRing, usePotion, claimQuest,
+const ACTIONS = { openCommissions, closeCommissions, setCommTab, acceptCommission, claimCommission, askAid, cancelAid, confirmAid, buyTavernMeal, beginCall, castSpell, claimCall, visitLocation, craft, equip, equipRing, usePotion, claimQuest,
   claimChainStep, claimTask, claimWeeklyTask, drinkWater, orderTavernItem, claimVigil, chestChoice,
   restNow, fightSkirmish, claimDayQuest, chooseDayQuest, sellMaterial, sellPotion, sellEquipment, usePotionInFight,
   openStory, closeStory, storyNext, storyChoice, claimHitList, trainingAttack,
@@ -5786,7 +5788,7 @@ function renderHome() {
   return `<div style="display:flex;flex-direction:column;gap:16px">
     ${renderCampScene()}
     ${comebackCardHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${eventCardHtml()}${treasureCardHtml()}
-    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
+    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), auCommissionsCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
     ${rpgAccordion("sat", "🎒", "Satchel", "Materials & potions", satchelCard, false)}
   </div>`;
 }
@@ -8059,7 +8061,7 @@ function render() {
     ${ui.showSleepBackfill ? `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(74,59,50,.5)"><div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">📝 Backfill Sleep</p><button data-act="closeSleepBackfill"><span style="color:${C.inkSoft}">✖</span></button></div><p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">If you forgot to start the tracker, enter when you actually fell asleep and when you woke. This is added to your sleep history without changing your live tracker.</p><label style="font-size:10px;color:${C.inkSoft}">Sleep started</label><input id="sleepBackfillStart" type="datetime-local" style="width:100%;margin:4px 0 10px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><label style="font-size:10px;color:${C.inkSoft}">Wake time</label><input id="sleepBackfillEnd" type="datetime-local" style="width:100%;margin:4px 0 12px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><button data-act="saveSleepBackfill" class="disp" style="width:100%;padding:11px;border-radius:16px;font-weight:700;background:${C.mageDeep};color:white">Save Sleep Session</button></div></div>` : ""}
     ${renderAdventure2Modal()}
     ${renderPondModal()}
-    ${renderChaptersModal()}
+    ${renderChaptersModal()}${renderCommissionsModal()}
     ${renderKitchenModal()}
     ${renderSoelModal()}
     ${renderNav()}
