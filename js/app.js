@@ -960,30 +960,30 @@ const RECIPES = [
   { id:"refine_ember", type:"refine", name:"Refine Ember Core", needs:{"Ember Shard":3}, produces:{material:"Ember Core", qty:1}, effect:"3 Ember Shard → 1 Ember Core", icon:"🔥" },
   { id:"refine_starlight", type:"refine", name:"Refine Starlight Weave", needs:{"Starlight Thread":3}, produces:{material:"Starlight Weave", qty:1}, effect:"3 Starlight Thread → 1 Starlight Weave", icon:"🔥" },
   { id:"refine_gel", type:"refine", name:"Refine Gel Solvent", needs:{"Slime Gel":3}, produces:{material:"Gel Solvent", qty:1}, effect:"3 Slime Gel → 1 Gel Solvent", icon:"🔥" },
-  { id:"apprentice_staff", type:"equipment", slot:"weapon", name:"Apprentice Staff", needs:{"Ember Shard":2,"Silver Dust":2}, gold:30, effect:"+3 Attack", bonus:{atk:3}, icon:"🪄" },
-  { id:"woven_robe", type:"equipment", slot:"armor", name:"Woven Robe", needs:{"Slime Gel":3,"Starlight Thread":1}, gold:25, effect:"+15 Max HP", bonus:{hp:15}, icon:"🛡️" },
+  { id:"apprentice_staff", type:"equipment", slot:"weapon", name:"Initiate's Focus", needs:{"Ember Shard":2,"Silver Dust":2}, gold:30, effect:"+3 Attack", bonus:{atk:3}, icon:"🔮" },
+  { id:"woven_robe", type:"equipment", slot:"armor", name:"Initiate's Robe", needs:{"Slime Gel":3,"Starlight Thread":1}, gold:25, effect:"+15 Max HP", bonus:{hp:15}, icon:"🛡️" },
   { id:"lucky_charm", type:"equipment", slot:"trinket", name:"Lucky Charm", needs:{"Moonherb":1,"Starlight Thread":2}, gold:40, effect:"+1 Luck (better to-hit)", bonus:{luck:1}, icon:"💎" },
-  { id:"journeyman_staff", type:"equipment", slot:"weapon", name:"Journeyman Staff", needs:{"Ember Core":2,"Silver Ingot":1}, gold:60, requiresCrafted:"apprentice_staff", effect:"+7 Attack", bonus:{atk:7}, icon:"🪄" },
-  { id:"enchanted_robe", type:"equipment", slot:"armor", name:"Enchanted Robe", needs:{"Gel Solvent":2,"Starlight Weave":1}, gold:55, requiresCrafted:"woven_robe", effect:"+32 Max HP", bonus:{hp:32}, icon:"🛡️" },
+  { id:"journeyman_staff", type:"equipment", slot:"weapon", name:"Ring Focus", needs:{"Ember Core":2,"Silver Ingot":1}, gold:60, requiresCrafted:"apprentice_staff", effect:"+7 Attack", bonus:{atk:7}, icon:"🔮" },
+  { id:"enchanted_robe", type:"equipment", slot:"armor", name:"Journey Outfit", needs:{"Gel Solvent":2,"Starlight Weave":1}, gold:55, requiresCrafted:"woven_robe", effect:"+32 Max HP", bonus:{hp:32}, icon:"🛡️" },
   { id:"radiant_charm", type:"equipment", slot:"trinket", name:"Radiant Charm", needs:{"Silver Ingot":1,"Starlight Weave":2}, gold:70, requiresCrafted:"lucky_charm", effect:"+2 Luck (better to-hit)", bonus:{luck:2}, icon:"💎" },
-  { id:"masters_staff", type:"equipment", slot:"weapon", name:"Master's Staff", needs:{"Ember Core":3,"Legend Shard":2}, gold:120, requiresCrafted:"journeyman_staff", effect:"+14 Attack", bonus:{atk:14}, icon:"🪄" },
+  { id:"masters_staff", type:"equipment", slot:"weapon", name:"Resonant Ring Focus", needs:{"Ember Core":3,"Legend Shard":2}, gold:120, requiresCrafted:"journeyman_staff", effect:"+14 Attack", bonus:{atk:14}, icon:"🔮" },
   { id:"guardian_plate", type:"equipment", slot:"armor", name:"Guardian Plate", needs:{"Gel Solvent":3,"Legend Shard":2}, gold:110, requiresCrafted:"enchanted_robe", effect:"+55 Max HP", bonus:{hp:55}, icon:"🛡️" },
   { id:"sovereign_charm", type:"equipment", slot:"trinket", name:"Sovereign Charm", needs:{"Starlight Weave":2,"Legend Shard":2}, gold:130, requiresCrafted:"radiant_charm", effect:"+3 Luck (better to-hit)", bonus:{luck:3}, icon:"💎" },
-  { id:"archmage_staff", type:"equipment", slot:"weapon", name:"Archmage Staff", needs:{"Ember Core":2,"Legend Shard":4}, gold:200, requiresCrafted:"masters_staff", effect:"+22 Attack", bonus:{atk:22}, icon:"🪄" },
+  { id:"archmage_staff", type:"equipment", slot:"weapon", name:"Archmage Ring Focus", needs:{"Ember Core":2,"Legend Shard":4}, gold:200, requiresCrafted:"masters_staff", effect:"+22 Attack", bonus:{atk:22}, icon:"🔮" },
   { id:"aegis_of_the_guild", type:"equipment", slot:"armor", name:"Aegis of the Guild", needs:{"Gel Solvent":2,"Legend Shard":4}, gold:190, requiresCrafted:"guardian_plate", effect:"+90 Max HP", bonus:{hp:90}, icon:"🛡️" },
   { id:"crown_of_daybreak", type:"equipment", slot:"trinket", name:"Crown of Daybreak", needs:{"Starlight Weave":2,"Legend Shard":4}, gold:210, requiresCrafted:"sovereign_charm", effect:"+5 Luck (better to-hit)", bonus:{luck:5}, icon:"💎" },
-  { id:"echostaff", type:"equipment", slot:"weapon", name:"Echostaff", needs:{"Echo Shard":3,"Ember Core":2}, gold:300, requiresCrafted:"archmage_staff", effect:"+32 Attack, +3 INT", bonus:{atk:32}, abilityBonus:{int:3}, icon:"⚡" },
+  { id:"echostaff", type:"equipment", slot:"weapon", name:"Echo Focus", needs:{"Echo Shard":3,"Ember Core":2}, gold:300, requiresCrafted:"archmage_staff", effect:"+32 Attack, +3 INT", bonus:{atk:32}, abilityBonus:{int:3}, icon:"⚡" },
   { id:"everguard_aegis", type:"equipment", slot:"armor", name:"Everguard Aegis", needs:{"Echo Shard":3,"Gel Solvent":2}, gold:280, requiresCrafted:"aegis_of_the_guild", effect:"+130 Max HP, +3 CON", bonus:{hp:130}, abilityBonus:{con:3}, icon:"🌊" },
   { id:"diadem_of_the_unwritten", type:"equipment", slot:"trinket", name:"Diadem of the Unwritten", needs:{"Echo Shard":3,"Starlight Weave":2}, gold:310, requiresCrafted:"crown_of_daybreak", effect:"+7 Luck, +3 WIS, +2 CHA", bonus:{luck:7}, abilityBonus:{wis:3,cha:2}, icon:"📖" },
   { id:"ring_vigor", type:"equipment", slot:"ring", name:"Ring of Vigor", needs:{"Slime Gel":2,"Silver Dust":1}, gold:20, effect:"+12 Max HP", bonus:{hp:12}, icon:"💍" },
   { id:"ring_precision", type:"equipment", slot:"ring", name:"Ring of Precision", needs:{"Starlight Thread":2,"Moonherb":1}, gold:20, effect:"+2 DEX", bonus:{}, abilityBonus:{dex:2}, icon:"💍" },
   { id:"ring_focus", type:"equipment", slot:"ring", name:"Ring of Focus", needs:{"Ember Shard":2,"Moonherb":1}, gold:20, effect:"+2 INT", bonus:{}, abilityBonus:{int:2}, icon:"💍" },
   { id:"ring_fortune", type:"equipment", slot:"ring", name:"Ring of Fortune", needs:{"Starlight Weave":1,"Silver Ingot":1}, gold:55, effect:"+2 Luck", bonus:{luck:2}, icon:"💍" },
-  { id:"amulet_focus", type:"equipment", slot:"amulet", name:"Amulet of Focus", needs:{"Starlight Thread":2,"Ember Shard":1}, gold:25, effect:"+2 INT, +1 WIS", bonus:{}, abilityBonus:{int:2,wis:1}, icon:"🔯" },
-  { id:"amulet_greater_focus", type:"equipment", slot:"amulet", name:"Greater Amulet of Focus", needs:{"Starlight Weave":2,"Ember Core":1}, gold:90, requiresCrafted:"amulet_focus", effect:"+4 INT, +2 WIS", bonus:{}, abilityBonus:{int:4,wis:2}, icon:"🔯" },
-  { id:"cloak_wanderer", type:"equipment", slot:"cloak", name:"Wanderer's Cloak", needs:{"Slime Gel":2,"Moonherb":1}, gold:25, effect:"+10 Max HP, +1 Luck", bonus:{hp:10,luck:1}, icon:"🧣" },
+  { id:"amulet_focus", type:"equipment", slot:"amulet", name:"Choosing Compass Medallion", needs:{"Starlight Thread":2,"Ember Shard":1}, gold:25, effect:"+2 INT, +1 WIS", bonus:{}, abilityBonus:{int:2,wis:1}, icon:"🧭" },
+  { id:"amulet_greater_focus", type:"equipment", slot:"amulet", name:"Amethyst Pendant", needs:{"Starlight Weave":2,"Ember Core":1}, gold:90, requiresCrafted:"amulet_focus", effect:"+4 INT, +2 WIS", bonus:{}, abilityBonus:{int:4,wis:2}, icon:"🔮" },
+  { id:"cloak_wanderer", type:"equipment", slot:"cloak", name:"Choosing Travel Cloak", needs:{"Slime Gel":2,"Moonherb":1}, gold:25, effect:"+10 Max HP, +1 Luck", bonus:{hp:10,luck:1}, icon:"🧣" },
   { id:"cloak_guardian", type:"equipment", slot:"cloak", name:"Guardian's Cloak", needs:{"Gel Solvent":2,"Herbal Extract":1}, gold:90, requiresCrafted:"cloak_wanderer", effect:"+25 Max HP, +2 CON", bonus:{hp:25}, abilityBonus:{con:2}, icon:"🧣" },
-  { id:"emberforged_blade", type:"equipment", slot:"weapon", name:"Emberforged Blade", needs:{"Legend Shard":5,"Echo Shard":5}, gold:400, requiresCrafted:"echostaff", forgeTier:true, effect:"+40 Attack, +4 INT", bonus:{atk:40}, abilityBonus:{int:4}, icon:"🔥" },
+  { id:"emberforged_blade", type:"equipment", slot:"weapon", name:"Emberforged Focus", needs:{"Legend Shard":5,"Echo Shard":5}, gold:400, requiresCrafted:"echostaff", forgeTier:true, effect:"+40 Attack, +4 INT", bonus:{atk:40}, abilityBonus:{int:4}, icon:"🔥" },
   { id:"aegis_eternal", type:"equipment", slot:"armor", name:"Aegis Eternal", needs:{"Legend Shard":5,"Echo Shard":5}, gold:400, requiresCrafted:"everguard_aegis", forgeTier:true, effect:"+160 Max HP, +4 CON", bonus:{hp:160}, abilityBonus:{con:4}, icon:"🔱" },
   { id:"forgemasters_seal", type:"equipment", slot:"trinket", name:"The Forgemaster's Seal", needs:{"Legend Shard":6,"Echo Shard":6}, gold:500, requiresCrafted:"diadem_of_the_unwritten", forgeTier:true, effect:"+9 Luck, +4 WIS, +3 CHA — Raids cost 1 less Focus", bonus:{luck:9}, abilityBonus:{wis:4,cha:3}, icon:"⚒️" },
   { id:"undying_ember", type:"equipment", slot:"weapon", name:"The Undying Ember", needs:{"Ascendant Core":4,"Legend Shard":4,"Echo Shard":4}, gold:650, requiresCrafted:"emberforged_blade", ascendantTier:true, effect:"+55 Attack, +5 INT", bonus:{atk:55}, abilityBonus:{int:5}, icon:"🌠" },
@@ -1331,6 +1331,7 @@ const BOUNTY_GEAR = [
 const BOUNTY_GEAR_MILESTONES = [3, 7, 12];
 
 const COMPANION_GEAR = [
+  { id:"comp_joel_sword", name:"Joel's Travelling Sword", icon:"🗡️", slot:"weapon", only:"joel", dmgBonus:4, hitBonus:1, needs:{"Ember Shard":2,"Silver Ingot":1}, gold:40 },
   { id:"comp_blade", name:"Companion's Blade", icon:"⚔️", slot:"weapon", dmgBonus:3, hitBonus:0, needs:{"Ember Shard":2,"Silver Dust":1}, gold:25 },
   { id:"comp_greatblade", name:"Companion's Greatblade", icon:"🗡️", slot:"weapon", dmgBonus:9, hitBonus:2, needs:{"Legend Shard":2}, gold:120 },
   { id:"comp_gauntlets", name:"Companion's Gauntlets", icon:"🥊", slot:"gloves", dmgBonus:5, hitBonus:1, needs:{"Ember Core":2,"Silver Ingot":1}, gold:60 },
@@ -1349,7 +1350,7 @@ const COMPANION_GEAR = [
 ];
 
 const FAMILIAR_TRINKETS = [
-  { id:"soel_collar", name:"Soel's Collar", icon:"🔔", luckBonus:1, trapBonus:0, needs:{"Starlight Thread":2,"Moonherb":1}, gold:20 },
+  { id:"soel_collar", name:"Soel's Star Collar", icon:"🧭", luckBonus:1, trapBonus:0, needs:{"Starlight Thread":2,"Moonherb":1}, gold:20 },
   { id:"soel_bell", name:"Soel's Silver Bell", icon:"🎐", luckBonus:0, trapBonus:3, needs:{"Silver Ingot":1,"Starlight Weave":1}, gold:50 },
 ];
 
@@ -3370,6 +3371,7 @@ function assignCompanionGear(combinedArg) {
     const item = COMPANION_GEAR.find(g => g.id === itemId);
     const expectedItemSlot = (targetSlot === "ring1" || targetSlot === "ring2") ? "ring" : targetSlot;
     if (!item || item.slot !== expectedItemSlot) return;
+    if (item.only && item.only !== companionId) { showToast(`${item.name} is only for ${(PARTY.find(p => p.id === item.only)||{}).name || item.only}.`); return; }
     state.companionGearOwned[itemId] -= 1;
     state.companionEquipment[companionId][targetSlot] = itemId;
   }
@@ -6346,7 +6348,7 @@ function renderParty() {
       const itemSlot = itemSlotType || targetSlot;
       const assignedId = equipped[targetSlot];
       const assignedGear = assignedId ? COMPANION_GEAR.find(g => g.id === assignedId) : null;
-      const availableGear = COMPANION_GEAR.filter(g => g.slot === itemSlot && (state.companionGearOwned[g.id]||0) > 0);
+      const availableGear = COMPANION_GEAR.filter(g => g.slot === itemSlot && (!g.only || g.only === m.id) && (state.companionGearOwned[g.id]||0) > 0);
       return `
         <div style="margin-top:8px">
           <p style="font-size:10px;color:${C.inkSoft};margin:0 0 5px">${slotLabel}: ${assignedGear ? `${assignedGear.icon} ${assignedGear.name}` : "Empty"}</p>
