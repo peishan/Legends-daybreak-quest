@@ -278,7 +278,8 @@ function renderChaptersModal() {
       <button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>
     <p style="font-size:10.5px;font-weight:700;color:${C.inkSoft};margin:0">${c.arc} · ${auChNum(c)}</p>
     <p class="disp" style="font-weight:700;font-size:17px;margin:0 0 10px">${c.title}</p>
-    ${c.pages.map((p, n) => `<img src="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px" />`).join("")}
+    <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 6px">Tap a page to zoom.</p>
+    ${c.pages.map((p, n) => `<img src="${p}" data-act="zoomComic" data-arg="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px;cursor:zoom-in" />`).join("")}
     ${c.text ? `<p style="font-size:12.5px;line-height:1.55;margin:10px 0">${c.text}</p>` : ""}
     ${c.trial ? auTrialBoxHtml(c.trial, isDone) : ""}
     ${isDone
@@ -286,4 +287,70 @@ function renderChaptersModal() {
       : `<button data-act="completeChapter" ${c.trial && !auTrialDone(c.trial) ? "disabled" : ""} data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
     <div style="display:flex;gap:8px">${nav(prev, prev && prev.title, t => `◀ ${t}`)}${nav(next, next && next.title, t => `${t} ▶`)}</div>
   </div>`);
+}
+
+
+/* ---------- Camp objective line ---------- */
+function auTrialWhere(text) {
+  const t = text.toLowerCase();
+  if (/skirmish/.test(t)) return "Use the big Skirmish button just below (it costs 1 Focus). Wilds, dungeon and Expedition fights don\u2019t count.";
+  if (/expedition|raid/.test(t)) return "Start one from Guild & Adventures on the Camp tab.";
+  if (/boss/.test(t)) return "Bosses appear on Boss Days and in Guild & Adventures.";
+  if (/craft|refine/.test(t)) return "Use the Forge tab.";
+  if (/bond|companion/.test(t) && !/fight|expedition/.test(t)) return /party/.test(t) ? "Pick companions on the Party tab." : "Spend time with companions on the Bonds tab.";
+  if (/locations/.test(t)) return "Visit places on the World tab.";
+  if (/chest/.test(t)) return "Open the Daily Journey Chest on the Camp tab.";
+  if (/level/.test(t)) return "Fights and quests all give XP.";
+  return "";
+}
+function auObjectiveHtml() {
+  const cs = auChapterState();
+  const c = AU_CHAPTERS.find(x => !cs.done[x.id]);
+  const box = (inner, act) => `<div ${act ? `data-act="${act}"` : ""} style="padding:12px 14px;border-radius:16px;background:${C.mageSoft};border:1px solid ${C.border};font-size:12px;line-height:1.45;${act ? "cursor:pointer" : ""}">${inner}</div>`;
+  if (!c) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>You\u2019ve read every chapter so far. New chapters will appear here.`, "openChapters");
+  const lock = auChapterLock(c);
+  if (lock) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>${auChNum(c)} \u2014 ${lock}.`, "openChapters");
+  const t = c.trial ? AU_TRIALS[c.trial] : null;
+  if (!t || auTrialDone(c.trial)) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>${auChNum(c)}, \u201c${c.title}\u201d, is ready. Read it to claim <b>${c.reward.gold}g + ${c.reward.xp} XP</b>. <span style="color:${C.mageDeep};font-weight:700">Open \u25B6</span>`, "openChapters");
+  const [cur, goal] = auTrialProgress(c.trial), where = auTrialWhere(t.text);
+  return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b> <span style="color:${C.inkSoft}">\u00B7 ${auChNum(c)}</span><br>${t.text} <b>(${cur}/${goal})</b>${where ? `<br><span style="color:${C.inkSoft}">${where}</span>` : ""}`, "openChapters");
+}
+
+/* ---------- Full-screen comic zoom (own pinch/pan; page zoom stays disabled for the rest of the game) ---------- */
+function zoomComic(src) {
+  if (!src || document.getElementById("auZoom")) return;
+  const ov = document.createElement("div"); ov.id = "auZoom";
+  ov.style.cssText = "position:fixed;inset:0;z-index:300;background:rgba(8,8,18,.97);touch-action:none;overflow:hidden;overscroll-behavior:contain";
+  ov.innerHTML = `<img alt="" draggable="false" style="position:absolute;left:0;top:0;width:100%;height:auto;transform-origin:0 0;user-select:none;-webkit-user-drag:none;will-change:transform">
+    <div style="position:absolute;top:10px;right:10px;display:flex;gap:8px;z-index:2">
+      <button data-z="out" aria-label="Zoom out" style="width:40px;height:40px;border-radius:50%;background:#fffd;font-size:20px;font-weight:700">\u2212</button>
+      <button data-z="in" aria-label="Zoom in" style="width:40px;height:40px;border-radius:50%;background:#fffd;font-size:20px;font-weight:700">+</button>
+      <button data-z="x" aria-label="Close" style="width:40px;height:40px;border-radius:50%;background:#fffd;font-size:18px;font-weight:700">\u2716</button></div>
+    <p style="position:absolute;left:0;right:0;bottom:10px;text-align:center;color:#fffa;font-size:11px;margin:0;pointer-events:none">Pinch, double-tap or use + / \u2212 to zoom \u00B7 drag to move</p>`;
+  const img = ov.querySelector("img"); img.src = src;
+  let sc = 1, tx = 0, ty = 0;
+  const pts = new Map(); let lastDist = 0, lastTap = 0, moved = false;
+  const dims = () => ({ vw: ov.clientWidth, vh: ov.clientHeight, w: ov.clientWidth, h: img.clientHeight });
+  const clamp = () => { const d = dims(), W = d.w * sc, H = d.h * sc;
+    tx = W <= d.vw ? (d.vw - W) / 2 : Math.min(0, Math.max(d.vw - W, tx));
+    ty = H <= d.vh ? 0 : Math.min(0, Math.max(d.vh - H, ty)); };
+  const apply = () => { clamp(); img.style.transform = `translate(${tx}px,${ty}px) scale(${sc})`; };
+  const zoomAt = (ns, cx, cy) => { ns = Math.min(5, Math.max(1, ns)); const k = ns / sc; tx = cx - (cx - tx) * k; ty = cy - (cy - ty) * k; sc = ns; apply(); };
+  const close = () => { ov.remove(); document.removeEventListener("keydown", onKey); };
+  const onKey = e => { if (e.key === "Escape") close(); };
+  document.addEventListener("keydown", onKey);
+  ov.addEventListener("click", e => { const z = e.target.closest && e.target.closest("[data-z]"); if (!z) return;
+    const d = dims(); if (z.dataset.z === "x") close(); else zoomAt(sc * (z.dataset.z === "in" ? 1.5 : 1 / 1.5), d.vw / 2, d.vh / 2); });
+  ov.addEventListener("pointerdown", e => { if (e.target.closest("[data-z]")) return; ov.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = false;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; lastDist = Math.hypot(a.x - b.x, a.y - b.y); } });
+  ov.addEventListener("pointermove", e => { const p = pts.get(e.pointerId); if (!p) return;
+    if (pts.size === 2) { pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); const [a, b] = [...pts.values()], dist = Math.hypot(a.x - b.x, a.y - b.y);
+      if (lastDist) zoomAt(sc * dist / lastDist, (a.x + b.x) / 2, (a.y + b.y) / 2); lastDist = dist; moved = true; }
+    else { const dx = e.clientX - p.x, dy = e.clientY - p.y; if (Math.abs(dx) + Math.abs(dy) > 2) moved = true; tx += dx; ty += dy; pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); apply(); } });
+  const up = e => { if (!pts.has(e.pointerId)) return; pts.delete(e.pointerId); lastDist = 0;
+    if (!moved && pts.size === 0) { const now = Date.now(); if (now - lastTap < 320) { zoomAt(sc > 1.2 ? 1 : 2.5, e.clientX, e.clientY); lastTap = 0; } else lastTap = now; } };
+  ov.addEventListener("pointerup", up); ov.addEventListener("pointercancel", up);
+  ov.addEventListener("wheel", e => { e.preventDefault(); zoomAt(sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
+  img.addEventListener("load", apply);
+  document.body.appendChild(ov); apply();
 }

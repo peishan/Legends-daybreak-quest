@@ -4878,7 +4878,7 @@ function chestChoice(choice) {
   }
 }
 
-function setTab(id) { ui.tab = id; render(); }
+function setTab(id) { ui.tab = id; render(); window.scrollTo(0, 0); if (document.scrollingElement) document.scrollingElement.scrollTop = 0; const ap = document.getElementById("app"); if (ap) ap.scrollTop = 0; }
 function monthShift(delta) { ui.monthCursor = new Date(ui.monthCursor.getFullYear(), ui.monthCursor.getMonth()+delta, 1); render(); }
 function openBackup() { ui.showBackup = true; ui.importMsg = ""; render(); }
 function closeBackup() { ui.showBackup = false; render(); }
@@ -5209,7 +5209,7 @@ const ACTIONS = { openCommissions, closeCommissions, setCommTab, acceptCommissio
   openBackup, closeBackup, copyBackup, restoreBackup, closeEncounter, toggleTheme, buyFromMimi, buyFromAisy,
   openCompanionQuest, closeCompanionQuest, companionQuestNext, ascend,
   visitLandmark, openZoneDetail, closeZoneDetail,
-  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
+  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, zoomComic, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
   pickupSideQuest, turninSideQuest,
   toggleReminder, startFocusMode, cancelFocusMode, claimFocusReward,
   exportSaveFile, triggerImportFile,
@@ -5789,6 +5789,7 @@ function renderHome() {
   const grp = (...parts) => parts.join("");
   return `<div style="display:flex;flex-direction:column;gap:16px">
     ${renderCampScene()}
+    ${auObjectiveHtml()}
     ${comebackCardHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${eventCardHtml()}${treasureCardHtml()}
     ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), auCommissionsCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
     ${rpgAccordion("sat", "🎒", "Satchel", "Materials & potions", satchelCard, false)}
