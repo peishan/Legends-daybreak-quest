@@ -182,7 +182,49 @@ const AU_CHAPTERS = [
     requires: { chapter: "ch026" },
     introduces: ["lewis", "mimi"],
   },
-  // 028 onward: awaiting supplied chapters
+  {
+    id: "ch028", num: 28, title: "Different Talents", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch028-different-talents.webp"], text: null, trial: "t28",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch027" },
+  },
+  {
+    id: "ch029", num: 29, title: "Coastal Expedition", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch029-coastal-expedition.webp"], text: null, trial: "t29",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch028" },
+  },
+  {
+    id: "ch030", num: 30, title: "Towards the Unknown", arc: "Arc 3",
+    pages: ["assets/comics/arc03/aj-ch030-towards-the-unknown.webp"], text: null, trial: "t30",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch029" },
+  },
+  {
+    id: "ch031", num: 31, title: "A New Look", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch031-a-new-look.webp"], text: null, trial: "t31",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch030" },
+  },
+  {
+    id: "ch032", num: 32, title: "An Unexpected Encounter", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch032-an-unexpected-encounter.webp"], text: null, trial: "t32",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch031" },
+  },
+  {
+    id: "ch033", num: 33, title: "A Little Trust", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch033-a-little-trust.webp"], text: null, trial: "t33",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch032" },
+  },
+  {
+    id: "ch034", num: 34, title: "Welcome, Soel", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch034-welcome-soel.webp"], text: null, trial: "t34",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch033" },
+  },
+  // 035 onward: awaiting supplied chapters
 ];
 
 function auChapterState() {
@@ -293,6 +335,9 @@ function renderChaptersModal() {
 /* ---------- Camp objective line ---------- */
 function auTrialWhere(text) {
   const t = text.toLowerCase();
+  if (/soel/.test(t) && /play/.test(t)) return "Open Soel\u2019s card on the Party tab and tap Play.";
+  if (/trinket/.test(t)) return "Craft one in the Forge tab (Soel\u2019s Trinkets) once you have the materials.";
+  if (/equip/.test(t)) return "Equip gear from the Party or Forge tab.";
   if (/skirmish/.test(t)) return "Use the big Skirmish button just below (it costs 1 Focus). Wilds, dungeon and Expedition fights don\u2019t count.";
   if (/expedition|raid/.test(t)) return "Start one from Guild & Adventures on the Camp tab.";
   if (/boss/.test(t)) return "Bosses appear on Boss Days and in Guild & Adventures.";

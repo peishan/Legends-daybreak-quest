@@ -3397,6 +3397,7 @@ function playWithSoel() {
   ensureDaily();
   if (state.soelPlay.count >= SOEL_PLAY_CAP) return;
   state.soelPlay.count += 1;
+  auNote("soel");
   const line = SOEL_PLAY_LINES[Math.floor(Math.random()*SOEL_PLAY_LINES.length)];
   state.player.gold += 1;
   save(); render();

@@ -111,6 +111,13 @@ const AU_TRIALS = {
   t25: { apt: "martial",  name: "Break the Guardian",text: "Defeat 3 bosses",                      goal: 3,  calc: () => state.bossesDefeated || 0 },
   t26: { apt: "resource", name: "Make the Most",     text: "Refine 3 materials",                   goal: 3,  calc: () => state.refineCount || 0 },
   t27: { apt: "diplomacy",name: "New Faces",         text: "Build a bond with 5 companions",       goal: 5,  calc: auBonded },
+  t28: { apt: "magic",    name: "Different Gifts",   text: "Equip 3 items",                        goal: 3,  calc: auEquippedCount },
+  t29: { apt: "lead",     name: "Shore Watch",       text: "Complete 5 Expeditions",               goal: 5,  calc: () => state.expeditionsCompleted || 0 },
+  t30: { apt: "explore",  name: "Towards the Unknown", text: "Visit 14 locations",                 goal: 14, calc: auZonesVisited },
+  t31: { apt: "resource", name: "Road-Ready",        text: "Craft 12 items at the Forge",          goal: 12, calc: () => state.craftCount || 0 },
+  t32: { apt: "explore",  name: "A Curious Sound",   text: "Reach Level 10",                       goal: 10, calc: () => state.player.level },
+  t33: { apt: "diplomacy",name: "A Little Trust",    text: "Play with Soel 3 times",               goal: 3,  calc: () => auChoosing().counters.soel || 0 },
+  t34: { apt: "diplomacy",name: "A Collar for Soel", text: "Craft a trinket for Soel",             goal: 1,  calc: () => (state.familiarTrinket ? 1 : 0) + Object.values(state.familiarTrinketOwned || {}).reduce((a, b) => a + b, 0) },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }
