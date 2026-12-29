@@ -7784,51 +7784,16 @@ function renderSettingsModal() {
         <button data-act="closeSettings"><span style="color:${C.inkSoft}">✖</span></button>
       </div>
 
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">Mediterranean Carb Target</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Mediterranean eating does not have a fixed carb limit. Your current transition target is ${state.settings.carbLimit}g/day; this is a practical tracking target, not a definition of the diet.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${carbButtons}</div>
-
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.sage};margin:0 0 6px">🌱 Vegetarian Day Carb Limit</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">More forgiving on lunar 1st/15th (2×/month) — currently ${state.settings.vegDayCarbLimit}g/day, vegetarian meals lean carbier.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${vegCarbButtons}</div>
-
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.gold};margin:0 0 6px">🍰 Slack Day Carb Limit</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">The limit for any day you mark as a Slack Day from the Calendar — currently ${state.settings.slackDayCarbLimit}g. Use it deliberately, not automatically.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${slackCarbButtons}</div>
-
       ${rpgSettingsHtml()}
       ${rpg2SettingsHtml()}
       ${titleSettingsHtml()}
-      ${reminderSettingsHtml()}
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.pink};margin:0 0 6px">🔥 Daily Calorie Goal</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Shown beside your carb budget in the Tavern — currently ${calorieGoal()} kcal/day. A guide, not a rule.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${kcalButtons}</div>
-
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.pink};margin:0 0 6px">🍬 Period Sweet-Bite Bonus</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Extra carbs allowed on day 1–2 of your period (on top of your normal limit) — currently +${state.settings.periodSweetBiteBonus}g.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${periodBonusButtons}</div>
-
       <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">🌅 Daily Reset Time</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">When your "day" rolls over — carbs, water, streak, reminders, all of it. Currently ${resetHourLabel(state.settings.dayResetHour)}. Log anything before that time and it still counts toward the previous day.</p>
+      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">When your "day" rolls over — daily chests, Skirmish limits and streaks. Currently ${resetHourLabel(state.settings.dayResetHour)}. Anything before that time still counts towards the previous day.</p>
       <div style="display:flex;gap:6px;margin-bottom:16px">${resetHourButtons}</div>
 
       <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">🔠 Text Size</p>
       <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Scales text across the whole app.</p>
       <div style="display:flex;gap:6px;margin-bottom:16px">${textScaleButtons}</div>
-
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">Water Goal</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Currently ${state.water.goal} cups/day.</p>
-      <div style="display:flex;gap:6px;margin-bottom:16px">${waterButtons}</div>
-
-      <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">📋 Bill Due Days</p>
-      <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Which day of the month each bill is due.</p>
-      <div style="display:flex;gap:8px;margin-bottom:16px">
-        ${Object.entries(BILL_LABELS).map(([billId,info]) => `
-          <div style="flex:1;display:flex;align-items:center;gap:6px;padding:8px 10px;background:${C.creamDeep};border-radius:12px">
-            <span style="font-size:14px">${info.icon}</span>
-            <input type="number" min="1" max="28" value="${state.bills[billId].dueDay}" onchange="ACTIONS.setBillDueDay('${billId}|'+this.value)" style="width:36px;border:none;background:transparent;font-size:13px;font-weight:700;color:${C.ink}" />
-          </div>`).join("")}
-      </div>
 
       <p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">Notifications</p>
       <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">${notifStatus}. Only covers your Focus timer finishing — this app can't reliably notify you after it's fully closed.</p>
