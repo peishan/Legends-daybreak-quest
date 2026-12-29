@@ -1,0 +1,46 @@
+# Aurelune Journey — notes and "can wait" ideas
+
+Parked items, not scheduled. Nothing here is built unless marked done. Last updated with the branch `ccr-9114a976-149weh`.
+
+## Story and chapters
+- Chapters 035–040 (Arc IV) are not supplied yet. The Arc IV splash currently switches on once Chapter 034 is complete; it may move to 035 when that chapter is integrated (confirm).
+- Chapter 034 art: the speech bubble reads "S from San, oel from Joel" (lettering glitch). Consider regenerating that panel.
+- Chapter trials (t01–t34) are placeholder objectives built from existing counters; review targets once the pacing is felt in play.
+- Soel story hooks: met in 032, adopted in 034 (recorded as `AU_SOEL_STORY`; no gameplay effect). Soel stays unlocked at Level 10 for existing saves.
+- The Choosing: kingdom matching (`AU_KINGDOM_MATCH`) is empty until the kingdom list is supplied. The Choosing's underlying system stays a late-story reveal; never show it in player-visible text.
+- Royal titles for San and Joel stay locked; royal progression is not built.
+
+## Soel
+- Existing mechanics stay as they are: +1 Luck (to-hit), +2 trap sense, Collar and Silver Bell, daily play, bag toggle.
+- Extra Aurelune-only abilities (the Keen Senses / Curious Paws / Treasure Seeker / Familiar Bond / Danger Sense ideas) wait until the relevant dungeon mechanics exist (perception, lockpicking, hidden treasure). The proposed +2 values are unconfirmed.
+- Soel is never a combatant: no attack pose, combat slot or skill.
+
+## Gear and ring magic
+- Done: story-based renames (Initiate's Focus, Ring Focus, Resonant Ring Focus, Choosing Travel Cloak, Choosing Compass Medallion, Amethyst Pendant, Soel's Star Collar) and Joel's Travelling Sword (Joel-only companion weapon).
+- Later: painted gear icons (the game still uses emoji for gear).
+- Later: San purple and Joel gold casting colours in spell animations (ring-focus look).
+- Later: renamed top-tier names (Archmage Ring Focus, Echo Focus, Emberforged Focus) are mechanical; replace with story names if wanted.
+- Later: satchel/bedroll as cosmetic or carry-capacity item (no reason in game yet).
+- Later: the chapter 031 outfits and the Chapter 026 repair/upgrade materials could feed crafting recipes.
+
+## Art
+- Eliz and Zaki action poses are stored (`assets/party/eliz-attack.webp`, `zaki-attack.webp`) but not wired: they wait for an actor-specific healing or crafting event.
+- More portrait expressions.
+- Boss art (drake, crystal wisp, Chapter 016–018 story battles) waits until their chapters are drafted.
+- Replace emoji map pins with small fantasy icons (draw in code first); one pin Dot called a "modern convenience store" could not be found in the code, ask which one.
+- Painted icons for the other tab banners.
+
+## Game systems
+- Group Forge and Quests options into collapsible sections for phone browsing.
+- New-player guidance beyond the Camp objective line (e.g. a short first-run tour).
+- Insights screen still reports old carbs/water/sleep data; check whether anything still opens it and remove or rework.
+- Drake battle and Chapter 016–018 story battles are not in the game.
+- Kingdom management and the Caelora commission board stay hidden until the story milestone ("administration"); research, diplomacy and joint-project commission types are scaffolded but disabled.
+- Battle visuals/banners still drawn in some places; "Answer the Call" rename to Skirmish remains in some code paths.
+
+## Housekeeping
+- Leftover lifestyle wording and code in the Almanac and some old reminder code (hidden, not removed).
+- Docs update for the new modules (journey.js, commissions.js, chapters.js, worldmap.js).
+- Full regression pass; real-phone checks: touch, pinch zoom in the comic reader, battle stage controls, PWA install and icon refresh, offline reopening on the device.
+- Convert any future chapter art to WebP at q86 (about 560–640KB per chapter).
+- Deploys: pushing the branch to `main` publishes to GitHub Pages; only after San approves.
