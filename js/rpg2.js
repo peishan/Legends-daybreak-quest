@@ -95,11 +95,24 @@ const AU_PARTY_ART = {
   hero: "san", joel: "joel", aisyah: "aisyah", mezstorm: "mez", eliz: "eliz", senedra: "senedra", zaki: "zaki",
 };
 const AU_PARTY_K = { zaki: 1.098 };
+/* Action poses: shown only for the actor of an existing game action (see auPose calls in app.js), then back to idle. */
+const AU_ACTION_ART = { hero: "san", joel: "joel", aisyah: "aisyah", mezstorm: "mez", senedra: "senedra" };   // Eliz and Zaki (support/crafting poses) stay idle until an actor-specific healing or crafting event exists
+function auPose(id) { if (!AU_ACTION_ART[id]) return; ui.poseIds = ui.poseIds || {}; ui.poseIds[id] = true; }
+function auPoseSettle() {   // called after render: return to idle once the action has played
+  if (!ui.poseIds || !Object.keys(ui.poseIds).length || ui.poseTimer) return;
+  ui.poseTimer = setTimeout(() => {
+    ui.poseTimer = null; ui.poseIds = {};
+    document.querySelectorAll("image[data-idle]").forEach(im => { im.setAttribute("href", im.getAttribute("data-idle")); im.removeAttribute("data-idle"); });
+  }, 900);
+}
 function auPartySprite(id, drawn) {
   const f = AU_PARTY_ART[id]; if (!f) return drawn;
   const u = 0.0936 * (AU_PARTY_K[id] || 1), w = 512 * u, h = 768 * u;
+  const idle = `assets/party/${f}-idle.webp`, acting = AU_ACTION_ART[id] && ui.poseIds && ui.poseIds[id];
+  const src = acting ? `assets/party/${f}-attack.webp` : idle;
+  const fail = acting ? `if(this.getAttribute('href')!=='${idle}'){this.setAttribute('href','${idle}');return}` : "";
   return `<g style="display:none">${drawn}</g><ellipse cx="0" cy="2" rx="14" ry="3.5" fill="rgba(0,0,0,.32)"/>` +
-    `<image href="assets/party/${f}-idle.webp" x="${-w / 2}" y="${-720 * u}" width="${w}" height="${h}" onerror="this.previousSibling.previousSibling.style.display='';this.previousSibling.remove();this.remove()"/>`;
+    `<image href="${src}"${acting ? ` data-idle="${idle}"` : ""} x="${-w / 2}" y="${-720 * u}" width="${w}" height="${h}" onerror="${fail}this.previousSibling.previousSibling.style.display='';this.previousSibling.remove();this.remove()"/>`;
 }
 function battleStageHtml(enc) {
   const list = encEnemyList(enc);

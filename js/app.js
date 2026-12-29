@@ -2738,6 +2738,7 @@ function selectTarget(idx) {
 }
 
 function rollAndApplyDamage(enc, isBoss, spell) {
+  auPose("hero");
   const eb = equippedBonus();
   const abs = abilityScores();
   const dexMod = abilityMod(abs.dex);
@@ -2878,6 +2879,7 @@ function applyPartyStrikes(enc, isBoss) {
       if (item) { gearHit += item.hitBonus; gearDmg += item.dmgBonus; }
     });
     const lvlBonus = companionLevelBonus(pid);
+    auPose(pid);
     const roll = rollD20();
     const hitBonus = Math.floor(state.player.level/4) + gearHit + Math.floor(lvlBonus/3);
     const AC = encAC(isBoss);
@@ -8069,6 +8071,7 @@ function render() {
   document.getElementById("app").innerHTML = html;
   applyTextScale();
   ui.fx = null;
+  auPoseSettle();
 }
 
 /* ================= init ================= */

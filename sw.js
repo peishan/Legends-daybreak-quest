@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v20.7";
+const CACHE="aurelune-journey-v20.8";
 const CORE=[
   "./",
   "./index.html",
@@ -40,6 +40,11 @@ const CORE=[
   "./assets/party/senedra-idle.webp",
   "./assets/party/zaki-idle.webp",
   "./assets/party/soel-idle.webp",
+  "./assets/party/san-attack.webp",
+  "./assets/party/joel-attack.webp",
+  "./assets/party/aisyah-attack.webp",
+  "./assets/party/mez-attack.webp",
+  "./assets/party/senedra-attack.webp",
   "./assets/camp/camp-day.webp",
   "./assets/camp/camp-dusk.webp",
   "./assets/camp/camp-night.webp",
@@ -58,13 +63,13 @@ const CORE=[
   "./assets/icons/aurelune-favicon-32.png",
   "./js/journey.js?v=20261228-20.3",
   "./js/rpg.js?v=20261228-20.3",
-  "./js/rpg2.js?v=20261228-19.7.6.7.6.5.4.3.1.3",
+  "./js/rpg2.js?v=20261229-20.8",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
   "./js/chapters.js?v=20261228-20.5",
-  "./js/app.js?v=20261228-20.5",
+  "./js/app.js?v=20261229-20.8",
   "./manifest.json"
 ];
 
