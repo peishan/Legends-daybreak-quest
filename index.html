@@ -20,7 +20,7 @@
 <body>
 <div id="aurSplash" role="dialog" aria-label="Aurelune Journey">
   <div class="au-art">
-    <img src="assets/ui/aurelune-splash.webp" alt="Aurelune Journey: San, Joel and Soel beneath a starlit sky" onerror="document.getElementById('aurSplash').classList.add('noart')" />
+    <img id="aurSplashImg" src="assets/ui/aurelune-splash.webp" alt="Aurelune Journey: San, Joel and Soel beneath a starlit sky" onerror="if(this.dataset.arc){this.src='assets/ui/aurelune-splash.webp';delete this.dataset.arc}else{document.getElementById('aurSplash').classList.add('noart')}" />
     <div class="au-fallback"><b>Aurelune<br>Journey</b><i>From humble beginnings to the Dual Crown</i></div>
   </div>
   <div class="au-bar">
@@ -32,6 +32,9 @@
 (function(){
   var sp=document.getElementById('aurSplash');
   var had=false; try{had=localStorage.getItem('legends-save')!==null;}catch(e){}
+  /* Arc IV splash once Chapter 034 (Soel adopted) is complete in the saved game; otherwise the original splash. */
+  try{var sv=JSON.parse(localStorage.getItem('legends-save')||'null');
+    if(sv&&sv.chapters&&sv.chapters.done&&sv.chapters.done.ch034){var im=document.getElementById('aurSplashImg');im.dataset.arc='4';im.src='assets/ui/aurelune-splash-arc4.webp';}}catch(e){}
   var seen=false; try{seen=sessionStorage.getItem('aurelune-splash-seen')==='1';}catch(e){}
   if(seen){sp.style.display='none';}
   window.__aureluneReady=function(){

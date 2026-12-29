@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v21.1";
+const CACHE="aurelune-journey-v21.2";
 const CORE=[
   "./",
   "./index.html",
@@ -7,6 +7,7 @@ const CORE=[
   "./css/rpg.css?v=20261025-16.0",
   "./css/aurelune.css?v=20261228-20.2",
   "./assets/ui/aurelune-splash.webp",
+  "./assets/ui/aurelune-splash-arc4.webp",
   "./assets/characters/portraits/san-neutral.webp",
   "./assets/characters/portraits/joel-neutral.webp",
   "./assets/characters/portraits/aisyah-neutral.webp",
