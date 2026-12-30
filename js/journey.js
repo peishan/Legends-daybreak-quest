@@ -125,6 +125,11 @@ const AU_TRIALS = {
   t39: { apt: "diplomacy",name: "The Gathering",     text: "Build a bond with 6 companions",       goal: 6,  calc: auBonded },
   t40: { apt: "martial",  name: "Final Preparations",text: "Win 40 Skirmishes",                    goal: 40, calc: () => state.totalCheckIns || 0 },
   t41: { apt: "lead",     name: "The Final Choosing",text: "Complete 8 Expeditions",               goal: 8,  calc: () => state.expeditionsCompleted || 0 },
+  t42: { apt: "lead",     name: "Names Called",      text: "Complete 10 Expeditions",              goal: 10, calc: () => state.expeditionsCompleted || 0 },
+  t43: { apt: "resource", name: "Steady Hands",      text: "Craft 20 items at the Forge",          goal: 20, calc: () => state.craftCount || 0 },
+  t44: { apt: "martial",  name: "Held Ground",       text: "Defeat 8 bosses",                      goal: 8,  calc: () => state.bossesDefeated || 0 },
+  t45: { apt: "martial",  name: "A Place to Begin",  text: "Win 60 Skirmishes",                    goal: 60, calc: () => state.totalCheckIns || 0 },
+  t46: { apt: "coop",     name: "Going Together",    text: "Win 40 fights with 2+ companions",     goal: 40, calc: () => auChoosing().counters.coop || 0 },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }

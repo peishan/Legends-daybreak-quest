@@ -266,7 +266,37 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch040" },
   },
-  // 042 onward: awaiting supplied chapters
+  {
+    id: "ch042", num: 42, title: "The First Assignments", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch042-the-first-assignments.webp"], text: null, trial: "t42",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch041" },
+  },
+  {
+    id: "ch043", num: 43, title: "The Sovereign of Valtheris", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch043-the-sovereign-of-valtheris.webp"], text: null, trial: "t43",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch042" },
+  },
+  {
+    id: "ch044", num: 44, title: "The Sovereign of Liorenne", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch044-the-sovereign-of-liorenne.webp"], text: null, trial: "t44",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch043" },
+  },
+  {
+    id: "ch045", num: 45, title: "The Sovereign of Aurelune", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch045-the-sovereign-of-aurelune.webp"], text: null, trial: "t45",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch044" },
+  },
+  {
+    id: "ch046", num: 46, title: "The Guardian of Aurelune", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch046-the-guardian-of-aurelune.webp"], text: null, trial: "t46",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch045" },
+  },
+  // 047 onward: awaiting supplied chapters
 ];
 
 function auChapterState() {
