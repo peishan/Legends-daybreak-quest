@@ -7,8 +7,11 @@
    - Nothing here creates currencies: rewards use existing gold / XP / materials / reputation / potions.
    ===================================================================== */
 const AU_MILESTONES = {
-  queen:          { chapter: null },   // planned Arc V
-  administration: { chapter: null },   // planned Arc VI — opens the Royal Commission Board
+  queen:          { chapter: "ch050" },   // San crowned
+  palace:         { chapter: "ch051" },   // Kingdom of Aurelune hub
+  administration: { chapter: "ch052" },   // opens the Royal Commission Board
+  treasury:       { chapter: "ch055" },   // opens the Royal Treasury page
+  decree:         { chapter: "ch057" },   // reserved: first decree
   reunion:        { chapter: null },   // planned Arc VII
   equalKing:      { chapter: null },   // planned Arc VIII
   alliances:      { chapter: null },   // planned Arc IX
@@ -65,6 +68,17 @@ const AU_COMM_TEMPLATES = [
     text: "Complete an Expedition to survey the roads for the archivists.", goal: 1, counter: "expeditionsCompleted", reward: { gold: 40, xp: 70, aff: 4 } },
   { id: "lio_disturb",   kingdom: "liorenne", cat: "emergency", minLevel: 5, title: "Restless Omens",
     text: "Settle magical disturbances: win 3 Skirmishes.", goal: 3, counter: "totalCheckIns", reward: { gold: 35, xp: 45, rep: 2, aff: 3 } },
+  // ---- Aurelune's own (local) requests: no personal gold; rewards are XP, materials and royal funds ----
+  { id: "aur_supplies", kingdom: "aurelune", local: true, cat: "supply", minLevel: 1, title: "Supply the Village",
+    text: "A settlement needs Silver Dust for repairs.", needs: { "Silver Dust": 6 }, reward: { xp: 30, treasury: 40 } },
+  { id: "aur_salvage",  kingdom: "aurelune", local: true, cat: "supply", minLevel: 1, title: "Gather Materials",
+    text: "Builders are asking for Slime Gel.", needs: { "Slime Gel": 8 }, reward: { xp: 25, treasury: 35 } },
+  { id: "aur_patrol",   kingdom: "aurelune", local: true, cat: "security", minLevel: 1, title: "Patrol the Roads",
+    text: "Keep the roads clear: win 5 Skirmishes.", goal: 5, counter: "totalCheckIns", reward: { xp: 40, treasury: 30 } },
+  { id: "aur_escort",   kingdom: "aurelune", local: true, cat: "expedition", minLevel: 5, title: "Escort the Caravan",
+    text: "Complete an Expedition on a merchant's behalf.", goal: 1, counter: "expeditionsCompleted", reward: { xp: 70, treasury: 60 } },
+  { id: "aur_omens",    kingdom: "aurelune", local: true, cat: "emergency", minLevel: 10, title: "Disturbance in the Hills",
+    text: "Something is troubling the hills: defeat a boss.", goal: 1, counter: "bossesDefeated", reward: { xp: 90, materials: { "Ember Shard": 2 }, treasury: 70 } },
   // ---- scaffolded, not yet supportable by existing systems ----
   { id: "x_research",  kingdom: "sylvarenth", cat: "research",  enabled: false, title: "Research sample", needs: {}, reward: {} },
   { id: "x_diplomacy", kingdom: "valtheris",  cat: "diplomacy", enabled: false, title: "State visit",    needs: {}, reward: {} },
@@ -88,6 +102,7 @@ function auComm() {
 }
 const auCommScale = () => rewardScale(state.player.level);
 function auCommEligible(t) {
+  if (t.local) return t.enabled !== false && state.player.level >= (t.minLevel || 1);
   return t.enabled !== false && auAllyKnown(t.kingdom) && state.player.level >= (t.minLevel || 1) && auAffinity(t.kingdom) >= (t.minAff || 0);
 }
 /* Deterministic daily batch: persisted once per day (same list on reload; no reroll). */
@@ -131,6 +146,7 @@ function claimCommission(id) {
   const r = t.reward || {}, sc = auCommScale();
   if (r.materials) Object.keys(r.materials).forEach(k => { state.materials[k] = (state.materials[k] || 0) + r.materials[k]; });
   if (r.rep) gainReputation(r.rep);
+  if (r.treasury) auRealmAdd(Math.round(r.treasury * sc), `Commission: ${t.title}`);
   if (r.aff) auAddAffinity(t.kingdom, r.aff);
   const up = grantReward(Math.round((r.gold || 0) * sc), Math.round((r.xp || 0) * sc));
   save(); render(); showToast(`Commission complete: ${t.title}${up ? " · Level up!" : ""}`);
@@ -159,6 +175,7 @@ function setCommTab(t) { ui.commissions = Object.assign(ui.commissions || {}, { 
 /* ---- UI (nothing renders before the milestone) ---- */
 function auCommissionsOpen() { return auMilestoneReached("administration"); }
 function auCommissionsCardHtml() {
+  return "";   // entry point is the Kingdom of Aurelune hub (auRealmCardHtml)
   if (!auCommissionsOpen()) return "";
   return card(`<div style="padding:16px;display:flex;align-items:center;gap:12px">
     <div style="width:42px;height:42px;border-radius:12px;background:${C.mageSoft};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:20px">📮</span></div>
@@ -167,7 +184,7 @@ function auCommissionsCardHtml() {
     <button data-act="openCommissions" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;background:${C.mageDeep};color:white">Open</button></div>`);
 }
 const auRewardText = (r, sc) => [r.gold ? `🪙 ${Math.round(r.gold * sc)}` : "", r.xp ? `✨ ${Math.round(r.xp * sc)} XP` : "",
-  ...Object.keys(r.materials || {}).map(k => `${r.materials[k]}× ${k}`), r.rep ? `⭐ +${r.rep} reputation` : "", r.aff ? `🤝 +${r.aff} affinity` : ""].filter(Boolean).join(" · ");
+  ...Object.keys(r.materials || {}).map(k => `${r.materials[k]}× ${k}`), r.treasury ? `🏛️ +${Math.round(r.treasury * sc)} royal funds` : "", r.rep ? `⭐ +${r.rep} reputation` : "", r.aff ? `🤝 +${r.aff} affinity` : ""].filter(Boolean).join(" · ");
 function auCommCardHtml(it) {
   const t = AU_COMM_TEMPLATES.find(x => x.id === it.tid); if (!t) return "";
   const st = auCommStatus(it), kd = auKingdom(t.kingdom), [cur, goal] = auCommProgress(it), sc = auCommScale();
@@ -179,7 +196,7 @@ function auCommCardHtml(it) {
     : `<span style="font-size:11px;color:${C.inkSoft}">✅ Done</span>`;
   return `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px">
     <div style="display:flex;justify-content:space-between;gap:8px"><p class="disp" style="font-weight:700;font-size:13px;margin:0">${t.title}</p><span style="font-size:10.5px;font-weight:700;color:${C.mageDeep}">${label}</span></div>
-    <p style="font-size:10.5px;color:${C.inkSoft};margin:2px 0 6px">${kd ? kd.name : ""} · ${auRequesterName(t.kingdom)} · ${t.cat}</p>
+    <p style="font-size:10.5px;color:${C.inkSoft};margin:2px 0 6px">${kd ? kd.name : ""} · ${t.local ? "Citizens of Aurelune" : auRequesterName(t.kingdom)} · ${t.cat}</p>
     <p style="font-size:12px;margin:0 0 4px">${t.text}</p><p style="font-size:11.5px;margin:0 0 4px">${needs}</p>
     <p style="font-size:11px;color:${C.inkSoft};margin:0 0 8px">Reward: ${auRewardText(t.reward, sc)}</p><div style="text-align:right">${btn}</div></div>`;
 }
@@ -202,11 +219,69 @@ function renderCommissionsModal() {
   const items = Object.keys(c.items).map(k => c.items[k]).filter(it => it.day === today() || it.claimed);
   const tabBtn = (id, label) => `<button data-act="setCommTab" data-arg="${id}" class="disp" style="flex:1;padding:9px;border-radius:12px;font-size:12px;font-weight:700;background:${tab === id ? C.mageDeep : C.creamDeep};color:${tab === id ? "white" : C.ink}">${label}</button>`;
   const known = AU_KINGDOMS.filter(k => k.role === "ally" && auAllyKnown(k.id));
-  const body = tab === "in"
-    ? (items.length ? items.map(auCommCardHtml).join("") : `<p style="font-size:12px;color:${C.inkSoft}">${known.length ? "No requests today. Check back tomorrow." : "No allied kingdoms have been met yet."}</p>`)
+  const body = tab === "in" || !known.length
+    ? (items.length ? items.map(auCommCardHtml).join("") : `<p style="font-size:12px;color:${C.inkSoft}">${known.length ? "No requests today. Check back tomorrow." : "No requests today. Check back tomorrow."}</p>`)
     : (AU_AIDS.filter(a => auAllyKnown(a.kingdom)).map(auAidCardHtml).join("") || `<p style="font-size:12px;color:${C.inkSoft}">No allies are available to help yet.</p>`);
   return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
     <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">📮 Royal Commissions</p><button data-act="closeCommissions"><span style="color:${C.inkSoft}">✖</span></button></div>
-      <div style="display:flex;gap:8px;margin-bottom:12px">${tabBtn("in", "Incoming Requests")}${tabBtn("out", "Request Assistance")}</div>${body}</div></div>`;
+      ${known.length ? `<div style="display:flex;gap:8px;margin-bottom:12px">${tabBtn("in", "Requests")}${tabBtn("out", "Request Assistance")}</div>` : ""}${body}</div></div>`;
+}
+
+
+/* =====================================================================
+   Kingdom of Aurelune hub (palace). Opens after ch051; commissions after ch052; treasury after ch055.
+   Royal funds are SEPARATE from San and Joel's personal gold.
+   ===================================================================== */
+function auRealm() {
+  if (!state.realm || typeof state.realm !== "object") state.realm = {};
+  const r = state.realm;
+  if (typeof r.treasury !== "number") r.treasury = 0;
+  if (!Array.isArray(r.ledger)) r.ledger = [];
+  return r;
+}
+function auRealmAdd(n, text) {
+  const r = auRealm(); r.treasury += n; r.ledger.unshift({ ts: Date.now(), text, amt: n }); r.ledger.length = Math.min(r.ledger.length, 20);
+}
+function contributeTreasury(n) {
+  n = parseInt(n, 10); if (!n || n < 1 || !auMilestoneReached("treasury")) return;
+  if (state.player.gold < n) { showToast("Not enough personal gold."); return; }
+  state.player.gold -= n; auRealmAdd(n, "Personal contribution"); save(); render(); showToast(`${n} gold given to the royal treasury`);
+}
+function openRealm() { ui.realm = true; render(); }
+function closeRealm() { ui.realm = false; render(); }
+function auRealmCardHtml() {
+  if (!auMilestoneReached("palace")) return "";
+  return card(`<div style="padding:16px;display:flex;align-items:center;gap:12px">
+    <div style="width:42px;height:42px;border-radius:12px;background:${C.mageSoft};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:20px">\uD83C\uDFF0</span></div>
+    <div style="flex:1"><p class="disp" style="font-weight:700;font-size:13px;margin:0">Kingdom of Aurelune</p>
+    <p style="font-size:11px;color:${C.inkSoft};margin:2px 0 0">The palace and its administration</p></div>
+    <button data-act="openRealm" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;flex-shrink:0;background:${C.mageDeep};color:white">Open</button></div>`);
+}
+function renderRealmModal() {
+  if (!ui.realm || !auMilestoneReached("palace")) return "";
+  const row = (icon, title, sub, act, btn) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px">
+    <span style="font-size:22px">${icon}</span><div style="flex:1;text-align:left"><b class="disp" style="font-size:13px">${title}</b><div style="font-size:11px;color:${C.inkSoft}">${sub}</div></div>
+    ${act ? `<button data-act="${act}" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;background:${C.mageDeep};color:white">${btn}</button>` : ""}</div>`;
+  const sanT = typeof auRoyalTitle === "function" ? auRoyalTitle("san") : null, joelT = typeof auRoyalTitle === "function" ? auRoyalTitle("joel") : null;
+  let body = "";
+  if (auMilestoneReached("administration")) body += row("\uD83D\uDCEE", "Royal Commissions", "Requests from the people of Aurelune", "openCommissions", "Open");
+  if (auMilestoneReached("treasury")) {
+    const r = auRealm(), g = state.player.gold;
+    const led = r.ledger.slice(0, 6).map(l => `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span>${l.text}</span><b>+${l.amt}</b></div>`).join("") || `<div style="font-size:11px;color:${C.inkSoft}">No entries yet. Completed commissions add to the treasury.</div>`;
+    const give = n => `<button data-act="contributeTreasury" data-arg="${n}" ${g >= n ? "" : "disabled"} class="disp" style="flex:1;padding:8px;border-radius:12px;font-size:11.5px;font-weight:700;background:${g >= n ? C.mageDeep : C.creamDeep};color:${g >= n ? "white" : C.inkSoft}">Give ${n}</button>`;
+    body += `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left">
+      <b class="disp" style="font-size:13px">\uD83C\uDFDB\uFE0F Royal Treasury</b>
+      <div class="disp" style="font-size:22px;font-weight:700;margin:4px 0">${r.treasury.toLocaleString()} <span style="font-size:11px;color:${C.inkSoft}">royal funds</span></div>
+      <div style="font-size:11px;color:${C.inkSoft};margin-bottom:8px">Kept apart from your own purse (\uD83E\uDE99 ${g.toLocaleString()}). The kingdom\u2019s gold belongs to its people.</div>${led}
+      <div style="display:flex;gap:8px;margin-top:10px">${give(100)}${give(500)}</div></div>`;
+  } else if (auMilestoneReached("administration")) {
+    body += row("\uD83C\uDFDB\uFE0F", "Royal Funds", "The palace stewards hold the kingdom\u2019s funds.", "", "");
+  }
+  if (!body) body = `<p style="font-size:12px;color:${C.inkSoft}">The palace is quiet for now.</p>`;
+  return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
+    <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">\uD83C\uDFF0 Kingdom of Aurelune</p><button data-act="closeRealm"><span style="color:${C.inkSoft}">\u2716</span></button></div>
+      <p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">${sanT ? `San \u2014 ${sanT}` : ""}${sanT && joelT ? " \u00B7 " : ""}${joelT ? `Joel \u2014 ${joelT}` : ""}</p>${body}
+      ${typeof auRoyalCardHtml === "function" && auRoyal().records.length ? `<button data-act="openRoyalRecords" class="disp" style="width:100%;padding:11px;border-radius:14px;font-weight:700;font-size:12.5px;background:${C.creamDeep};color:${C.ink}">\uD83D\uDC51 Royal Records</button>` : ""}</div></div>`;
 }

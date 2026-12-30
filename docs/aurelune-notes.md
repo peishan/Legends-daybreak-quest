@@ -88,3 +88,10 @@ Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, 
 - Separate from equippable titles. Shown on the Camp HUD sub-line, in the award modal, and in Royal Records (Guild & Adventures list).
 - Narrative flags only (no UI): ch056 `vowsProceedingsBegun`, ch058 `vowsDissolved`. 059/060 stay story-only chapters with placeholder trials.
 - Not built yet: palace hub, treasury, kingdom stats, commissions unlock, petitions/decrees, Joel royal merits, Queen's Consort/King titles (hidden until story).
+
+## Kingdom of Aurelune hub (built, v21.9)
+- Hub opens after ch051 (Guild & Adventures list, "Kingdom of Aurelune"). Royal Commissions after ch052 (Aurelune's local requests: supplies, patrols, escort, disturbance; rewards are XP, materials and royal funds, never personal gold). Royal Treasury page after ch055: royal funds are separate from personal gold; commissions pay into it; players can give 100/500 personal gold (one way). Ledger shows last entries.
+- Chapters 056, 058, 059, 060 are story-only (no trial). 053/054/055/057 keep placeholder trials until their systems exist (bridge project, northern road patrol, ledger review, first decree).
+- Allied-kingdom board still hidden until allies are discovered (tabs appear only then).
+- **San's idea: boss/elite fights for the chapters that need one** (e.g. northern road threat in 054, hills disturbance). `aur_omens` already uses "defeat a boss"; a dedicated elite encounter for 054 and the Joel-led patrol should come with the infrastructure/merits batch.
+- Next: kingdom stats (Prosperity, Security, Public Trust, Welfare), bridge project and road patrol with Joel's royal merits, petitions and the Decree of Freedom and Renewal, Joel's defence petitions.

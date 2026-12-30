@@ -352,7 +352,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch056", num: 56, title: "The Unfinished Vow", arc: "Arc 6",
-    pages: ["assets/comics/arc06/aj-ch056-the-unfinished-vow.webp"], text: null, trial: "t56",
+    pages: ["assets/comics/arc06/aj-ch056-the-unfinished-vow.webp"], text: null, trial: null,
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch055" },
   },
@@ -364,19 +364,19 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch058", num: 58, title: "The Last Seal", arc: "Arc 6",
-    pages: ["assets/comics/arc06/aj-ch058-the-last-seal.webp"], text: null, trial: "t58",
+    pages: ["assets/comics/arc06/aj-ch058-the-last-seal.webp"], text: null, trial: null,
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch057" },
   },
   {
     id: "ch059", num: 59, title: "The Letter Left Unsent", arc: "Arc 6",
-    pages: ["assets/comics/arc06/aj-ch059-the-letter-left-unsent.webp"], text: null, trial: "t59",
+    pages: ["assets/comics/arc06/aj-ch059-the-letter-left-unsent.webp"], text: null, trial: null,
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch058" },
   },
   {
     id: "ch060", num: 60, title: "What We Carry", arc: "Arc 6",
-    pages: ["assets/comics/arc06/aj-ch060-what-we-carry.webp"], text: null, trial: "t60",
+    pages: ["assets/comics/arc06/aj-ch060-what-we-carry.webp"], text: null, trial: null,
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch059" },
   },
