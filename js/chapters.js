@@ -463,7 +463,7 @@ function renderChaptersModal() {
         <span style="color:${C.inkSoft};font-size:12px">${lock ? "" : isDone ? "Replay ▶" : "Read ▶"}</span></button>`;
     }).join("") || `<p style="font-size:12px;color:${C.inkSoft}">No chapters yet.</p>`;
     return shell(`<div style="padding:18px">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">🌙 Aurelune Chapters</p><button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>${auChoosingCardHtml()}${rows}</div>`);
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">🌙 Aurelune Chapters</p><button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>${auChoosingCardHtml()}${rows}<a href="battle-prototype/" class="disp" style="display:block;margin-top:6px;padding:12px;border-radius:12px;background:${C.mageSoft};text-decoration:none;color:${C.ink}"><b style="font-size:13px">\u2694\uFE0F Battle Prototype</b><br><span style="font-size:11px;color:${C.inkSoft}">Playable prototype: Chapters 16\u201318, the drake and the wisps.</span></a></div>`);
   }
   const i = auChapterIndex(v.id), c = AU_CHAPTERS[i]; if (!c) return "";
   const prev = AU_CHAPTERS[i - 1], next = AU_CHAPTERS[i + 1];

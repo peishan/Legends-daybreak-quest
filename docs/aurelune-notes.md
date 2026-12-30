@@ -95,3 +95,8 @@ Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, 
 - Allied-kingdom board still hidden until allies are discovered (tabs appear only then).
 - **San's idea: boss/elite fights for the chapters that need one** (e.g. northern road threat in 054, hills disturbance). `aur_omens` already uses "defeat a boss"; a dedicated elite encounter for 054 and the Joel-led patrol should come with the infrastructure/merits batch.
 - Next: kingdom stats (Prosperity, Security, Public Trust, Welfare), bridge project and road patrol with Joel's royal merits, petitions and the Decree of Freedom and Renewal, Joel's defence petitions.
+
+## Battle prototype (hosted as-is, v22.0)
+- `battle-prototype/index.html` is the supplied standalone prototype (Chapters 16-18: mountain drake, crystal wisps, campfire), unchanged except one fixed "Back to Aurelune Journey" link (bottom-left, points to ../). Entry link sits at the bottom of the Chapters list ("Battle Prototype").
+- It has its own state (San 80 HP, Joel 95 HP, Lv 5) and does not touch the save; XP/gold shown there do not carry over.
+- Option B (later): re-implement Together!, Bond and mending inside the real combat with the Sovereign art, one-time rewards through the normal system, drake leaves alive; tie to boss/elite fight idea.
