@@ -3,7 +3,7 @@
 Parked items, not scheduled. Nothing here is built unless marked done. Last updated with the branch `ccr-9114a976-149weh`.
 
 ## Story and chapters
-- Chapters 035–050 are in the game (041–050 = Arc 5, the assignments and coronation); 051 onward not supplied yet. The appointments shown in 043–046 (Lewis: Valtheris, Mimi: Liorenne, San: sovereign of Aurelune, Joel: guardian of Aurelune) are story only so far — no titles, modals or Royal Records are built (waiting on San's appointment list and text). The Arc IV splash currently switches on once Chapter 035 is complete.
+- Chapters 035–050 and 052–060 are in the game (041–050 = Arc 5, the assignments and coronation; 051–060 = Arc 6). **Chapter 051 has not been supplied**: 052 temporarily follows 050; when 051 arrives, insert it before 052 and set 052.requires to ch051. 061 onward not supplied yet. The appointments shown in 043–046 (Lewis: Valtheris, Mimi: Liorenne, San: sovereign of Aurelune, Joel: guardian of Aurelune) are story only so far — no titles, modals or Royal Records are built (waiting on San's appointment list and text). The Arc IV splash currently switches on once Chapter 035 is complete.
 - Chapter 034 lettering was checked by San and is fine (earlier concern was a false alarm).
 - Chapter trials (t01–t34) are placeholder objectives built from existing counters; review targets once the pacing is felt in play.
 - Soel story hooks: met in 032, adopted in 034 (recorded as `AU_SOEL_STORY`; no gameplay effect). Soel stays unlocked at Level 10 for existing saves.
@@ -77,3 +77,8 @@ Governance layer that sits beside the Royal Commission Board. San governs throug
 | 060 | A Kingdom Worth Building | First beneficiaries of the decree; Royal Petitions established |
 
 Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, treasury, settlement); should decrees be permanent unlocks or ongoing treasury costs; wording and tone for the abuse-related petitions; whether Joel gets a matching security/defence petition set.
+
+## Update: Arc 6 as supplied (052–060)
+- The actual chapters differ from GPT's proposals: 057 "A Law for Everyone" (the Decree of Freedom and Renewal is written there), 058 "The Last Seal" (dissolution of vows complete), 059 "The Letter Left Unsent", 060 "What We Carry" (Joel's own past; not "A Kingdom Worth Building"). 052 posts the first Royal Commissions; 053–054 are the bridge and the northern road; 055 is the royal ledger (separate private purse, save before spending); 056 the unfinished vow.
+- So the Royal Commission Board, treasury ("Royal Ledger") and the first decree all have story anchors now: the board could unlock after 052, a treasury view after 055, and the Decree of Freedom and Renewal after 057. Still unbuilt; waits on San's go-ahead and the appointment/title decisions.
+- Reference: `docs/reference/aurelune-main-cast-sheet.webp` is the updated main-cast sheet (San, Joel, Aisyah, Mez, Eliz, Senedra, Zaki, Soel). Not wired into the game. Mez's look on it differs from the in-game idle sprite; check if the in-game art should be refreshed.

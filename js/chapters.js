@@ -320,7 +320,61 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch049" },
   },
-  // 051 onward: awaiting supplied chapters
+  {
+    id: "ch052", num: 52, title: "The First Royal Commissions", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch052-the-first-royal-commissions.webp"], text: null, trial: "t52",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch050" },
+  },
+  {
+    id: "ch053", num: 53, title: "From Parchment to Stone", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch053-from-parchment-to-stone.webp"], text: null, trial: "t53",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch052" },
+  },
+  {
+    id: "ch054", num: 54, title: "The Northern Road", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch054-the-northern-road.webp"], text: null, trial: "t54",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch053" },
+  },
+  {
+    id: "ch055", num: 55, title: "The Royal Ledger", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch055-the-royal-ledger.webp"], text: null, trial: "t55",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch054" },
+  },
+  {
+    id: "ch056", num: 56, title: "The Unfinished Vow", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch056-the-unfinished-vow.webp"], text: null, trial: "t56",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch055" },
+  },
+  {
+    id: "ch057", num: 57, title: "A Law for Everyone", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch057-a-law-for-everyone.webp"], text: null, trial: "t57",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch056" },
+  },
+  {
+    id: "ch058", num: 58, title: "The Last Seal", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch058-the-last-seal.webp"], text: null, trial: "t58",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch057" },
+  },
+  {
+    id: "ch059", num: 59, title: "The Letter Left Unsent", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch059-the-letter-left-unsent.webp"], text: null, trial: "t59",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch058" },
+  },
+  {
+    id: "ch060", num: 60, title: "What We Carry", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch060-what-we-carry.webp"], text: null, trial: "t60",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch059" },
+  },
+  // 051 not supplied yet (052 currently follows 050); 061 onward awaiting supplied chapters
 ];
 
 function auChapterState() {

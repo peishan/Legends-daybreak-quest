@@ -134,6 +134,15 @@ const AU_TRIALS = {
   t48: { apt: "lead",     name: "Separate Roads",    text: "Complete 12 Expeditions",              goal: 12, calc: () => state.expeditionsCompleted || 0 },
   t49: { apt: "resource", name: "Ready the Realm",   text: "Craft 25 items at the Forge",          goal: 25, calc: () => state.craftCount || 0 },
   t50: { apt: "martial",  name: "Worthy of the Crown", text: "Defeat 10 bosses",                   goal: 10, calc: () => state.bossesDefeated || 0 },
+  t52: { apt: "explore",  name: "Beyond the Palace",  text: "Visit 22 locations",                  goal: 22, calc: auZonesVisited },
+  t53: { apt: "resource", name: "Stone and Timber",  text: "Craft 30 items at the Forge",          goal: 30, calc: () => state.craftCount || 0 },
+  t54: { apt: "coop",     name: "Road Clear",        text: "Win 50 fights with 2+ companions",     goal: 50, calc: () => auChoosing().counters.coop || 0 },
+  t55: { apt: "resource", name: "Every Coin",        text: "Open 6 Daily Journey Chests",          goal: 6,  calc: () => (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0 },
+  t56: { apt: "lead",     name: "Not Alone",         text: "Complete 15 Expeditions",              goal: 15, calc: () => state.expeditionsCompleted || 0 },
+  t57: { apt: "diplomacy",name: "A Law for Everyone", text: "Refine 8 materials",                  goal: 8,  calc: () => state.refineCount || 0 },
+  t58: { apt: "martial",  name: "The Last Seal",     text: "Defeat 15 bosses",                     goal: 15, calc: () => state.bossesDefeated || 0 },
+  t59: { apt: "diplomacy",name: "Quiet Evenings",    text: "Play with Soel 10 times",              goal: 10, calc: () => auChoosing().counters.soel || 0 },
+  t60: { apt: "lead",     name: "What We Carry",     text: "Win 100 Skirmishes",                   goal: 100, calc: () => state.totalCheckIns || 0 },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }
