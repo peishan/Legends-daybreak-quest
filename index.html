@@ -32,9 +32,9 @@
 (function(){
   var sp=document.getElementById('aurSplash');
   var had=false; try{had=localStorage.getItem('legends-save')!==null;}catch(e){}
-  /* Arc IV splash once Chapter 034 (Soel adopted) is complete in the saved game; otherwise the original splash. */
+  /* Arc IV splash once Chapter 035 (first expedition as a family of three) is complete in the saved game; otherwise the original splash. */
   try{var sv=JSON.parse(localStorage.getItem('legends-save')||'null');
-    if(sv&&sv.chapters&&sv.chapters.done&&sv.chapters.done.ch034){var im=document.getElementById('aurSplashImg');im.dataset.arc='4';im.src='assets/ui/aurelune-splash-arc4.webp';}}catch(e){}
+    if(sv&&sv.chapters&&sv.chapters.done&&sv.chapters.done.ch035){var im=document.getElementById('aurSplashImg');im.dataset.arc='4';im.src='assets/ui/aurelune-splash-arc4.webp';}}catch(e){}
   var seen=false; try{seen=sessionStorage.getItem('aurelune-splash-seen')==='1';}catch(e){}
   if(seen){sp.style.display='none';}
   window.__aureluneReady=function(){
@@ -70,14 +70,14 @@
 })();
 </script>
 <script src="js/commissions.js?v=20261228-20.0"></script>
-<script src="js/journey.js?v=20261229-21.1"></script>
+<script src="js/journey.js?v=20261230-21.4"></script>
 <script src="js/rpg.js?v=20261228-20.3"></script>
 <script src="js/rpg2.js?v=20261229-20.8"></script>
 <script src="js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4"></script>
 <script src="js/rpg4.js?v=20261025-16.3"></script>
 <script src="js/expansion.js?v=20261227-18.3.0.0"></script>
 <script src="js/worldmap.js?v=20261226-17.9"></script>
-<script src="js/chapters.js?v=20261229-21.1"></script>
+<script src="js/chapters.js?v=20261230-21.4"></script>
 <script src="js/app.js?v=20261229-21.3"></script>
 <script>if(window.__aureluneReady)window.__aureluneReady();</script>
 </body>

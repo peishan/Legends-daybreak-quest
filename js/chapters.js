@@ -224,7 +224,49 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch033" },
   },
-  // 035 onward: awaiting supplied chapters
+  {
+    id: "ch035", num: 35, title: "Into the Highlands", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch035-into-the-highlands.webp"], text: null, trial: "t35",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch034" },
+  },
+  {
+    id: "ch036", num: 36, title: "The Mountain Guardian", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch036-the-mountain-guardian.webp"], text: null, trial: "t36",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch035" },
+  },
+  {
+    id: "ch037", num: 37, title: "Strength in Harmony", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch037-strength-in-harmony.webp"], text: null, trial: "t37",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch036" },
+  },
+  {
+    id: "ch038", num: 38, title: "A Request for Aid", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch038-a-request-for-aid.webp"], text: null, trial: "t38",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch037" },
+  },
+  {
+    id: "ch039", num: 39, title: "The Gathering", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch039-the-gathering.webp"], text: null, trial: "t39",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch038" },
+  },
+  {
+    id: "ch040", num: 40, title: "The Final Invitation", arc: "Arc 4",
+    pages: ["assets/comics/arc04/aj-ch040-the-final-invitation.webp"], text: null, trial: "t40",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch039" },
+  },
+  {
+    id: "ch041", num: 41, title: "The Final Choosing", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch041-the-final-choosing.webp"], text: null, trial: "t41",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch040" },
+  },
+  // 042 onward: awaiting supplied chapters
 ];
 
 function auChapterState() {

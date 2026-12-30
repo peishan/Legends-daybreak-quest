@@ -3,8 +3,8 @@
 Parked items, not scheduled. Nothing here is built unless marked done. Last updated with the branch `ccr-9114a976-149weh`.
 
 ## Story and chapters
-- Chapters 035–040 (Arc IV) are not supplied yet. The Arc IV splash currently switches on once Chapter 034 is complete; it may move to 035 when that chapter is integrated (confirm).
-- Chapter 034 art: the speech bubble reads "S from San, oel from Joel" (lettering glitch). Consider regenerating that panel.
+- Chapters 035–041 are in the game; 042 onward not supplied yet. The Arc IV splash currently switches on once Chapter 035 is complete.
+- Chapter 034 lettering was checked by San and is fine (earlier concern was a false alarm).
 - Chapter trials (t01–t34) are placeholder objectives built from existing counters; review targets once the pacing is felt in play.
 - Soel story hooks: met in 032, adopted in 034 (recorded as `AU_SOEL_STORY`; no gameplay effect). Soel stays unlocked at Level 10 for existing saves.
 - The Choosing: kingdom matching (`AU_KINGDOM_MATCH`) is empty until the kingdom list is supplied. The Choosing's underlying system stays a late-story reveal; never show it in player-visible text.
