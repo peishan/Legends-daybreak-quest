@@ -103,7 +103,7 @@ function renderHeader() {
       <div class="hud-portrait">${auFaceImg("hero")}<span class="hud-lv">${state.player.level}</span></div>
       <div style="flex:1;min-width:0">
         <p class="hud-name disp" style="padding-right:140px">${escapeHtml(state.player.name)} ${escapeHtml(activeTitle())}</p>
-        <p class="hud-sub">${tLog.encounter} · Aurelune Journey</p>
+        <p class="hud-sub">${typeof auRoyalLineHtml === "function" ? auRoyalLineHtml() : ""}${tLog.encounter} · Aurelune Journey</p>
         ${rpgBar("hp", state.player.hp, maxHp())}
         ${rpgBar("mp", state.player.mp, state.player.maxMp)}
         ${rpgBar("xp", state.player.xp, need)}

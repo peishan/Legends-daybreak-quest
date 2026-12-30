@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v21.7";
+const CACHE="aurelune-journey-v21.8";
 const CORE=[
   "./",
   "./index.html",
@@ -62,15 +62,15 @@ const CORE=[
   "./assets/icons/aurelune-maskable-512.png",
   "./assets/icons/aurelune-apple-180.png",
   "./assets/icons/aurelune-favicon-32.png",
-  "./js/journey.js?v=20261230-21.7",
-  "./js/rpg.js?v=20261228-20.3",
+  "./js/journey.js?v=20261230-21.8",
+  "./js/rpg.js?v=20261230-21.8",
   "./js/rpg2.js?v=20261229-20.8",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
-  "./js/chapters.js?v=20261230-21.7",
-  "./js/app.js?v=20261229-21.3",
+  "./js/chapters.js?v=20261230-21.8",
+  "./js/app.js?v=20261230-21.8",
   "./manifest.json"
 ];
 

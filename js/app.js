@@ -5212,7 +5212,7 @@ const ACTIONS = { openCommissions, closeCommissions, setCommTab, acceptCommissio
   openBackup, closeBackup, copyBackup, restoreBackup, closeEncounter, toggleTheme, buyFromMimi, buyFromAisy,
   openCompanionQuest, closeCompanionQuest, companionQuestNext, ascend,
   visitLandmark, openZoneDetail, closeZoneDetail,
-  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, zoomComic, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
+  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, zoomComic, closeRoyalAward, openRoyalRecords, closeRoyalRecords, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
   pickupSideQuest, turninSideQuest,
   toggleReminder, startFocusMode, cancelFocusMode, claimFocusReward,
   exportSaveFile, triggerImportFile,
@@ -5794,7 +5794,7 @@ function renderHome() {
     ${renderCampScene()}
     ${auObjectiveHtml()}
     ${comebackCardHtml()}${callCard}${birthdayCard}${idleCard}${weeklyGuildCard}${eventCardHtml()}${treasureCardHtml()}
-    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), auCommissionsCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
+    ${rpgAccordion("adv", "⚔️", "Guild & Adventures", "Specializations, raids, dungeons, hunts", grp(specCard, ascensionCard, eliteModeCard, repBonusCard, expeditionCard, raidCard, dungeonCard, chronicleCard, chaptersCardHtml(), auRoyalCardHtml(), auCommissionsCardHtml(), strongholdCard, restCard, roamCard, huntingCard, dragonCard, codexCard), true)}
     ${rpgAccordion("sat", "🎒", "Satchel", "Materials & potions", satchelCard, false)}
   </div>`;
 }
@@ -8032,7 +8032,7 @@ function render() {
     ${ui.showSleepBackfill ? `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(74,59,50,.5)"><div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;padding:20px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">📝 Backfill Sleep</p><button data-act="closeSleepBackfill"><span style="color:${C.inkSoft}">✖</span></button></div><p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">If you forgot to start the tracker, enter when you actually fell asleep and when you woke. This is added to your sleep history without changing your live tracker.</p><label style="font-size:10px;color:${C.inkSoft}">Sleep started</label><input id="sleepBackfillStart" type="datetime-local" style="width:100%;margin:4px 0 10px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><label style="font-size:10px;color:${C.inkSoft}">Wake time</label><input id="sleepBackfillEnd" type="datetime-local" style="width:100%;margin:4px 0 12px;padding:9px;border-radius:12px;border:1px solid ${C.border};background:${C.creamDeep};color:${C.ink}"><button data-act="saveSleepBackfill" class="disp" style="width:100%;padding:11px;border-radius:16px;font-weight:700;background:${C.mageDeep};color:white">Save Sleep Session</button></div></div>` : ""}
     ${renderAdventure2Modal()}
     ${renderPondModal()}
-    ${renderChaptersModal()}${renderCommissionsModal()}
+    ${renderChaptersModal()}${renderCommissionsModal()}${renderRoyalModal()}
     ${renderKitchenModal()}
     ${renderSoelModal()}
     ${renderNav()}

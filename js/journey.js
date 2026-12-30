@@ -134,6 +134,7 @@ const AU_TRIALS = {
   t48: { apt: "lead",     name: "Separate Roads",    text: "Complete 12 Expeditions",              goal: 12, calc: () => state.expeditionsCompleted || 0 },
   t49: { apt: "resource", name: "Ready the Realm",   text: "Craft 25 items at the Forge",          goal: 25, calc: () => state.craftCount || 0 },
   t50: { apt: "martial",  name: "Worthy of the Crown", text: "Defeat 10 bosses",                   goal: 10, calc: () => state.bossesDefeated || 0 },
+  t51: { apt: "resource", name: "Make It Ours",      text: "Equip 5 pieces of gear",               goal: 5,  calc: () => auEquippedCount() },
   t52: { apt: "explore",  name: "Beyond the Palace",  text: "Visit 22 locations",                  goal: 22, calc: auZonesVisited },
   t53: { apt: "resource", name: "Stone and Timber",  text: "Craft 30 items at the Forge",          goal: 30, calc: () => state.craftCount || 0 },
   t54: { apt: "coop",     name: "Road Clear",        text: "Win 50 fights with 2+ companions",     goal: 50, calc: () => auChoosing().counters.coop || 0 },

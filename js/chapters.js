@@ -321,10 +321,16 @@ const AU_CHAPTERS = [
     requires: { chapter: "ch049" },
   },
   {
+    id: "ch051", num: 51, title: "A Home of Our Own", arc: "Arc 6",
+    pages: ["assets/comics/arc06/aj-ch051-a-home-of-our-own.webp"], text: null, trial: "t51",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch050" },
+  },
+  {
     id: "ch052", num: 52, title: "The First Royal Commissions", arc: "Arc 6",
     pages: ["assets/comics/arc06/aj-ch052-the-first-royal-commissions.webp"], text: null, trial: "t52",
     reward: { gold: 100, xp: 50 },
-    requires: { chapter: "ch050" },
+    requires: { chapter: "ch051" },
   },
   {
     id: "ch053", num: 53, title: "From Parchment to Stone", arc: "Arc 6",
@@ -374,7 +380,7 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch059" },
   },
-  // 051 not supplied yet (052 currently follows 050); 061 onward awaiting supplied chapters
+  // 061 onward awaiting supplied chapters
 ];
 
 function auChapterState() {
@@ -416,6 +422,7 @@ function completeChapter(id) {
     msg += ` +${c.reward.gold || 0}g, +${c.reward.xp || 0} XP${up ? " · Level up!" : ""}`;
   }
   (c.introduces || []).forEach(id => { auCaelora().introduced[id] = true; });   // story hook: characters met in this chapter
+  auRoyalSync();
   save(); showToast(msg); render();
 }
 
@@ -548,4 +555,82 @@ function zoomComic(src) {
   ov.addEventListener("wheel", e => { e.preventDefault(); zoomAt(sc * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX, e.clientY); }, { passive: false });
   img.addEventListener("load", apply);
   document.body.appendChild(ov); apply();
+}
+
+
+/* =====================================================================
+   Royal appointments (story-awarded, permanent). Separate from equippable achievement titles.
+   Awarded when the chapter is completed (trial passed + claimed); idempotent, so rereading or migrating an old save
+   never duplicates a record. Wording is limited to what the chapters themselves show.
+   ===================================================================== */
+const AU_APPOINTMENTS = [
+  { id: "lewis_valtheris", chapter: "ch043", who: "lewis", name: "Lewis",  title: "Sovereign of Valtheris",          kingdom: "Valtheris", icon: "\uD83D\uDC51" },
+  { id: "mimi_liorenne",   chapter: "ch044", who: "mimi",  name: "Mimi",   title: "Sovereign of Liorenne",           kingdom: "Liorenne",  icon: "\uD83D\uDC51" },
+  { id: "san_designate",   chapter: "ch045", who: "san",   name: "San",    title: "Sovereign-designate of Aurelune", kingdom: "Aurelune",  icon: "\uD83D\uDCDC" },
+  { id: "joel_guardian",   chapter: "ch046", who: "joel",  name: "Joel",   title: "Guardian of Aurelune",            kingdom: "Aurelune",  icon: "\uD83D\uDEE1\uFE0F" },
+  { id: "san_queen",       chapter: "ch050", who: "san",   name: "San",    title: "Queen of Aurelune",               kingdom: "Aurelune",  icon: "\uD83D\uDC51", supersedes: "san_designate" },
+];
+/* Permanent narrative flags (no UI, no abilities): chapter -> flag */
+const AU_STORY_FLAGS = { ch056: "vowsProceedingsBegun", ch058: "vowsDissolved" };
+function auRoyal() {
+  if (!state.royal || typeof state.royal !== "object") state.royal = {};
+  const r = state.royal;
+  if (!Array.isArray(r.records)) r.records = [];
+  if (!r.flags || typeof r.flags !== "object") r.flags = {};
+  if (!Array.isArray(r.pending)) r.pending = [];
+  return r;
+}
+function auRoyalSync() {
+  const r = auRoyal(), done = auChapterState().done; let changed = false;
+  AU_APPOINTMENTS.forEach(a => {
+    if (done[a.chapter] && !r.records.some(x => x.id === a.id)) {
+      r.records.push({ id: a.id, chapter: a.chapter, ts: done[a.chapter] }); r.pending.push(a.id); changed = true;
+    }
+  });
+  Object.keys(AU_STORY_FLAGS).forEach(ch => { const f = AU_STORY_FLAGS[ch]; if (done[ch] && !r.flags[f]) { r.flags[f] = done[ch]; changed = true; } });
+  if (changed) save();
+}
+const auAppointment = id => AU_APPOINTMENTS.find(a => a.id === id);
+function auRoyalTitle(who) {   // current royal title for san / joel, or null (royal progression stays locked until awarded)
+  const r = auRoyal(); let best = null;
+  AU_APPOINTMENTS.forEach(a => { if (a.who === who && r.records.some(x => x.id === a.id)) best = a; });
+  return best ? best.title : null;
+}
+function auRoyalLineHtml() { const t = auRoyalTitle("san"); return t ? `\uD83D\uDC51 ${t} \u00B7 ` : ""; }
+function closeRoyalAward() { const r = auRoyal(); r.pending.shift(); save(); render(); }
+function openRoyalRecords() { ui.royalRecords = true; render(); }
+function closeRoyalRecords() { ui.royalRecords = false; render(); }
+
+function auRoyalCardHtml() {
+  auRoyalSync();
+  const n = auRoyal().records.length; if (!n) return "";
+  return card(`<div style="padding:16px;display:flex;align-items:center;gap:12px">
+    <div style="width:42px;height:42px;border-radius:12px;background:${C.mageSoft};display:flex;align-items:center;justify-content:center;flex-shrink:0"><span style="font-size:20px">\uD83D\uDC51</span></div>
+    <div style="flex:1"><p class="disp" style="font-weight:700;font-size:13px;margin:0">Royal Records</p>
+    <p style="font-size:11px;color:${C.inkSoft};margin:2px 0 0">${n} appointment${n === 1 ? "" : "s"} on record</p></div>
+    <button data-act="openRoyalRecords" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;flex-shrink:0;background:${C.mageDeep};color:white">Open</button></div>`);
+}
+function renderRoyalModal() {
+  auRoyalSync();
+  const r = auRoyal(), shell = inner => `<div style="position:fixed;inset:0;z-index:70;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(10,12,30,.78)"><div style="background:${C.card};border-radius:22px;width:100%;max-width:400px;max-height:90vh;overflow-y:auto;padding:20px;text-align:center">${inner}</div></div>`;
+  const pid = r.pending[0], a = pid && auAppointment(pid);
+  if (pid && !a) { r.pending.shift(); save(); return ""; }
+  if (a) {
+    return shell(`<p style="font-size:34px;margin:0">${a.icon}</p>
+      <p class="disp" style="font-size:10.5px;font-weight:700;letter-spacing:.08em;color:${C.inkSoft};margin:6px 0 2px">ROYAL APPOINTMENT</p>
+      <p class="disp" style="font-weight:700;font-size:18px;margin:0">${a.name}</p>
+      <p class="disp" style="font-weight:700;font-size:15px;color:${C.mageDeep};margin:4px 0 10px">${a.title}</p>
+      <p style="font-size:11.5px;color:${C.inkSoft};margin:0 0 14px">Recorded in the Royal Records \u00B7 ${auChNum(AU_CHAPTERS[auChapterIndex(a.chapter)])}</p>
+      <button data-act="closeRoyalAward" class="disp" style="width:100%;padding:12px;border-radius:14px;font-weight:700;font-size:13px;background:${C.mageDeep};color:white">So it is recorded</button>`);
+  }
+  if (!ui.royalRecords) return "";
+  const rows = r.records.slice().sort((x, y) => x.ts - y.ts).map(x => {
+    const ap = auAppointment(x.id); if (!ap) return "";
+    const old = ap.supersedes ? false : AU_APPOINTMENTS.some(o => o.supersedes === ap.id && r.records.some(y => y.id === o.id));
+    return `<div style="text-align:left;padding:10px 12px;border-radius:12px;background:${C.creamDeep};margin-bottom:8px;${old ? "opacity:.6" : ""}">
+      <b class="disp" style="font-size:12.5px">${ap.icon} ${ap.name} \u2014 ${ap.title}</b>
+      <div style="font-size:10.5px;color:${C.inkSoft}">${auChNum(AU_CHAPTERS[auChapterIndex(ap.chapter)])} \u00B7 ${new Date(x.ts).toLocaleDateString()}${old ? " \u00B7 superseded" : ""}</div></div>`;
+  }).join("");
+  return shell(`<p class="disp" style="font-weight:700;font-size:15px;margin:0 0 12px">\uD83D\uDC51 Royal Records</p>${rows}
+    <button data-act="closeRoyalRecords" class="disp" style="width:100%;padding:11px;border-radius:14px;font-weight:700;font-size:12.5px;background:${C.creamDeep};color:${C.ink};margin-top:4px">Close</button>`);
 }
