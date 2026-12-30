@@ -44,3 +44,36 @@ Parked items, not scheduled. Nothing here is built unless marked done. Last upda
 - Full regression pass; real-phone checks: touch, pinch zoom in the comic reader, battle stage controls, PWA install and icon refresh, offline reopening on the device.
 - Convert any future chapter art to WebP at q86 (about 560–640KB per chapter).
 - Deploys: pushing the branch to `main` publishes to GitHub Pages; only after San approves.
+
+## Royal Petitions and Decrees (idea from GPT; not built, parked until royal titles exist)
+Governance layer that sits beside the Royal Commission Board. San governs through legislation and welfare; Joel through defence and security. It needs royal titles, a treasury and kingdom development first (Arc 6 mechanics), so nothing here is built.
+
+**Petitions (player decides how the crown responds)**
+| Category | Possible intervention |
+| --- | --- |
+| Family welfare | Financial help for struggling single parents |
+| Dissolution of vows | Subsidised legal and administrative fees |
+| Domestic abuse | Confidential assistance, safe accommodation, protection |
+| Employment | Vocational training and access to livelihoods |
+| Housing | Temporary and affordable housing |
+| Merchant hardship | Business recovery after economic crises |
+
+**First decree: "Decree of Freedom and Renewal"** — independent legal assistance, subsidised fees and support for survivors of abuse, regardless of marital status. Story wording (San: "I can afford to finish this process now. But what about the women who cannot?" / Joel: "Then let's make sure they have the same opportunity.") is GPT's draft, not San's; replace with San's own chapter text.
+
+**Example petition: "Freedom Without Fortune"** (Royal Petition · Family Welfare). Options: subsidise her legal fees (low spend, raises public trust) / comprehensive assistance (higher spend, legal aid + housing + employment) / permanent assistance fund (recurring spend, long-term development).
+
+**Design rules to keep**
+- Sensitive petitions (abuse, dissolution of vows) are confidential: never shown on the public commission board.
+- Assistance must never require a survivor to reconcile with or contact a former partner.
+- Petitions and decrees are story-gated like the Commission Board (hidden until the relevant milestone) and use persistent, one-time outcomes.
+- No real-life tracking; petitions are fictional scenarios only.
+
+**Proposed remaining Arc 6 chapters (titles are GPT's suggestions; chapters not supplied)**
+| Chapter | Proposed title | Milestone |
+| --- | --- | --- |
+| 057 | A Law for Everyone | San proposes the first welfare decree |
+| 058 | The Last Seal | San's former vows are formally dissolved |
+| 059 | The Letter Left Unsent | San reflects on her children and her decision to maintain distance |
+| 060 | A Kingdom Worth Building | First beneficiaries of the decree; Royal Petitions established |
+
+Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, treasury, settlement); should decrees be permanent unlocks or ongoing treasury costs; wording and tone for the abuse-related petitions; whether Joel gets a matching security/defence petition set.
