@@ -130,6 +130,10 @@ const AU_TRIALS = {
   t44: { apt: "martial",  name: "Held Ground",       text: "Defeat 8 bosses",                      goal: 8,  calc: () => state.bossesDefeated || 0 },
   t45: { apt: "martial",  name: "A Place to Begin",  text: "Win 60 Skirmishes",                    goal: 60, calc: () => state.totalCheckIns || 0 },
   t46: { apt: "coop",     name: "Going Together",    text: "Win 40 fights with 2+ companions",     goal: 40, calc: () => auChoosing().counters.coop || 0 },
+  t47: { apt: "explore",  name: "With the People",   text: "Visit 20 locations",                   goal: 20, calc: auZonesVisited },
+  t48: { apt: "lead",     name: "Separate Roads",    text: "Complete 12 Expeditions",              goal: 12, calc: () => state.expeditionsCompleted || 0 },
+  t49: { apt: "resource", name: "Ready the Realm",   text: "Craft 25 items at the Forge",          goal: 25, calc: () => state.craftCount || 0 },
+  t50: { apt: "martial",  name: "Worthy of the Crown", text: "Defeat 10 bosses",                   goal: 10, calc: () => state.bossesDefeated || 0 },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }

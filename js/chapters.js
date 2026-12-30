@@ -296,7 +296,31 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch045" },
   },
-  // 047 onward: awaiting supplied chapters
+  {
+    id: "ch047", num: 47, title: "The Weight of a Title", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch047-the-weight-of-a-title.webp"], text: null, trial: "t47",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch046" },
+  },
+  {
+    id: "ch048", num: 48, title: "Roads to Different Kingdoms", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch048-roads-to-different-kingdoms.webp"], text: null, trial: "t48",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch047" },
+  },
+  {
+    id: "ch049", num: 49, title: "The First Glimpse of Aurelune", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch049-the-first-glimpse-of-aurelune.webp"], text: null, trial: "t49",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch048" },
+  },
+  {
+    id: "ch050", num: 50, title: "The Crown of Aurelune", arc: "Arc 5",
+    pages: ["assets/comics/arc05/aj-ch050-the-crown-of-aurelune.webp"], text: null, trial: "t50",
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch049" },
+  },
+  // 051 onward: awaiting supplied chapters
 ];
 
 function auChapterState() {

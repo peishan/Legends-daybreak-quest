@@ -3,7 +3,7 @@
 Parked items, not scheduled. Nothing here is built unless marked done. Last updated with the branch `ccr-9114a976-149weh`.
 
 ## Story and chapters
-- Chapters 035–046 are in the game (042–046 = Arc 5, the assignments); 047 onward not supplied yet. The appointments shown in 043–046 (Lewis: Valtheris, Mimi: Liorenne, San: sovereign of Aurelune, Joel: guardian of Aurelune) are story only so far — no titles, modals or Royal Records are built (waiting on San's appointment list and text). The Arc IV splash currently switches on once Chapter 035 is complete.
+- Chapters 035–050 are in the game (041–050 = Arc 5, the assignments and coronation); 051 onward not supplied yet. The appointments shown in 043–046 (Lewis: Valtheris, Mimi: Liorenne, San: sovereign of Aurelune, Joel: guardian of Aurelune) are story only so far — no titles, modals or Royal Records are built (waiting on San's appointment list and text). The Arc IV splash currently switches on once Chapter 035 is complete.
 - Chapter 034 lettering was checked by San and is fine (earlier concern was a false alarm).
 - Chapter trials (t01–t34) are placeholder objectives built from existing counters; review targets once the pacing is felt in play.
 - Soel story hooks: met in 032, adopted in 034 (recorded as `AU_SOEL_STORY`; no gameplay effect). Soel stays unlocked at Level 10 for existing saves.
