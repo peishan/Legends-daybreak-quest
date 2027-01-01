@@ -137,3 +137,9 @@ Build notes for when chapters arrive:
 - The marriage decision (077) needs a persistent choice flag (`state.royal.flags.marriageChoice`: proceed | postpone) that gates 078 and is never a penalty. Only build after San supplies 077.
 - Titles "Queen's Consort" (078) and "King" (079) join `AU_APPOINTMENTS`; keep hidden until awarded.
 - Caution: ch075's "higher authorities" must use the story's own wording only. Never add player-visible explanation of the Choosing's system, creators or purpose.
+
+## Kingdom stats and Joel's merits (built, v22.3)
+- Stats (0-100, `state.realm.stats`): Prosperity, Security, Public Trust, Welfare. Shown in the hub's "The Kingdom" card from ch052; Welfare appears from ch057 and has no source yet (reserved for petitions/decrees).
+- Local commissions now give stats: supplies/salvage -> Prosperity (+Trust); patrol -> Security; escort -> Prosperity + Security; hills disturbance -> Security; all +1 Trust.
+- Joel's merits (`state.realm.merits`): patrol +2, escort +3, disturbance +4. Shown from ch054 as "Joel's merits" with no mention of any future title. `AU_MERITS_RECOGNITION = 100` and `auJoelMeritsReady()` are hidden hooks for equal sovereignty (Arc VIII); nothing displays or unlocks from them yet.
+- Trials t53 ("Complete 3 supply commissions") and t54 ("Complete 3 patrol commissions") now use real commission counts (`state.realm.done[cat]`); saves that already completed those chapters are grandfathered. t55 and t57 are still placeholders (the treasury only unlocks once 055 is done, so 055 cannot require viewing it).

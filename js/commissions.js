@@ -70,15 +70,15 @@ const AU_COMM_TEMPLATES = [
     text: "Settle magical disturbances: win 3 Skirmishes.", goal: 3, counter: "totalCheckIns", reward: { gold: 35, xp: 45, rep: 2, aff: 3 } },
   // ---- Aurelune's own (local) requests: no personal gold; rewards are XP, materials and royal funds ----
   { id: "aur_supplies", kingdom: "aurelune", local: true, cat: "supply", minLevel: 1, title: "Supply the Village",
-    text: "A settlement needs Silver Dust for repairs.", needs: { "Silver Dust": 6 }, reward: { xp: 30, treasury: 40 } },
+    text: "A settlement needs Silver Dust for repairs.", needs: { "Silver Dust": 6 }, reward: { xp: 30, treasury: 40, stat: { prosperity: 3, trust: 1 } } },
   { id: "aur_salvage",  kingdom: "aurelune", local: true, cat: "supply", minLevel: 1, title: "Gather Materials",
-    text: "Builders are asking for Slime Gel.", needs: { "Slime Gel": 8 }, reward: { xp: 25, treasury: 35 } },
+    text: "Builders are asking for Slime Gel.", needs: { "Slime Gel": 8 }, reward: { xp: 25, treasury: 35, stat: { prosperity: 2, trust: 1 } } },
   { id: "aur_patrol",   kingdom: "aurelune", local: true, cat: "security", minLevel: 1, title: "Patrol the Roads",
-    text: "Keep the roads clear: win 5 Skirmishes.", goal: 5, counter: "totalCheckIns", reward: { xp: 40, treasury: 30 } },
+    text: "Keep the roads clear: win 5 Skirmishes.", goal: 5, counter: "totalCheckIns", reward: { xp: 40, treasury: 30, stat: { security: 3, trust: 1 }, merits: 2 } },
   { id: "aur_escort",   kingdom: "aurelune", local: true, cat: "expedition", minLevel: 5, title: "Escort the Caravan",
-    text: "Complete an Expedition on a merchant's behalf.", goal: 1, counter: "expeditionsCompleted", reward: { xp: 70, treasury: 60 } },
+    text: "Complete an Expedition on a merchant's behalf.", goal: 1, counter: "expeditionsCompleted", reward: { xp: 70, treasury: 60, stat: { prosperity: 2, security: 2, trust: 1 }, merits: 3 } },
   { id: "aur_omens",    kingdom: "aurelune", local: true, cat: "emergency", minLevel: 10, title: "Disturbance in the Hills",
-    text: "Something is troubling the hills: defeat a boss.", goal: 1, counter: "bossesDefeated", reward: { xp: 90, materials: { "Ember Shard": 2 }, treasury: 70 } },
+    text: "Something is troubling the hills: defeat a boss.", goal: 1, counter: "bossesDefeated", reward: { xp: 90, materials: { "Ember Shard": 2 }, treasury: 70, stat: { security: 4, trust: 1 }, merits: 4 } },
   // ---- scaffolded, not yet supportable by existing systems ----
   { id: "x_research",  kingdom: "sylvarenth", cat: "research",  enabled: false, title: "Research sample", needs: {}, reward: {} },
   { id: "x_diplomacy", kingdom: "valtheris",  cat: "diplomacy", enabled: false, title: "State visit",    needs: {}, reward: {} },
@@ -147,6 +147,7 @@ function claimCommission(id) {
   if (r.materials) Object.keys(r.materials).forEach(k => { state.materials[k] = (state.materials[k] || 0) + r.materials[k]; });
   if (r.rep) gainReputation(r.rep);
   if (r.treasury) auRealmAdd(Math.round(r.treasury * sc), `Commission: ${t.title}`);
+  if (t.local) { const rl = auRealm(); rl.done[t.cat] = (rl.done[t.cat] || 0) + 1; if (r.stat) Object.keys(r.stat).forEach(k => auRealmStat(k, r.stat[k])); if (r.merits) rl.merits += r.merits; }
   if (r.aff) auAddAffinity(t.kingdom, r.aff);
   const up = grantReward(Math.round((r.gold || 0) * sc), Math.round((r.xp || 0) * sc));
   save(); render(); showToast(`Commission complete: ${t.title}${up ? " · Level up!" : ""}`);
@@ -184,7 +185,7 @@ function auCommissionsCardHtml() {
     <button data-act="openCommissions" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;background:${C.mageDeep};color:white">Open</button></div>`);
 }
 const auRewardText = (r, sc) => [r.gold ? `🪙 ${Math.round(r.gold * sc)}` : "", r.xp ? `✨ ${Math.round(r.xp * sc)} XP` : "",
-  ...Object.keys(r.materials || {}).map(k => `${r.materials[k]}× ${k}`), r.treasury ? `🏛️ +${Math.round(r.treasury * sc)} royal funds` : "", r.rep ? `⭐ +${r.rep} reputation` : "", r.aff ? `🤝 +${r.aff} affinity` : ""].filter(Boolean).join(" · ");
+  ...Object.keys(r.materials || {}).map(k => `${r.materials[k]}× ${k}`), r.treasury ? `🏛️ +${Math.round(r.treasury * sc)} royal funds` : "", ...Object.keys(r.stat || {}).map(k => `${AU_STATS[k].icon} ${AU_STATS[k].name} +${r.stat[k]}`), (r.merits && auMeritsVisible()) ? `🛡️ +${r.merits} merits` : "", r.rep ? `⭐ +${r.rep} reputation` : "", r.aff ? `🤝 +${r.aff} affinity` : ""].filter(Boolean).join(" · ");
 function auCommCardHtml(it) {
   const t = AU_COMM_TEMPLATES.find(x => x.id === it.tid); if (!t) return "";
   const st = auCommStatus(it), kd = auKingdom(t.kingdom), [cur, goal] = auCommProgress(it), sc = auCommScale();
@@ -238,8 +239,27 @@ function auRealm() {
   const r = state.realm;
   if (typeof r.treasury !== "number") r.treasury = 0;
   if (!Array.isArray(r.ledger)) r.ledger = [];
+  if (!r.stats || typeof r.stats !== "object") r.stats = {};
+  Object.keys(AU_STATS).forEach(k => { if (typeof r.stats[k] !== "number") r.stats[k] = 0; });
+  if (typeof r.merits !== "number") r.merits = 0;
+  if (!r.done || typeof r.done !== "object") r.done = {};
   return r;
 }
+/* Kingdom statistics (0-100). Welfare is reserved for petitions/decrees (shown after ch057). */
+const AU_STATS = {
+  prosperity: { name: "Prosperity",   icon: "\uD83D\uDCC8", note: "Trade and infrastructure" },
+  security:   { name: "Security",     icon: "\uD83D\uDEE1\uFE0F", note: "Patrols and defeating threats" },
+  trust:      { name: "Public Trust", icon: "\uD83E\uDD1D", note: "Responsible government" },
+  welfare:    { name: "Welfare",      icon: "\uD83C\uDF3F", note: "Social support and public services" },
+};
+const AU_STAT_MAX = 100;
+function auRealmStat(k, n) { const r = auRealm(); if (AU_STATS[k]) r.stats[k] = Math.max(0, Math.min(AU_STAT_MAX, r.stats[k] + n)); }
+const auStatsVisible = () => auMilestoneReached("administration");
+const auMeritsVisible = () => !!(state.chapters && state.chapters.done && state.chapters.done.ch054);   // Joel's merits appear once the Northern Road story is read
+/* Hidden for now: Joel's standing toward equal sovereignty. Never shown until the story reveals it. */
+const AU_MERITS_RECOGNITION = 100;
+const auJoelMeritsReady = () => auRealm().merits >= AU_MERITS_RECOGNITION;
+const auRealmCount = (...cats) => cats.reduce((n, k) => n + (auRealm().done[k] || 0), 0);
 function auRealmAdd(n, text) {
   const r = auRealm(); r.treasury += n; r.ledger.unshift({ ts: Date.now(), text, amt: n }); r.ledger.length = Math.min(r.ledger.length, 20);
 }
@@ -265,6 +285,14 @@ function renderRealmModal() {
     ${act ? `<button data-act="${act}" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;background:${C.mageDeep};color:white">${btn}</button>` : ""}</div>`;
   const sanT = typeof auRoyalTitle === "function" ? auRoyalTitle("san") : null, joelT = typeof auRoyalTitle === "function" ? auRoyalTitle("joel") : null;
   let body = "";
+  if (auStatsVisible()) {
+    const r = auRealm();
+    const keys = Object.keys(AU_STATS).filter(k => k !== "welfare" || auMilestoneReached("decree"));
+    const bar = k => `<div style="margin-bottom:8px"><div style="display:flex;justify-content:space-between;font-size:11.5px"><span>${AU_STATS[k].icon} <b>${AU_STATS[k].name}</b> <span style="color:${C.inkSoft}">\u00B7 ${AU_STATS[k].note}</span></span><b>${r.stats[k]}</b></div>
+      <div style="height:7px;border-radius:9999px;background:${C.card};overflow:hidden"><div style="height:7px;width:${r.stats[k] / AU_STAT_MAX * 100}%;background:${C.mageDeep}"></div></div></div>`;
+    body += `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left"><b class="disp" style="font-size:13px">\uD83D\uDCCA The Kingdom</b><div style="margin-top:8px">${keys.map(bar).join("")}</div>
+      ${auMeritsVisible() ? `<div style="font-size:11.5px;border-top:1px solid ${C.card};padding-top:8px">\uD83D\uDEE1\uFE0F <b>Joel\u2019s merits</b> <span style="color:${C.inkSoft}">\u00B7 earned through patrols, escorts and defence</span><span style="float:right;font-weight:700">${r.merits}</span></div>` : ""}</div>`;
+  }
   if (auMilestoneReached("administration")) body += row("\uD83D\uDCEE", "Royal Commissions", "Requests from the people of Aurelune", "openCommissions", "Open");
   if (auMilestoneReached("treasury")) {
     const r = auRealm(), g = state.player.gold;
