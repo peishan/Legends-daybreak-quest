@@ -161,3 +161,10 @@ Non-combat trials, must not be turned into fights:
 - ch014 bridge and supplies (more than combat), ch022 village supply audit, ch028 rune stepping-stones (Renn, Erynn), ch015 Robin's exclusive-supplier offer, ch011 first lesson (target practice only, no enemy).
 Story-only, no fights: 013, 019, 020, 021, 023, 024, 026, 027, 030-035, 038-049.
 Notes for implementing: the chapters with enemies on the page are 012 wolf, 017 drake, 018 wisps, 025 golem, 029 crab, 036 guardian. Party stays San and Joel only. Soel is never in combat.
+
+## Royal Decrees and Petitions (v22.5, built)
+- Hub rows: "Royal Decrees" after ch057, "Royal Petitions" after ch060 (`AU_MILESTONES.petitions`). Code at the end of js/commissions.js; state in `state.realm.decrees` / `state.realm.petitions`.
+- Decree of Freedom and Renewal: enact free (+Welfare, +Trust), then two permanent funded programmes (Legal Aid Office 300, Permanent Assistance Fund 800). Welfare has no other source.
+- Petitions: one-time, persistent outcomes, paid from the royal treasury only. Two are confidential (never on the public board) and need the decree; Joel's two defence petitions need ch054 (merits visible) and pay merits and Security. The "permanent fund" option of Freedom Without Fortune needs the Legal Aid Office.
+- Code name `AU_ROYAL_DECREES` (journey.js already has an unrelated reserved `AU_DECREES`).
+- Petition/decree wording is placeholder gameplay text, not story; replace with San's wording when she supplies it.

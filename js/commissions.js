@@ -11,7 +11,8 @@ const AU_MILESTONES = {
   palace:         { chapter: "ch051" },   // Kingdom of Aurelune hub
   administration: { chapter: "ch052" },   // opens the Royal Commission Board
   treasury:       { chapter: "ch055" },   // opens the Royal Treasury page
-  decree:         { chapter: "ch057" },   // reserved: first decree
+  decree:         { chapter: "ch057" },   // Decree of Freedom and Renewal can be enacted
+  petitions:      { chapter: "ch060" },   // Royal Petitions established
   reunion:        { chapter: null },   // planned Arc VII
   equalKing:      { chapter: null },   // planned Arc VIII
   alliances:      { chapter: null },   // planned Arc IX
@@ -242,6 +243,8 @@ function auRealm() {
   if (!r.stats || typeof r.stats !== "object") r.stats = {};
   Object.keys(AU_STATS).forEach(k => { if (typeof r.stats[k] !== "number") r.stats[k] = 0; });
   if (typeof r.merits !== "number") r.merits = 0;
+  if (!r.decrees || typeof r.decrees !== "object") r.decrees = {};
+  if (!r.petitions || typeof r.petitions !== "object") r.petitions = {};
   if (!r.done || typeof r.done !== "object") r.done = {};
   return r;
 }
@@ -268,8 +271,8 @@ function contributeTreasury(n) {
   if (state.player.gold < n) { showToast("Not enough personal gold."); return; }
   state.player.gold -= n; auRealmAdd(n, "Personal contribution"); save(); render(); showToast(`${n} gold given to the royal treasury`);
 }
-function openRealm() { ui.realm = true; render(); }
-function closeRealm() { ui.realm = false; render(); }
+function openRealm() { ui.realm = true; ui.realmView = null; ui.petPick = null; render(); }
+function closeRealm() { ui.realm = false; ui.realmView = null; ui.petPick = null; render(); }
 function auRealmCardHtml() {
   if (!auMilestoneReached("palace")) return "";
   return card(`<div style="padding:16px;display:flex;align-items:center;gap:12px">
@@ -280,6 +283,8 @@ function auRealmCardHtml() {
 }
 function renderRealmModal() {
   if (!ui.realm || !auMilestoneReached("palace")) return "";
+  if (ui.realmView === "decrees" && auMilestoneReached("decree")) return auRealmShell("\uD83D\uDCDC Royal Decrees", auDecreesHtml());
+  if (ui.realmView === "petitions" && auMilestoneReached("petitions")) return auRealmShell("\uD83D\uDD4A\uFE0F Royal Petitions", auPetitionsHtml());
   const row = (icon, title, sub, act, btn) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px">
     <span style="font-size:22px">${icon}</span><div style="flex:1;text-align:left"><b class="disp" style="font-size:13px">${title}</b><div style="font-size:11px;color:${C.inkSoft}">${sub}</div></div>
     ${act ? `<button data-act="${act}" class="disp" style="padding:6px 14px;border-radius:9999px;font-size:11px;font-weight:700;background:${C.mageDeep};color:white">${btn}</button>` : ""}</div>`;
@@ -296,7 +301,7 @@ function renderRealmModal() {
   if (auMilestoneReached("administration")) body += row("\uD83D\uDCEE", "Royal Commissions", "Requests from the people of Aurelune", "openCommissions", "Open");
   if (auMilestoneReached("treasury")) {
     const r = auRealm(), g = state.player.gold;
-    const led = r.ledger.slice(0, 6).map(l => `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span>${l.text}</span><b>+${l.amt}</b></div>`).join("") || `<div style="font-size:11px;color:${C.inkSoft}">No entries yet. Completed commissions add to the treasury.</div>`;
+    const led = r.ledger.slice(0, 6).map(l => `<div style="display:flex;justify-content:space-between;font-size:11px;padding:2px 0"><span>${l.text}</span><b>${l.amt > 0 ? "+" : "\u2212"}${Math.abs(l.amt)}</b></div>`).join("") || `<div style="font-size:11px;color:${C.inkSoft}">No entries yet. Completed commissions add to the treasury.</div>`;
     const give = n => `<button data-act="contributeTreasury" data-arg="${n}" ${g >= n ? "" : "disabled"} class="disp" style="flex:1;padding:8px;border-radius:12px;font-size:11.5px;font-weight:700;background:${g >= n ? C.mageDeep : C.creamDeep};color:${g >= n ? "white" : C.inkSoft}">Give ${n}</button>`;
     body += `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left">
       <b class="disp" style="font-size:13px">\uD83C\uDFDB\uFE0F Royal Treasury</b>
@@ -306,10 +311,160 @@ function renderRealmModal() {
   } else if (auMilestoneReached("administration")) {
     body += row("\uD83C\uDFDB\uFE0F", "Royal Funds", "The palace stewards hold the kingdom\u2019s funds.", "", "");
   }
+  if (auMilestoneReached("decree")) body += row("\uD83D\uDCDC", "Royal Decrees", auDecreeOf("freedom").enacted ? "The Decree of Freedom and Renewal is in force" : "A law for the kingdom awaits your seal", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="decrees"');
+  if (auMilestoneReached("petitions")) { const n = AU_PETITIONS.filter(auPetitionVisible).filter(q => !auRealm().petitions[q.id]).length; body += row("\uD83D\uDD4A\uFE0F", "Royal Petitions", n ? `${n} awaiting a reply` : "No petitions waiting", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="petitions"'); }
   if (!body) body = `<p style="font-size:12px;color:${C.inkSoft}">The palace is quiet for now.</p>`;
   return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
     <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">\uD83C\uDFF0 Kingdom of Aurelune</p><button data-act="closeRealm"><span style="color:${C.inkSoft}">\u2716</span></button></div>
       <p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">${sanT ? `San \u2014 ${sanT}` : ""}${sanT && joelT ? " \u00B7 " : ""}${joelT ? `Joel \u2014 ${joelT}` : ""}</p>${body}
       ${typeof auRoyalCardHtml === "function" && auRoyal().records.length ? `<button data-act="openRoyalRecords" class="disp" style="width:100%;padding:11px;border-radius:14px;font-weight:700;font-size:12.5px;background:${C.creamDeep};color:${C.ink}">\uD83D\uDC51 Royal Records</button>` : ""}</div></div>`;
+}
+
+
+/* =====================================================================
+   Royal Decrees and Petitions (story-gated: decree after ch057, petitions after ch060).
+   All spending comes from the royal treasury, never the player's own gold.
+   Petitions are fictional scenarios. Sensitive ones are confidential: they never appear on the public commission board.
+   ===================================================================== */
+const AU_ROYAL_DECREES = {
+  freedom: {
+    name: "Decree of Freedom and Renewal", icon: "\uD83D\uDCDC",
+    text: "Independent legal assistance, subsidised fees and support for survivors of abuse, regardless of marital status.",
+    enact: { label: "Enact the decree", cost: 0, fx: { welfare: 10, trust: 4 } },
+    tiers: [
+      { name: "Legal Aid Office",          text: "A standing office to guide people through the process.", cost: 300, fx: { welfare: 6, trust: 3 } },
+      { name: "Permanent Assistance Fund", text: "A lasting fund for fees, housing and a fresh start.",     cost: 800, fx: { welfare: 8, trust: 3 } },
+    ],
+  },
+};
+function auDecreeOf(id) {
+  const r = auRealm(); if (!r.decrees[id]) r.decrees[id] = { enacted: 0, tier: 0 };
+  return r.decrees[id];
+}
+const auDecreeTier = id => { const d = auDecreeOf(id); return d.enacted ? d.tier : -1; };   // -1 = not enacted
+function auSpend(cost, text) {
+  const r = auRealm(); if (r.treasury < cost) { showToast("The royal treasury cannot cover this yet."); return false; }
+  if (cost) auRealmAdd(-cost, text); return true;
+}
+function auApplyFx(fx) {
+  Object.keys(fx || {}).forEach(k => { if (k === "merits") auRealm().merits += fx[k]; else auRealmStat(k, fx[k]); });
+}
+const auFxText = fx => Object.keys(fx || {}).map(k => k === "merits" ? `\uD83C\uDF96\uFE0F +${fx[k]} merits` : `${AU_STATS[k].icon} ${AU_STATS[k].name} +${fx[k]}`).join(" \u00B7 ");
+function enactDecree(id) {
+  const D = AU_ROYAL_DECREES[id]; if (!D || !auMilestoneReached("decree")) return;
+  const d = auDecreeOf(id); if (d.enacted) return;
+  if (!auSpend(D.enact.cost, D.name)) return;
+  d.enacted = Date.now(); d.tier = 0; auApplyFx(D.enact.fx); save(); render(); showToast(`${D.name} enacted`);
+}
+function fundDecree(id) {
+  const D = AU_ROYAL_DECREES[id]; const d = auDecreeOf(id); if (!D || !d.enacted) return;
+  const t = D.tiers[d.tier]; if (!t) return;
+  if (!auSpend(t.cost, t.name)) return;
+  d.tier++; auApplyFx(t.fx); save(); render(); showToast(`${t.name} established`);
+}
+function openRealmView(v) { ui.realmView = v; ui.petPick = null; render(); }
+function closeRealmView() { ui.realmView = null; ui.petPick = null; render(); }
+function auRealmShell(title, inner) {
+  return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
+    <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button data-act="closeRealmView" class="disp" style="font-size:12px;font-weight:700;color:${C.inkSoft}">\u2039 Kingdom</button><p class="disp" style="font-weight:700;font-size:14px;margin:0">${title}</p><button data-act="closeRealm"><span style="color:${C.inkSoft};font-size:18px">\u2715</span></button></div>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin:0 0 10px">Royal funds: <b style="color:${C.ink}">${auRealm().treasury.toLocaleString()}</b></div>${inner}</div></div>`;
+}
+function auDecreesHtml() {
+  return Object.keys(AU_ROYAL_DECREES).map(id => {
+    const D = AU_ROYAL_DECREES[id], d = auDecreeOf(id), f = auRealm().treasury;
+    const btn = (act, arg, label, cost) => `<button data-act="${act}" data-arg="${arg}" ${f >= cost ? "" : "disabled"} class="disp" style="width:100%;padding:10px;border-radius:12px;font-weight:700;font-size:12px;margin-top:8px;background:${f >= cost ? C.mageDeep : C.creamDeep};color:${f >= cost ? "white" : C.inkSoft}">${label}${cost ? ` \u00B7 ${cost} funds` : ""}</button>`;
+    let tiers = "";
+    if (d.enacted) {
+      tiers = D.tiers.map((t, i) => `<div style="padding:10px;border-radius:12px;background:${C.card};margin-top:8px"><b class="disp" style="font-size:12px">${i < d.tier ? "\u2705 " : ""}${t.name}</b><div style="font-size:11px;color:${C.inkSoft}">${t.text}</div><div style="font-size:10.5px;margin-top:3px">${auFxText(t.fx)}</div>${i === d.tier ? btn("fundDecree", id, "Establish", t.cost) : ""}</div>`).join("");
+    }
+    return `<div style="padding:14px;border-radius:16px;background:${C.creamDeep};text-align:left"><b class="disp" style="font-size:14px">${D.icon} ${D.name}</b>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin-top:4px">${D.text}</div>
+      ${d.enacted ? `<div style="font-size:11px;margin-top:6px;color:${C.sage}"><b>In force</b> \u00B7 a permanent law of Aurelune</div>${tiers}` : `<div style="font-size:10.5px;margin-top:6px">${auFxText(D.enact.fx)}</div>${btn("enactDecree", id, D.enact.label, D.enact.cost)}`}</div>`;
+  }).join("");
+}
+const AU_PETITIONS = [
+  { id: "freedom_fee", cat: "Family Welfare", title: "Freedom Without Fortune", who: "san", confidential: true, needs: "freedom",
+    text: "A resident wishes to end her marriage but cannot afford the fees. She asks whether the crown will help.",
+    options: [
+      { label: "Subsidise her legal fees", cost: 60,  fx: { welfare: 3, trust: 3 } },
+      { label: "Comprehensive assistance: legal aid, housing and work", cost: 200, fx: { welfare: 8, trust: 4, prosperity: 1 } },
+      { label: "Establish a permanent assistance fund", cost: 500, fx: { welfare: 12, trust: 5 }, needsTier: 2 },
+    ] },
+  { id: "safe_roof", cat: "Domestic Safety", title: "A Safe Roof", who: "san", confidential: true, needs: "freedom",
+    text: "A family asks for a safe place to stay and protection. Assistance is given in confidence and never requires contact or reconciliation with anyone they are leaving.",
+    options: [
+      { label: "Confidential safe lodging", cost: 120, fx: { welfare: 6, trust: 3, security: 2 } },
+      { label: "Lodging with a trusted guard assigned", cost: 180, fx: { welfare: 4, security: 5, trust: 3, merits: 3 } },
+    ] },
+  { id: "hands_work", cat: "Employment", title: "Hands Without Work", who: "san",
+    text: "Several households ask for training and a way to earn a steady living.",
+    options: [
+      { label: "Open a vocational workshop", cost: 150, fx: { prosperity: 4, welfare: 3 } },
+      { label: "Fund guild apprenticeships", cost: 300, fx: { prosperity: 6, welfare: 4, trust: 2 } },
+    ] },
+  { id: "winter_roof", cat: "Housing", title: "A Roof Before Winter", who: "san",
+    text: "Families in the lower town ask for housing before the cold arrives.",
+    options: [
+      { label: "Raise temporary shelters", cost: 100, fx: { welfare: 5 } },
+      { label: "Build a row of affordable homes", cost: 350, fx: { welfare: 7, prosperity: 3, trust: 2 } },
+    ] },
+  { id: "lean_season", cat: "Merchant Hardship", title: "After the Lean Season", who: "san",
+    text: "Market traders ask for help reopening their stalls after a poor season.",
+    options: [
+      { label: "Offer small recovery loans", cost: 120, fx: { prosperity: 4, trust: 2 } },
+      { label: "Waive the market fee for a season", cost: 200, fx: { prosperity: 5, welfare: 1 } },
+    ] },
+  { id: "north_watch", cat: "Defence", title: "The Northern Watch", who: "joel", needsMerits: true,
+    text: "Joel reports that travellers on the northern road want more patrols.",
+    options: [
+      { label: "Add regular patrols", cost: 100, fx: { security: 5, merits: 4 } },
+      { label: "Build a watch post", cost: 300, fx: { security: 8, merits: 6, prosperity: 1 } },
+    ] },
+  { id: "harbour_watch", cat: "Defence", title: "The Harbour Watch", who: "joel", needsMerits: true,
+    text: "The harbour master asks for a steadier guard along the docks at night.",
+    options: [
+      { label: "Post lantern guards at night", cost: 120, fx: { security: 4, merits: 3, trust: 1 } },
+      { label: "Hold joint drills with the local watch", cost: 250, fx: { security: 6, merits: 5, trust: 2 } },
+    ] },
+];
+function auPetitionVisible(q) {
+  if (q.needs && auDecreeTier(q.needs) < 0) return false;
+  if (q.needsMerits && !auMeritsVisible()) return false;
+  return true;
+}
+function pickPetition(arg) { ui.petPick = arg; render(); }
+function resolvePetition(arg) {
+  const [id, i] = String(arg).split(":"), q = AU_PETITIONS.find(x => x.id === id), o = q && q.options[+i];
+  const r = auRealm(); if (!o || r.petitions[id] || !auMilestoneReached("petitions") || !auPetitionVisible(q)) return;
+  if (o.needsTier && auDecreeTier(q.needs) < o.needsTier) return;
+  if (!auSpend(o.cost, q.title)) return;
+  r.petitions[id] = { choice: +i, ts: Date.now() }; auApplyFx(o.fx); ui.petPick = null; save(); render(); showToast(`Petition answered: ${q.title}`);
+}
+function auPetitionHtml(q) {
+  const res = auRealm().petitions[q.id], f = auRealm().treasury;
+  const tag = `<span style="font-size:10px;padding:2px 8px;border-radius:9999px;background:${C.card};color:${C.inkSoft}">${q.cat}${q.confidential ? " \u00B7 \uD83D\uDD12 Confidential" : ""}</span>`;
+  if (res) {
+    const o = q.options[res.choice];
+    return `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left;opacity:.9"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b class="disp" style="font-size:12.5px">\u2705 ${q.title}</b>${tag}</div>
+      <div style="font-size:11px;color:${C.inkSoft};margin-top:4px">Answered: ${o.label}</div><div style="font-size:10.5px;margin-top:3px">${auFxText(o.fx)}</div></div>`;
+  }
+  const opts = q.options.map((o, i) => {
+    const locked = o.needsTier && auDecreeTier(q.needs) < o.needsTier, ok = !locked && f >= o.cost, pick = ui.petPick === `${q.id}:${i}`;
+    return `<div style="padding:9px;border-radius:12px;background:${pick ? C.mageSoft : C.card};margin-top:8px;${locked ? "opacity:.55" : ""}">
+      <b class="disp" style="font-size:12px">${o.label}</b> <span style="font-size:11px;color:${C.inkSoft}">\u00B7 ${o.cost} funds</span>
+      <div style="font-size:10.5px;margin-top:2px">${auFxText(o.fx)}</div>
+      ${locked ? `<div style="font-size:10.5px;color:${C.inkSoft};margin-top:2px">Needs the Legal Aid Office (Royal Decrees).</div>` :
+        pick ? `<button data-act="resolvePetition" data-arg="${q.id}:${i}" ${ok ? "" : "disabled"} class="disp" style="width:100%;padding:8px;border-radius:10px;font-weight:700;font-size:12px;margin-top:6px;background:${ok ? C.mageDeep : C.creamDeep};color:${ok ? "white" : C.inkSoft}">${ok ? "Confirm this answer" : "Not enough royal funds"}</button>`
+        : `<button data-act="pickPetition" data-arg="${q.id}:${i}" class="disp" style="width:100%;padding:7px;border-radius:10px;font-weight:700;font-size:11.5px;margin-top:6px;background:${C.creamDeep};color:${C.ink}">Choose</button>`}</div>`;
+  }).join("");
+  return `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left"><div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b class="disp" style="font-size:13px">${q.title}</b>${tag}</div>
+    <div style="font-size:11.5px;color:${C.inkSoft};margin-top:5px">${q.text}</div>${opts}</div>`;
+}
+function auPetitionsHtml() {
+  const list = AU_PETITIONS.filter(auPetitionVisible), r = auRealm();
+  const open = list.filter(q => !r.petitions[q.id]), done = list.filter(q => r.petitions[q.id]);
+  return (open.length ? open.map(auPetitionHtml).join("") : `<p style="font-size:12px;color:${C.inkSoft};margin:0 0 10px">No petitions are waiting. New ones arrive as the kingdom grows.</p>`)
+    + (done.length ? `<p class="disp" style="font-size:11px;font-weight:700;color:${C.inkSoft};margin:14px 0 6px">ANSWERED</p>${done.map(auPetitionHtml).join("")}` : "");
 }
