@@ -356,9 +356,9 @@ function auCampArtFail(img) { const sc = img.closest(".au-camp"); if (sc) sc.cla
 /* Who is at camp: the hero, the active party and Soel, as tappable portraits */
 /* Living camp: painted idle sprites placed on the camp painting (viewBox 420x250, feet at y).
    Tap a figure to talk (same sceneTalk as the portrait chips). Soel is a passive familiar at cat scale. */
-const AU_CAMP_SPOTS = {   // id: [x, feetY, depth scale]
-  soel: [140, 238, 1.0], hero: [170, 226, 1.05], joel: [228, 228, 1.05],
-  aisyah: [62, 172, 0.9], zaki: [132, 172, 0.9], senedra: [288, 184, 0.92], mezstorm: [334, 178, 0.9], eliz: [262, 234, 1.0],
+const AU_CAMP_SPOTS = {   // id: [x, feetY, depth scale]. Feet sit clear of the tappable signs (Tavern, Forge, World Map, Quest Board, Kitchen, Pond).
+  soel: [140, 238, 1.0], hero: [170, 232, 1.05], joel: [234, 232, 1.05],
+  aisyah: [62, 190, 0.9], zaki: [132, 190, 0.9], senedra: [270, 200, 0.92], mezstorm: [334, 190, 0.9], eliz: [262, 238, 1.0],
 };
 function auCampFolkHtml(kind) {
   const lvl = state.player.level, u = 0.06;
@@ -369,8 +369,8 @@ function auCampFolkHtml(kind) {
     const k = (typeof AU_PARTY_K !== "undefined" && AU_PARTY_K[id] || 1) * u * d, w = 512 * k, h = 768 * k;
     return `<g class="au-folk" data-act="sceneTalk" data-arg="${id}" transform="translate(${x} ${y})" style="--d:${(i * 0.45).toFixed(2)}s">
       <ellipse cx="0" cy="1" rx="${id === "soel" ? 6 : 11 * d}" ry="2.2" fill="rgba(0,0,0,.3)"/>
-      <rect x="${-w * .3}" y="${-720 * k}" width="${w * .6}" height="${720 * k}" fill="transparent"/>
-      <g class="au-folk-in"><image href="assets/party/${file}-idle.webp" x="${-w / 2}" y="${-720 * k}" width="${w}" height="${h}" onerror="this.closest('.au-folk').remove()"/></g></g>`;
+      <rect x="${-w * .32}" y="-20" width="${w * .64}" height="20" fill="transparent"/>
+      <g class="au-folk-in"><image pointer-events="none" href="assets/party/${file}-idle.webp" x="${-w / 2}" y="${-720 * k}" width="${w}" height="${h}" onerror="this.closest('.au-folk').remove()"/></g></g>`;
   }).join("");
   return `<svg class="au-camp-folk ${mood}" viewBox="0 0 420 250" preserveAspectRatio="xMidYMid slice" aria-label="The camp family">${mood === "day" ? "" : '<ellipse cx="198" cy="214" rx="70" ry="26" fill="#ffb85c" opacity=".18" pointer-events="none"/>'}${figs}</svg>`;
 }

@@ -143,3 +143,7 @@ Build notes for when chapters arrive:
 - Local commissions now give stats: supplies/salvage -> Prosperity (+Trust); patrol -> Security; escort -> Prosperity + Security; hills disturbance -> Security; all +1 Trust.
 - Joel's merits (`state.realm.merits`): patrol +2, escort +3, disturbance +4. Shown from ch054 as "Joel's merits" with no mention of any future title. `AU_MERITS_RECOGNITION = 100` and `auJoelMeritsReady()` are hidden hooks for equal sovereignty (Arc VIII); nothing displays or unlocks from them yet.
 - Trials t53 ("Complete 3 supply commissions") and t54 ("Complete 3 patrol commissions") now use real commission counts (`state.realm.done[cat]`); saves that already completed those chapters are grandfathered. t55 and t57 are still placeholders (the treasury only unlocks once 055 is done, so 055 cannot require viewing it).
+
+## Camp tap fix and Chapter 011 trial (v22.4)
+- Camp: the tappable figures used to cover the World Map / Quest Board signs (Senedra stood in front of the World Map sign and stole its taps). Figures now have a small tap area at their feet only, the images ignore taps, and the figures that overlapped signs were moved clear (aisyah, zaki, senedra, mez, hero, joel).
+- Ch011's trial asked for a "Focus session", but the Focus Mode timer card was retired with the lifestyle cards (commit fedd555) and `claimFocusReward` was the only source of the `training` counter, so the trial could not be finished. It is now "Equip a crafted item and win a Skirmish"; saves with a training count still get credit.

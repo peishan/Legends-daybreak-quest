@@ -91,8 +91,8 @@ const AU_TRIALS = {
   t09: { apt: "explore",  name: "Wider Roads",       text: "Visit 6 locations",                goal: 6,  calc: auZonesVisited },
   t10: { apt: "coop",     name: "Shield Wall",       text: "Complete a Raid",                  goal: 1,  calc: () => state.raidsCompleted || 0 },
   // Arc II — wired to the existing Focus/equipment, expedition and combat hooks
-  t11: { apt: "magic",    name: "Focus & Gear",      text: "Equip a crafted item and finish a Focus session", goal: 2,
-         calc: () => Math.min(1, auChoosing().counters.training || 0) + Math.min(1, auEquippedCount()) },
+  t11: { apt: "magic",    name: "Focus & Gear",      text: "Equip a crafted item and win a Skirmish", goal: 2,
+         calc: () => Math.min(1, (auChoosing().counters.training || 0) + (state.totalCheckIns || 0)) + Math.min(1, auEquippedCount()) },
   t12: { apt: "coop",     name: "Out the Gates",     text: "Complete an Expedition and win a fight with 2+ companions", goal: 2,
          calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, auChoosing().counters.coop || 0) },
   t13: { apt: "lead",     name: "Return and Claim",  text: "Complete an Expedition and open a Daily Journey Chest", goal: 2,
