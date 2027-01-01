@@ -524,7 +524,7 @@ function openStoryBattle(id) {
   ui.storyBattle = id; auUnmountBattle();
   const h = document.createElement("div");
   h.id = "auBattleHost"; h.style.cssText = "position:fixed;inset:0;z-index:80;background:#1c1530";
-  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=23.2" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=23.4" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
     <button type="button" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button>`;
   h.querySelector("button").addEventListener("click", closeStoryBattle);
   document.body.appendChild(h);

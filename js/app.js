@@ -5212,7 +5212,7 @@ const ACTIONS = { openCommissions, closeCommissions, setCommTab, acceptCommissio
   openBackup, closeBackup, copyBackup, restoreBackup, closeEncounter, toggleTheme, buyFromMimi, buyFromAisy,
   openCompanionQuest, closeCompanionQuest, companionQuestNext, ascend,
   visitLandmark, openZoneDetail, closeZoneDetail,
-  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, zoomComic, openStoryBattle, closeStoryBattle, openRealm, closeRealm, contributeTreasury, openRealmView, closeRealmView, enactDecree, fundDecree, pickPetition, resolvePetition, fundProject, closeRoyalAward, openRoyalRecords, closeRoyalRecords, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
+  setWmRegion, openChapters, closeChapters, openChapter, chaptersBack, zoomComic, openStoryBattle, closeStoryBattle, openRealm, closeRealm, contributeTreasury, openRealmView, closeRealmView, enactDecree, fundDecree, pickPetition, resolvePetition, fundProject, openLetter, sendContactRequest, pickGift, sendGift, goalStep, goalDefer, goalSend, closeRoyalAward, openRoyalRecords, closeRoyalRecords, completeChapter, claimIdleReward, claimComebackReward, sceneTalk, toggleSection, toggleSound, toggleHaptics, toggleMusic, openPond, closePond, pondTab, pondCast, pondReel, openKitchen, closeKitchen, cookDish, openSoelCorner, closeSoelCorner, soelFeed, soelPet, soelPlay, soelSwat, soelGift, wildsWander, wildsFight, wildsSetZone, claimHabitBoss, claimGentleReward, claimDailyTreasure, claimSeasonalEvent, setActiveTitle, setReminderHour, claimWeeklyGuildReward, dismissWeeklyRecap,
   pickupSideQuest, turninSideQuest,
   toggleReminder, startFocusMode, cancelFocusMode, claimFocusReward,
   exportSaveFile, triggerImportFile,
@@ -7994,6 +7994,7 @@ function renderContent() {
 }
 
 function render() {
+  const auKeepScroll = (document.getElementById("auRealmScroll") || {}).scrollTop;
   ensureDaily();
   recordHabitDay();
   const html = `
@@ -8038,6 +8039,7 @@ function render() {
     ${renderNav()}
   `;
   document.getElementById("app").innerHTML = html;
+  if (auKeepScroll) { const el = document.getElementById("auRealmScroll"); if (el) el.scrollTop = auKeepScroll; }
   applyTextScale();
   ui.fx = null;
   auPoseSettle();

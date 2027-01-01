@@ -12,6 +12,7 @@ const AU_MILESTONES = {
   administration: { chapter: "ch052" },   // opens the Royal Commission Board
   treasury:       { chapter: "ch055" },   // opens the Royal Treasury page
   decree:         { chapter: "ch057" },   // Decree of Freedom and Renewal can be enacted
+  family:         { chapter: "ch064" },   // Family & Correspondence
   projects:       { chapter: "ch053" },   // Royal Projects (the bridge)
   petitions:      { chapter: "ch060" },   // Royal Petitions established
   reunion:        { chapter: null },   // planned Arc VII
@@ -274,7 +275,7 @@ function contributeTreasury(n) {
   if (state.player.gold < n) { showToast("Not enough personal gold."); return; }
   state.player.gold -= n; auRealm().given += n; auRealmAdd(n, "Personal contribution"); save(); render(); showToast(`${n} gold given to the royal treasury`);
 }
-function openRealm() { ui.realm = true; ui.realmView = null; ui.petPick = null; render(); }
+function openRealm() { ui.realm = true; ui.realmView = null; ui.petPick = null; auScrollTop(); render(); }
 function closeRealm() { ui.realm = false; ui.realmView = null; ui.petPick = null; render(); }
 function auRealmCardHtml() {
   if (!auMilestoneReached("palace")) return "";
@@ -286,6 +287,7 @@ function auRealmCardHtml() {
 }
 function renderRealmModal() {
   if (!ui.realm || !auMilestoneReached("palace")) return "";
+  if (ui.realmView === "family" && auMilestoneReached("family")) return auRealmShell("\u2709\uFE0F Family & Correspondence", auFamilyHtml(), true);
   if (ui.realmView === "projects" && auMilestoneReached("projects")) return auRealmShell("\uD83C\uDF09 Royal Projects", auProjectsHtml());
   if (ui.realmView === "decrees" && auMilestoneReached("decree")) return auRealmShell("\uD83D\uDCDC Royal Decrees", auDecreesHtml());
   if (ui.realmView === "petitions" && auMilestoneReached("petitions")) return auRealmShell("\uD83D\uDD4A\uFE0F Royal Petitions", auPetitionsHtml());
@@ -315,12 +317,13 @@ function renderRealmModal() {
   } else if (auMilestoneReached("administration")) {
     body += row("\uD83C\uDFDB\uFE0F", "Royal Funds", "The palace stewards hold the kingdom\u2019s funds.", "", "");
   }
+  if (auMilestoneReached("family")) { const n = auLettersUnread(); body += row("\u2709\uFE0F", "Family & Correspondence", n ? `${n} unread` : "Letters and small gifts from home", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="family"'); }
   if (auMilestoneReached("projects")) body += row("\uD83C\uDF09", "Royal Projects", auProjectDone("bridge") ? "The Old Stone Bridge is open" : "Repair the old stone bridge", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="projects"');
   if (auMilestoneReached("decree")) body += row("\uD83D\uDCDC", "Royal Decrees", auDecreeOf("freedom").enacted ? "The Decree of Freedom and Renewal is in force" : "A law for the kingdom awaits your seal", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="decrees"');
   if (auMilestoneReached("petitions")) { const n = AU_PETITIONS.filter(auPetitionVisible).filter(q => !auRealm().petitions[q.id]).length; body += row("\uD83D\uDD4A\uFE0F", "Royal Petitions", n ? `${n} awaiting a reply` : "No petitions waiting", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="petitions"'); }
   if (!body) body = `<p style="font-size:12px;color:${C.inkSoft}">The palace is quiet for now.</p>`;
   return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
-    <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
+    <div id="auRealmScroll" style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><p class="disp" style="font-weight:700;font-size:15px;margin:0">\uD83C\uDFF0 Kingdom of Aurelune</p><button data-act="closeRealm"><span style="color:${C.inkSoft}">\u2716</span></button></div>
       <p style="font-size:11px;color:${C.inkSoft};margin:0 0 12px">${sanT ? `San \u2014 ${sanT}` : ""}${sanT && joelT ? " \u00B7 " : ""}${joelT ? `Joel \u2014 ${joelT}` : ""}</p>${body}
       ${typeof auRoyalCardHtml === "function" && auRoyal().records.length ? `<button data-act="openRoyalRecords" class="disp" style="width:100%;padding:11px;border-radius:14px;font-weight:700;font-size:12.5px;background:${C.creamDeep};color:${C.ink}">\uD83D\uDC51 Royal Records</button>` : ""}</div></div>`;
@@ -368,13 +371,14 @@ function fundDecree(id) {
   if (!auSpend(t.cost, t.name)) return;
   d.tier++; auApplyFx(t.fx); save(); render(); showToast(`${t.name} established`);
 }
-function openRealmView(v) { ui.realmView = v; ui.petPick = null; render(); }
-function closeRealmView() { ui.realmView = null; ui.petPick = null; render(); }
-function auRealmShell(title, inner) {
+const auScrollTop = () => { const e = document.getElementById("auRealmScroll"); if (e) e.scrollTop = 0; };
+function openRealmView(v) { ui.realmView = v; ui.petPick = null; auScrollTop(); render(); }
+function closeRealmView() { ui.realmView = null; ui.petPick = null; auScrollTop(); render(); }
+function auRealmShell(title, inner, noFunds) {
   return `<div style="position:fixed;inset:0;z-index:60;display:flex;align-items:flex-end;justify-content:center;background:rgba(10,12,30,.7)">
-    <div style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
+    <div id="auRealmScroll" style="background:${C.card};border-radius:24px 24px 0 0;width:100%;max-width:480px;max-height:90vh;overflow-y:auto;padding:16px 16px 28px">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px"><button data-act="closeRealmView" class="disp" style="font-size:12px;font-weight:700;color:${C.inkSoft}">\u2039 Kingdom</button><p class="disp" style="font-weight:700;font-size:14px;margin:0">${title}</p><button data-act="closeRealm"><span style="color:${C.inkSoft};font-size:18px">\u2715</span></button></div>
-      <div style="font-size:11.5px;color:${C.inkSoft};margin:0 0 10px">Royal funds: <b style="color:${C.ink}">${auRealm().treasury.toLocaleString()}</b></div>${inner}</div></div>`;
+      ${noFunds ? "" : `<div style="font-size:11.5px;color:${C.inkSoft};margin:0 0 10px">Royal funds: <b style="color:${C.ink}">${auRealm().treasury.toLocaleString()}</b></div>`}${inner}</div></div>`;
 }
 function auDecreesHtml() {
   return Object.keys(AU_ROYAL_DECREES).map(id => {
@@ -517,4 +521,101 @@ const AU_BATTLE_REALM = { bramble: { funds: 60, text: "Supply road defence", fx:
 function auBattleRealmReward(id) {
   const b = AU_BATTLE_REALM[id]; if (!b) return;
   auRealmAdd(b.funds, b.text); auApplyFx(b.fx);
+}
+
+
+/* =====================================================================
+   Family & Correspondence (unlocks with ch064). Game-fiction mail only.
+   - Letters are scripted from the chapters. Reading is free and never repeats an event.
+   - A contact request is only a request: no reply is invented off-panel.
+   - Gifts and the household goal use personal gold only. No rewards, no upkeep, no guilt, no daily tasks.
+   - Nothing here touches the royal treasury.
+   ===================================================================== */
+function auFamily() {
+  if (!state.family || typeof state.family !== "object") state.family = {};
+  const f = state.family;
+  if (!f.read || typeof f.read !== "object") f.read = {};
+  if (!f.requests || typeof f.requests !== "object") f.requests = {};
+  if (!Array.isArray(f.gifts)) f.gifts = [];
+  if (!f.goal || typeof f.goal !== "object") f.goal = { target: 300, deferred: false, sent: 0 };
+  return f;
+}
+const AU_LETTERS = [
+  { id: "home_1", chapter: "ch064", from: "Home", title: "A letter from home",
+    text: ["A letter from home.", "The words were only the beginning.", "\u201CLook how much he\u2019s grown.\u201D", "\u201CAnd we can write back.\u201D", "Home no longer felt quite so far away."] },
+  { id: "home_2", chapter: "ch067", from: "Home", title: "Another little glimpse of home",
+    text: ["Another little glimpse of home.", "\u201CThis might make bath time easier.\u201D", "But it cost more than she expected."] },
+];
+const auLetterOpen = l => auMilestoneReached("family") && !!(state.chapters && state.chapters.done && state.chapters.done[l.chapter]);
+const auLettersUnread = () => AU_LETTERS.filter(l => auLetterOpen(l) && !auFamily().read[l.id]).length;
+function openLetter(id) {
+  const f = auFamily(); ui.letterOpen = ui.letterOpen === id ? null : id;
+  if (ui.letterOpen && !f.read[id]) { f.read[id] = Date.now(); save(); }
+  render();
+}
+function sendContactRequest(id) {
+  if (!auMilestoneReached("family") || !(state.chapters.done && state.chapters.done.ch065)) return;
+  const f = auFamily(); if (f.requests[id]) return;
+  f.requests[id] = { ts: Date.now() }; save(); render(); showToast("Request sent");
+}
+const AU_GIFTS = [
+  { id: "sweater", name: "Lilac sweater",      cost: 60 },
+  { id: "rattle",  name: "Wooden rattle",      cost: 25 },
+  { id: "rabbit",  name: "Plush rabbit",       cost: 40 },
+  { id: "horse",   name: "Wooden toy horse",   cost: 50 },
+];
+function pickGift(id) { ui.giftPick = ui.giftPick === id ? null : id; render(); }
+function sendGift(id) {
+  const g = AU_GIFTS.find(x => x.id === id); if (!g || !(state.chapters.done && state.chapters.done.ch066)) return;
+  if (state.player.gold < g.cost) { showToast("Not enough personal gold."); return; }
+  state.player.gold -= g.cost; auFamily().gifts.unshift({ id, ts: Date.now() }); auFamily().gifts.length = Math.min(auFamily().gifts.length, 10);
+  ui.giftPick = null; save(); render(); showToast(`${g.name} is on its way to Klyde`);
+}
+function goalStep(n) { const g = auFamily().goal; g.target = Math.max(100, Math.min(2000, g.target + (parseInt(n, 10) || 0))); save(); render(); }
+function goalDefer() { const g = auFamily().goal; g.deferred = !g.deferred; save(); render(); }
+function goalSend() {
+  const g = auFamily().goal; if (g.sent || g.deferred || !(state.chapters.done && state.chapters.done.ch067)) return;
+  if (state.player.gold < g.target) { showToast("Not enough personal gold."); return; }
+  state.player.gold -= g.target; g.sent = Date.now(); save(); render(); showToast("The collapsible bath is on its way");
+}
+function auFamilyHtml() {
+  const f = auFamily(), done = c => !!(state.chapters.done && state.chapters.done[c]), gold = state.player.gold;
+  const box = inner => `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left">${inner}</div>`;
+  const btn = (act, arg, label, on = true, soft = false) => `<button data-act="${act}" ${arg !== undefined ? `data-arg="${arg}"` : ""} ${on ? "" : "disabled"} class="disp" style="padding:8px 14px;border-radius:10px;font-weight:700;font-size:11.5px;background:${on ? (soft ? C.card : C.mageDeep) : C.creamDeep};color:${on ? (soft ? C.ink : "white") : C.inkSoft}">${label}</button>`;
+  let out = `<p style="font-size:11px;color:${C.inkSoft};margin:0 0 10px">Letters from home. Nothing here is required: no replies, no gifts, no schedule.</p>`;
+  const letters = AU_LETTERS.filter(auLetterOpen);
+  out += letters.map(l => {
+    const open = ui.letterOpen === l.id, unread = !f.read[l.id];
+    return box(`<div data-act="openLetter" data-arg="${l.id}" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center"><b class="disp" style="font-size:12.5px">${unread ? "\u25CF " : ""}\u2709\uFE0F ${l.title}</b><span style="font-size:10.5px;color:${C.inkSoft}">${l.from}</span></div>
+      ${open ? `<div style="font-size:11.5px;color:${C.ink};margin-top:8px;line-height:1.5">${l.text.map(t => `<div>${t}</div>`).join("")}</div>` : ""}`);
+  }).join("");
+  if (done("ch065")) {
+    const req = f.requests.daughter;
+    out += box(`<b class="disp" style="font-size:12.5px">\uD83D\uDD4A\uFE0F A request to Mama</b>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin:4px 0 8px">\u201CMama, could you help me get in touch with her?\u201D A request is a hope, not a promise. Replies arrive only when the story brings them.</div>
+      ${req ? `<div style="font-size:11px;color:${C.sage}"><b>Request sent</b> \u00B7 ${new Date(req.ts).toLocaleDateString()}</div>` : btn("sendContactRequest", "daughter", "Send the request")}`);
+  }
+  if (done("ch066")) {
+    const pick = AU_GIFTS.find(g => g.id === ui.giftPick);
+    const list = AU_GIFTS.map(g => `<button data-act="pickGift" data-arg="${g.id}" class="disp" style="padding:7px 10px;border-radius:10px;font-size:11px;font-weight:700;margin:3px 4px 0 0;background:${ui.giftPick === g.id ? C.mageSoft : C.card};color:${C.ink}">${g.name} \u00B7 ${g.cost}</button>`).join("");
+    const sent = f.gifts.slice(0, 3).map(x => { const g = AU_GIFTS.find(y => y.id === x.id); return g ? `<div style="font-size:10.5px;color:${C.inkSoft}">${g.name} \u00B7 ${new Date(x.ts).toLocaleDateString()} \u00B7 sent with the courier</div>` : ""; }).join("");
+    out += box(`<b class="disp" style="font-size:12.5px">\uD83C\uDF81 A small gift for Klyde</b>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin:4px 0 6px">\u201CA small gift could still reach home.\u201D Paid from your own purse (\uD83E\uDE99 ${gold.toLocaleString()}). Optional, and it earns nothing.</div>
+      <div>${list}</div>
+      ${pick ? `<div style="margin-top:8px">${btn("sendGift", pick.id, `Send ${pick.name} for ${pick.cost} gold`, gold >= pick.cost)}${gold >= pick.cost ? "" : `<span style="font-size:10.5px;color:${C.inkSoft}"> Not enough gold</span>`}</div>` : ""}
+      ${sent ? `<div style="margin-top:8px">${sent}</div>` : ""}`);
+  }
+  if (done("ch067")) {
+    const g = f.goal, pct = Math.min(100, Math.round(gold / g.target * 100));
+    out += box(`<b class="disp" style="font-size:12.5px">\uD83D\uDECF\uFE0F Household goal: a collapsible bath</b>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin:4px 0 6px">\u201CI think we should save first.\u201D \u201CThen we\u2019ll save for it.\u201D A goal, not a bill: nothing is taken until you choose to send it.</div>
+      ${g.sent ? `<div style="font-size:11px;color:${C.sage}"><b>Sent</b> \u00B7 ${new Date(g.sent).toLocaleDateString()}</div>` :
+      g.deferred ? `<div style="font-size:11px;color:${C.inkSoft}">Postponed for another day.</div><div style="margin-top:8px">${btn("goalDefer", undefined, "Pick it up again", true, true)}</div>` :
+      `<div style="display:flex;justify-content:space-between;font-size:11px"><span>Your purse: \uD83E\uDE99 ${gold.toLocaleString()}</span><b>Goal: ${g.target.toLocaleString()}</b></div>
+       <div style="height:7px;border-radius:9999px;background:${C.card};overflow:hidden;margin:5px 0 8px"><div style="height:7px;width:${pct}%;background:${C.mageDeep}"></div></div>
+       <div style="display:flex;gap:6px;flex-wrap:wrap">${btn("goalStep", -50, "\u2212 50", g.target > 100, true)}${btn("goalStep", 50, "+ 50", g.target < 2000, true)}${btn("goalDefer", undefined, "Postpone", true, true)}${btn("goalSend", undefined, `Send it (${g.target})`, gold >= g.target)}</div>`}`);
+  }
+  if (done("ch068")) out += `<p style="font-size:11px;color:${C.inkSoft};text-align:center;margin:12px 0 0">\u201CWe can stay close to our families.\u201D</p>`;
+  if (!letters.length && !done("ch065")) out += `<p style="font-size:12px;color:${C.inkSoft}">No letters have arrived yet.</p>`;
+  return out;
 }

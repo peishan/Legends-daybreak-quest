@@ -199,3 +199,10 @@ The game re-renders #app every 20 s (and on toasts), which rebuilt the battle if
 
 ## Choosing-era battle art installed (v23.2)
 Nine generated assets replace the placeholders (same filenames). All battle-prototype assets are now in the service-worker precache so battles work offline. Remaining placeholders: bramble beast and forest road (ch073).
+
+## Family & Correspondence and art (v23.4)
+- Hub row "Family & Correspondence" unlocks with ch064 (derived from chapters done, so old saves get it retroactively). State `state.family` = { read, requests, gifts, goal }.
+- Letters are scripted from the chapter captions only (064, 067); reading is free and repeatable. 065: "A request to Mama" is only a request, no reply is invented. 066: optional gifts for Klyde (lilac sweater 60, rattle 25, rabbit 40, toy horse 50) paid from personal gold, no rewards, log of the last 10. 067: household goal (collapsible bath) is a target you can raise, lower, postpone, or send for that price; nothing is taken until you press Send. 068: a single quote line, no mechanic. No daily tasks, decay, upkeep or treasury use.
+- The advisor inbox (070), 077 Proceed/Decide Later, 078 gating and 079 merit requirement from the systems handoff are still to build.
+- Hub modals now keep their scroll position when you tap inside them (ids `auRealmScroll`).
+- Bramble beast and forest road art installed; gift prices and the goal's default (300) are guesses.

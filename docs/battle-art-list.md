@@ -1,6 +1,6 @@
 # Story-battle art list (Choosing era)
 
-**Status:** delivered and installed (v23.2): enemy-wolf, golem, crab, guardian, shadowwisps and bg-forest, ruins, coast, highlands. **Still placeholders:** `enemy-bramble-beast.png` and `bg-forest-road.webp` (chapter 073).
+**Status:** delivered and installed (v23.2): enemy-wolf, golem, crab, guardian, shadowwisps and bg-forest, ruins, coast, highlands. Chapter 073's `enemy-bramble-beast.png` and `bg-forest-road.webp` are installed too (v23.4). No placeholders remain.
 
 The four new fights run on placeholder art. Replace each file with your own, **keeping the same filename**, and the game picks it up with no code change. Put enemy files in `battle-prototype/assets/`, same folder as `drake.png`.
 
