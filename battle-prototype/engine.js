@@ -218,7 +218,7 @@
     var el=document.createElement("div");
     el.className="spark";
     el.style.left=x+"px"; el.style.top=y+"px";
-    el.style.background=cls==="gold"||cls==="heal"?"#f3cd7e":cls==="frost"?"#a8d4f5":cls==="wispfire"?"#8fe3c8":"#c9aee8";
+    el.style.background=cls==="gold"||cls==="heal"?"#f3cd7e":cls==="frost"?"#a8d4f5":cls==="wispfire"?"#8fe3c8":cls==="stone"?"#cdbb92":cls==="water"?"#8fd0e8":cls==="shadow"?"#8a78b8":"#c9aee8";
     el.style.boxShadow="0 0 8px 2px "+el.style.background;
     fx.appendChild(el);
     var dx=rand(-26,26), dy=rand(-6,34);
@@ -266,6 +266,8 @@
     enemy.className="actor";
     $("drakeSvg").style.display=b.enemyKind==="drake"?"block":"none";
     $("wispSvg").style.display=b.enemyKind==="wisps"?"block":"none";
+    var eimg=$("enemyImg");
+    if(b.enemyImg){ eimg.src=b.enemyImg; eimg.alt=b.enemyName; eimg.style.display="block"; } else { eimg.style.display="none"; }
     $("enemyPlate").style.visibility="visible";
     logLines=[];
     log(b.startLog);
@@ -459,7 +461,28 @@
     var enemy=$("enemyActor");
     await sleep(420);
     var roll=Math.random();
-    if(b.enemyKind==="drake"){
+    if(b.ai){
+      var A=b.ai, f0=enemyCenter();
+      if(A.special&&roll<A.special.chance){
+        log(A.special.log);
+        enemy.style.transform="translateX(14px)";
+        await sleep(380);
+        var a1=actorCenter("san"), a2=actorCenter("joel"), fr0=enemyCenter();
+        fr0.x-=stage.clientWidth*0.12;
+        await Promise.all([flyBolt(fr0,a1,A.special.bolt,-40,560),flyBolt(fr0,a2,A.special.bolt,30,620)]);
+        enemy.style.transform="";
+        hurtParty("san",rand(A.special.dmg[0],A.special.dmg[1]),A.special.name);
+        await sleep(360);
+        hurtParty("joel",rand(A.special.dmg[0],A.special.dmg[1]),A.special.name);
+      }else{
+        var tg=Math.random()<0.5?"san":"joel", heavy=A.heavy&&Math.random()<A.heavy.chance, m=heavy?A.heavy:A.basic;
+        log(m.log);
+        enemy.style.transform="translateX(-34px) rotate(-2deg)";
+        await sleep(400);
+        hurtParty(tg,rand(m.dmg[0],m.dmg[1]),m.name);
+        enemy.style.transform="";
+      }
+    }else if(b.enemyKind==="drake"){
       if(roll<0.3){
         log("The drake rears back — <strong>frost breath</strong> rolls over the pass!");
         enemy.style.transform="translateX(14px)";

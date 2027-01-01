@@ -87,7 +87,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch012", num: 12, title: "Beyond the Gates", arc: "Arc 2",
-    pages: ["assets/comics/arc02/aj-ch012-beyond-the-gates.webp"], text: null, trial: "t12",
+    pages: ["assets/comics/arc02/aj-ch012-beyond-the-gates.webp"], text: null, trial: "t12", battle: "wolf", battleOptional: true,
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch011" },
   },
@@ -165,7 +165,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch025", num: 25, title: "Guardian of the Ruins", arc: "Arc 3",
-    pages: ["assets/comics/arc03/aj-ch025-guardian-of-the-ruins.webp"], text: null, trial: "t25",
+    pages: ["assets/comics/arc03/aj-ch025-guardian-of-the-ruins.webp"], text: null, trial: "t25", battle: "golem",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch024" },
   },
@@ -190,7 +190,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch029", num: 29, title: "Coastal Expedition", arc: "Arc 3",
-    pages: ["assets/comics/arc03/aj-ch029-coastal-expedition.webp"], text: null, trial: "t29",
+    pages: ["assets/comics/arc03/aj-ch029-coastal-expedition.webp"], text: null, trial: "t29", battle: "crab",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch028" },
   },
@@ -232,7 +232,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch036", num: 36, title: "The Mountain Guardian", arc: "Arc 4",
-    pages: ["assets/comics/arc04/aj-ch036-the-mountain-guardian.webp"], text: null, trial: "t36",
+    pages: ["assets/comics/arc04/aj-ch036-the-mountain-guardian.webp"], text: null, trial: "t36", battle: "guardian",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch035" },
   },
@@ -456,7 +456,7 @@ function auStoryBattles() {
 }
 const auBattleWon = id => !!auStoryBattles().done[id];
 const auChapterIsDone = id => !!(state.chapters && state.chapters.done && state.chapters.done[id]);
-const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps" };
+const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian" };
 function openStoryBattle(id) { if (!AU_BATTLE_NAMES[id]) return; ui.storyBattle = id; render(); }
 function closeStoryBattle() { ui.storyBattle = null; render(); }
 function renderStoryBattleModal() {
@@ -471,13 +471,13 @@ window.addEventListener("message", ev => {
   const sb = auStoryBattles(), first = !sb.done[d.id];
   if (first) sb.done[d.id] = Date.now();
   ui.storyBattle = null; save(); render();
-  showToast(first ? `Victory: ${AU_BATTLE_NAMES[d.id]}. Trial passed.` : "Practice battle won.");
+  showToast(first ? `Victory: ${AU_BATTLE_NAMES[d.id]}.` : "Practice battle won.");
 });
 function auBattleBoxHtml(c) {
   if (!c.battle) return "";
   const won = auBattleWon(c.battle), n = AU_BATTLE_NAMES[c.battle];
   return `<div style="padding:10px 12px;border-radius:12px;background:${C.mageSoft};margin:10px 0;font-size:12px">
-    <b>\u2694\uFE0F Story battle \u00B7 ${n}</b><br><span style="color:${C.inkSoft}">San and Joel fight together. ${won ? "Victory recorded. Replays are practice only." : "Win it to pass this chapter\u2019s trial."}</span>
+    <b>\u2694\uFE0F Story battle \u00B7 ${n}</b><br><span style="color:${C.inkSoft}">San and Joel fight together. ${won ? "Victory recorded. Replays are practice only." : (c.battleOptional ? "Optional. Win it for practice." : "Win it to pass this chapter\u2019s trial.")}</span>
     <div style="margin-top:8px"><button data-act="openStoryBattle" data-arg="${c.battle}" class="disp" style="padding:8px 16px;border-radius:9999px;font-size:12px;font-weight:700;background:${C.mageDeep};color:white">${won ? "Practice again" : "Fight"}</button></div></div>`;
 }
 

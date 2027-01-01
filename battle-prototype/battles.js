@@ -42,5 +42,85 @@ window.AU_BATTLES = [
       quote: "\u201CI thought I was going to lose you.\u201D<br>\u201CSo did I.\u201D",
       text: "Together, they cleared the cavern. Crystals glow soft purple and blue \u2014 nobody has to hold on quite so tight."
     }
+  },
+  {
+    id: "wolf", scene: "forest", enemyKind: "wolf", enemyImg: "assets/enemy-wolf.png", chapter: "ch012",
+    kicker: "Chapter 012", title: "Beyond the Gates",
+    enemyName: "Shadow Wolf", enemyLv: "Lv 2", enemyMax: 55,
+    introKicker: "Chapter 012 \u00B7 Beyond the Gates",
+    introTitle: "\u201CStay together.\u201D",
+    intro: "Something has crossed the trail. Training on the first expedition was for this.",
+    introBtn: "Stand together", skip: false,
+    startLog: "A wolf steps onto the trail, eyes glowing.",
+    prompt: "The wolf circles\u2026",
+    xp: 25, gold: 20, extra: null,
+    win: {
+      log: "The wolf turns and <strong>runs off</strong> into the trees. Driven off, together.",
+      fx: "flee", wait: 1400,
+      kicker: "Chapter 012 \u00B7 Beyond the Gates", title: "Our training had paid off.",
+      quote: "\u201CStay together.\u201D",
+      text: "The trail is clear again."
+    },
+    ai: { basic: { log: "The wolf lunges, snapping!", name: "Wolf bite", dmg: [3, 6] } }
+  },
+  {
+    id: "golem", scene: "ruins", enemyKind: "golem", enemyImg: "assets/enemy-golem.png", chapter: "ch025",
+    kicker: "Chapter 025", title: "Guardian of the Ruins",
+    enemyName: "Ruin Guardian", enemyLv: "Lv 5", enemyMax: 120,
+    introKicker: "Chapter 025 \u00B7 Guardian of the Ruins",
+    introTitle: "\u201CWatch out!\u201D",
+    intro: "The ruins had a guardian. The crystal is its source of power.",
+    introBtn: "Face the guardian", skip: false,
+    startLog: "A stone guardian rises among the ruins, a green crystal set in its chest.",
+    prompt: "The guardian looms\u2026",
+    xp: 55, gold: 40, extra: null,
+    win: {
+      log: "The green crystal dims and the guardian <strong>sinks to the ground</strong>.",
+      fx: "dissolve", wait: 1400,
+      kicker: "Chapter 025 \u00B7 Guardian of the Ruins", title: "That was teamwork.",
+      quote: "\u201CThat was teamwork.\u201D<br>\u201CNicely done.\u201D",
+      text: "The ruins are still."
+    },
+    ai: { basic: { log: "The guardian swings a stone fist!", name: "Stone fist", dmg: [8, 12] }, heavy: { chance: 0.22, log: "The guardian slams the ground!", name: "Ground slam", dmg: [12, 17] }, special: { chance: 0.25, bolt: "stone", log: "Stone shards fly from the guardian\u2019s arms!", name: "Stone shards", dmg: [4, 8] } }
+  },
+  {
+    id: "crab", scene: "coast", enemyKind: "crab", enemyImg: "assets/enemy-crab.png", chapter: "ch029",
+    kicker: "Chapter 029", title: "Coastal Expedition",
+    enemyName: "Tide Crab", enemyLv: "Lv 6", enemyMax: 110,
+    introKicker: "Chapter 029 \u00B7 Coastal Expedition",
+    introTitle: "\u201CWatch the water!\u201D",
+    intro: "The next trial took them to the coast. \u201CClear the dock first!\u201D",
+    introBtn: "Guard the dock", skip: false,
+    startLog: "A giant crab rises out of the water beside the dock.",
+    prompt: "The crab looms over the dock\u2026",
+    xp: 50, gold: 40, extra: null,
+    win: {
+      log: "The crab slips back beneath the waves. <strong>The shore is safe.</strong>",
+      fx: "flee", wait: 1400,
+      kicker: "Chapter 029 \u00B7 Coastal Expedition", title: "Together, we made the shore safe again.",
+      quote: "\u201CJoel, now!\u201D",
+      text: "The dock is clear."
+    },
+    ai: { basic: { log: "The crab snaps its great claw!", name: "Claw snap", dmg: [7, 11] }, special: { chance: 0.3, bolt: "water", log: "A wave crashes over the dock!", name: "Tidal wave", dmg: [4, 8] } }
+  },
+  {
+    id: "guardian", scene: "highlands", enemyKind: "guardian", enemyImg: "assets/enemy-guardian.png", chapter: "ch036",
+    kicker: "Chapter 036", title: "The Mountain Guardian",
+    enemyName: "Mountain Guardian", enemyLv: "Lv 7", enemyMax: 150,
+    introKicker: "Chapter 036 \u00B7 The Mountain Guardian",
+    introTitle: "\u201CA guardian!\u201D",
+    intro: "The old stones were not as silent as they seemed. \u201CStay behind me.\u201D",
+    introBtn: "Together, then", skip: false,
+    startLog: "The runes on the old stones light up as the guardian wakes.",
+    prompt: "The guardian stirs\u2026",
+    xp: 65, gold: 50, extra: null,
+    win: {
+      log: "The runes go dark and the guardian <strong>crumbles</strong>.",
+      fx: "dissolve", wait: 1400,
+      kicker: "Chapter 036 \u00B7 The Mountain Guardian", title: "Together, then.",
+      quote: "\u201CTogether, then.\u201D",
+      text: "The stones are silent again."
+    },
+    ai: { basic: { log: "The guardian brings its fist down!", name: "Rune fist", dmg: [9, 13] }, heavy: { chance: 0.2, log: "The guardian sweeps its arm across the ground!", name: "Stone sweep", dmg: [13, 17] }, special: { chance: 0.28, bolt: "stone", log: "Rune light flares and stone shards burst outward!", name: "Rune burst", dmg: [5, 9] } }
   }
 ];

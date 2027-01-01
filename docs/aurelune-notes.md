@@ -168,3 +168,6 @@ Notes for implementing: the chapters with enemies on the page are 012 wolf, 017 
 - Petitions: one-time, persistent outcomes, paid from the royal treasury only. Two are confidential (never on the public board) and need the decree; Joel's two defence petitions need ch054 (merits visible) and pay merits and Security. The "permanent fund" option of Freedom Without Fortune needs the Legal Aid Office.
 - Code name `AU_ROYAL_DECREES` (journey.js already has an unrelated reserved `AU_DECREES`).
 - Petition/decree wording is placeholder gameplay text, not story; replace with San's wording when she supplies it.
+
+## Choosing fights built with placeholders (v22.6)
+Fights: wolf (ch012, optional), golem (ch025), crab (ch029), guardian (ch036); t25/t29/t36 now require winning the fight (grandfathered if the chapter is already done). Enemy AI is data-driven via `ai` in battle-prototype/battles.js. Art list and filenames: docs/battle-art-list.md (drop-in replacement).
