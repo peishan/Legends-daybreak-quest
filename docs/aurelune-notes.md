@@ -112,3 +112,28 @@ Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, 
 - In the game, chapters carry `battle: "<id>"` (ch017 drake, ch018 wisps). The chapter reader shows a "Story battle" box with a Fight button; the fight opens in a full-screen iframe. A win is saved once in `state.storyBattles.done` and passes that chapter's trial (t17, t18). Replays are practice only. Saves that already completed ch017/ch018 keep the trial passed.
 - To add a fight: add an entry to `AU_BATTLES`, set `battle` on the chapter, add the name in `AU_BATTLE_NAMES` (chapters.js) and a trial that checks `auBattleWon(id)`. New scenes/enemies need their CSS scene rule and art; enemy behaviour is keyed on `enemyKind` in `engine.js` (enemyTurn).
 - Not done: Choosing-era outfits/ring-magic poses, extra scenes, per-battle party/actions, offline caching of the battle assets (not precached), level scaling.
+
+## Arc VIII plan: "The Making of a King" (071-080) — GPT proposal, chapters NOT supplied
+Titles and beats below are proposals for San to approve or replace; nothing is installed. Do not write story; integrate only supplied chapters.
+| Ch | Proposed title | Purpose |
+| --- | --- | --- |
+| 071 | Leadership in Practice | Joel visits the guards and training grounds with San; ways to improve defence |
+| 072 | The Road Under Threat | Supply expedition meets danger; Joel coordinates the response |
+| 073 | The Guardian's Resolve | Joel protects the expedition and earns his people's respect |
+| 074 | Recognition Earned | Reports of Joel's achievements show suitability for greater royal authority |
+| 075 | A Letter from Above | Higher authorities propose a formal royal marriage as a requirement for dual sovereignty |
+| 076 | Before We Decide | San and Joel talk through previous relationships, vows, fears, expectations |
+| 077 | A Choice Made Together | They decide together whether to marry now or postpone |
+| 078 | The Wedding of Aurelune | Modest ceremony; Joel becomes Queen's Consort |
+| 079 | A King in His Own Right | Joel's achievements recognised; equal sovereign King |
+| 080 | Our First Morning | Lighthearted married life, then back to duty |
+
+Progression: Joel Guardian (046) -> Queen's Consort (after the wedding) -> Sovereign King (earned by achievements, not marriage alone).
+Conditions: proceed = unlock wedding chapter and later royal progression; postpone = no penalty, play continues, content needing both sovereigns stays pending; Joy keeps running routine administration and forwards approvals.
+Continuity locks: ordinary adventurer outfits outside ceremonies; both stay active adventurers after wedding/coronation; former vows resolved before the wedding (ch058 flag `vowsDissolved` already records this); the first intimate encounter is reserved for the planned post-wedding event (nothing to build).
+
+Build notes for when chapters arrive:
+- Joel's royal merits: the Northern Road patrol (054) was meant to feed these. Needs the merits counter plus a real patrol/expedition objective, then 071-074 trials can point at it ("Guardian" work: patrols, escorts, defending expeditions).
+- The marriage decision (077) needs a persistent choice flag (`state.royal.flags.marriageChoice`: proceed | postpone) that gates 078 and is never a penalty. Only build after San supplies 077.
+- Titles "Queen's Consort" (078) and "King" (079) join `AU_APPOINTMENTS`; keep hidden until awarded.
+- Caution: ch075's "higher authorities" must use the story's own wording only. Never add player-visible explanation of the Choosing's system, creators or purpose.
