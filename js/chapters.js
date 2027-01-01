@@ -440,7 +440,67 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch069" },
   },
-  // 071 onward awaiting supplied chapters
+  {
+    id: "ch071", num: 71, title: "Leadership in Practice", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch071-leadership-in-practice.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch070" },
+  },
+  {
+    id: "ch072", num: 72, title: "The Road Under Threat", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch072-the-road-under-threat.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch071" },
+  },
+  {
+    id: "ch073", num: 73, title: "The Guardian\u2019s Resolve", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch073-the-guardians-resolve.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch072" },
+  },
+  {
+    id: "ch074", num: 74, title: "Recognition Earned", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch074-recognition-earned.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch073" },
+  },
+  {
+    id: "ch075", num: 75, title: "A Letter from Above", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch075-a-letter-from-above.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch074" },
+  },
+  {
+    id: "ch076", num: 76, title: "Before We Decide", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch076-before-we-decide.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch075" },
+  },
+  {
+    id: "ch077", num: 77, title: "A Choice Made Together", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch077-a-choice-made-together.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch076" },
+  },
+  {
+    id: "ch078", num: 78, title: "The Wedding of Aurelune", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch078-the-wedding-of-aurelune.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch077" },
+  },
+  {
+    id: "ch079", num: 79, title: "A King in His Own Right", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch079-a-king-in-his-own-right.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch078" },
+  },
+  {
+    id: "ch080", num: 80, title: "Our First Morning", arc: "Arc 8",
+    pages: ["assets/comics/arc08/aj-ch080-our-first-morning.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch079" },
+  },
+  // 081 onward awaiting supplied chapters
 ];
 
 function auChapterState() {
@@ -464,7 +524,7 @@ function openStoryBattle(id) {
   ui.storyBattle = id; auUnmountBattle();
   const h = document.createElement("div");
   h.id = "auBattleHost"; h.style.cssText = "position:fixed;inset:0;z-index:80;background:#1c1530";
-  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=22.9" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=23.0" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
     <button type="button" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button>`;
   h.querySelector("button").addEventListener("click", closeStoryBattle);
   document.body.appendChild(h);
@@ -671,10 +731,12 @@ const AU_APPOINTMENTS = [
   { id: "san_designate",   chapter: "ch045", who: "san",   name: "San",    title: "Sovereign-designate of Aurelune", kingdom: "Aurelune",  icon: "\uD83D\uDCDC" },
   { id: "joel_guardian",   chapter: "ch046", who: "joel",  name: "Joel",   title: "Guardian of Aurelune",            kingdom: "Aurelune",  icon: "\uD83D\uDEE1\uFE0F" },
   { id: "san_queen",       chapter: "ch050", who: "san",   name: "San",    title: "Queen of Aurelune",               kingdom: "Aurelune",  icon: "\uD83D\uDC51", supersedes: "san_designate" },
+  { id: "joel_consort",    chapter: "ch078", who: "joel",  name: "Joel",   title: "Queen\u2019s Consort of Aurelune",  kingdom: "Aurelune",  icon: "\uD83D\uDC8D", supersedes: "joel_guardian" },
+  { id: "joel_king",       chapter: "ch079", who: "joel",  name: "Joel",   title: "Sovereign King of Aurelune",      kingdom: "Aurelune",  icon: "\uD83D\uDC51", supersedes: "joel_consort" },
   { id: "joy_advisor",    chapter: "ch070", who: "joy",   name: "Joy",    title: "Imperial Advisor",                kingdom: "Aurelune",  icon: "\uD83D\uDCDC" },
 ];
 /* Permanent narrative flags (no UI, no abilities): chapter -> flag */
-const AU_STORY_FLAGS = { ch056: "vowsProceedingsBegun", ch058: "vowsDissolved" };
+const AU_STORY_FLAGS = { ch056: "vowsProceedingsBegun", ch058: "vowsDissolved", ch075: "royalLetterReceived", ch077: "marriageChosen", ch078: "wedded", ch079: "dualSovereignty" };
 function auRoyal() {
   if (!state.royal || typeof state.royal !== "object") state.royal = {};
   const r = state.royal;
@@ -729,7 +791,7 @@ function renderRoyalModal() {
   if (!ui.royalRecords) return "";
   const rows = r.records.slice().sort((x, y) => x.ts - y.ts).map(x => {
     const ap = auAppointment(x.id); if (!ap) return "";
-    const old = ap.supersedes ? false : AU_APPOINTMENTS.some(o => o.supersedes === ap.id && r.records.some(y => y.id === o.id));
+    const old = AU_APPOINTMENTS.some(o => o.supersedes === ap.id && r.records.some(y => y.id === o.id));
     return `<div style="text-align:left;padding:10px 12px;border-radius:12px;background:${C.creamDeep};margin-bottom:8px;${old ? "opacity:.6" : ""}">
       <b class="disp" style="font-size:12.5px">${ap.icon} ${ap.name} \u2014 ${ap.title}</b>
       <div style="font-size:10.5px;color:${C.inkSoft}">${auChNum(AU_CHAPTERS[auChapterIndex(ap.chapter)])} \u00B7 ${new Date(x.ts).toLocaleDateString()}${old ? " \u00B7 superseded" : ""}</div></div>`;

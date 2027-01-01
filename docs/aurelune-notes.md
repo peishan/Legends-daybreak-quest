@@ -184,3 +184,10 @@ Fights: wolf (ch012, optional), golem (ch025), crab (ch029), guardian (ch036); t
 
 ## Battle restart bug (v22.9)
 The game re-renders #app every 20 s (and on toasts), which rebuilt the battle iframe and restarted the fight from the intro. The battle window is now mounted outside #app (`#auBattleHost`, js/chapters.js), so render() cannot touch it. Rule: anything with live state (iframes, timers, media) must live outside the render() tree.
+
+## Arc 8 installed: chapters 071-080 (v23.0)
+- 071 Leadership in Practice, 072 The Road Under Threat, 073 The Guardian's Resolve, 074 Recognition Earned, 075 A Letter from Above, 076 Before We Decide, 077 A Choice Made Together, 078 The Wedding of Aurelune, 079 A King in His Own Right, 080 Our First Morning. All story-only (no trials). Assets in assets/comics/arc08.
+- Royal awards: 078 Joel, Queen's Consort of Aurelune (supersedes Guardian); 079 Joel, Sovereign King of Aurelune (supersedes Consort). The Royal Records dimming now works for any superseded title. San's title stays Queen of Aurelune (ch079 shows "Two sovereigns. Equal in authority." but names no new title for San).
+- Story flags (no UI): royalLetterReceived (075), marriageChosen (077), wedded (078), dualSovereignty (079).
+- Fight candidates: 072/073 show thorn-wrapped stone wolves blocking the supply road; Joel shields the caravan, San casts, "Together, Joel!" (same party pattern as the existing fights). Not built; would need enemy art (thorned stone wolf) and a background (forest road).
+- The hidden `auJoelMeritsReady` hook is still unused: ch074 says Joel's achievements are recorded, ch079 says he earned the crown through service. Not gated, because the merits grind would lock the story. Could show a "Recorded achievements" line in the hub after 074 if wanted.
