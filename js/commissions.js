@@ -12,6 +12,7 @@ const AU_MILESTONES = {
   administration: { chapter: "ch052" },   // opens the Royal Commission Board
   treasury:       { chapter: "ch055" },   // opens the Royal Treasury page
   decree:         { chapter: "ch057" },   // Decree of Freedom and Renewal can be enacted
+  projects:       { chapter: "ch053" },   // Royal Projects (the bridge)
   petitions:      { chapter: "ch060" },   // Royal Petitions established
   reunion:        { chapter: null },   // planned Arc VII
   equalKing:      { chapter: null },   // planned Arc VIII
@@ -245,6 +246,7 @@ function auRealm() {
   if (typeof r.merits !== "number") r.merits = 0;
   if (!r.decrees || typeof r.decrees !== "object") r.decrees = {};
   if (!r.petitions || typeof r.petitions !== "object") r.petitions = {};
+  if (!r.projects || typeof r.projects !== "object") r.projects = {};
   if (!r.done || typeof r.done !== "object") r.done = {};
   return r;
 }
@@ -283,6 +285,7 @@ function auRealmCardHtml() {
 }
 function renderRealmModal() {
   if (!ui.realm || !auMilestoneReached("palace")) return "";
+  if (ui.realmView === "projects" && auMilestoneReached("projects")) return auRealmShell("\uD83C\uDF09 Royal Projects", auProjectsHtml());
   if (ui.realmView === "decrees" && auMilestoneReached("decree")) return auRealmShell("\uD83D\uDCDC Royal Decrees", auDecreesHtml());
   if (ui.realmView === "petitions" && auMilestoneReached("petitions")) return auRealmShell("\uD83D\uDD4A\uFE0F Royal Petitions", auPetitionsHtml());
   const row = (icon, title, sub, act, btn) => `<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px">
@@ -311,6 +314,7 @@ function renderRealmModal() {
   } else if (auMilestoneReached("administration")) {
     body += row("\uD83C\uDFDB\uFE0F", "Royal Funds", "The palace stewards hold the kingdom\u2019s funds.", "", "");
   }
+  if (auMilestoneReached("projects")) body += row("\uD83C\uDF09", "Royal Projects", auProjectDone("bridge") ? "The Old Stone Bridge is open" : "Repair the old stone bridge", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="projects"');
   if (auMilestoneReached("decree")) body += row("\uD83D\uDCDC", "Royal Decrees", auDecreeOf("freedom").enacted ? "The Decree of Freedom and Renewal is in force" : "A law for the kingdom awaits your seal", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="decrees"');
   if (auMilestoneReached("petitions")) { const n = AU_PETITIONS.filter(auPetitionVisible).filter(q => !auRealm().petitions[q.id]).length; body += row("\uD83D\uDD4A\uFE0F", "Royal Petitions", n ? `${n} awaiting a reply` : "No petitions waiting", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="petitions"'); }
   if (!body) body = `<p style="font-size:12px;color:${C.inkSoft}">The palace is quiet for now.</p>`;
@@ -467,4 +471,49 @@ function auPetitionsHtml() {
   const open = list.filter(q => !r.petitions[q.id]), done = list.filter(q => r.petitions[q.id]);
   return (open.length ? open.map(auPetitionHtml).join("") : `<p style="font-size:12px;color:${C.inkSoft};margin:0 0 10px">No petitions are waiting. New ones arrive as the kingdom grows.</p>`)
     + (done.length ? `<p class="disp" style="font-size:11px;font-weight:700;color:${C.inkSoft};margin:14px 0 6px">ANSWERED</p>${done.map(auPetitionHtml).join("")}` : "");
+}
+
+
+/* =====================================================================
+   Royal Projects (after ch053): staged works paid from the royal treasury.
+   Each stage also asks for a number of completed supply commissions (stone, timber and hands).
+   Road patrol (ch054): the first win of the Northern Road fight pays a one-time realm reward.
+   ===================================================================== */
+const AU_PROJECTS = [
+  { id: "bridge", name: "The Old Stone Bridge", icon: "\uD83C\uDF09",
+    text: "A small repair. A real difference.",
+    stages: [
+      { name: "Gather stone and timber", cost: 100, supply: 1, fx: { prosperity: 3, trust: 2 } },
+      { name: "Repair the arch",         cost: 250, supply: 3, fx: { prosperity: 4, trust: 2 } },
+      { name: "Open the bridge",         cost: 400, supply: 5, fx: { prosperity: 5, trust: 3 } },
+    ] },
+];
+function auProject(id) { const r = auRealm(); if (!r.projects[id]) r.projects[id] = { stage: 0 }; return r.projects[id]; }
+const auProjectDone = id => { const P = AU_PROJECTS.find(p => p.id === id); return !!P && auProject(id).stage >= P.stages.length; };
+function fundProject(id) {
+  const P = AU_PROJECTS.find(p => p.id === id); if (!P || !auMilestoneReached("projects")) return;
+  const pr = auProject(id), st = P.stages[pr.stage]; if (!st) return;
+  if (auRealmCount("supply") < st.supply) { showToast("More supply commissions are needed first."); return; }
+  if (!auSpend(st.cost, `${P.name}: ${st.name}`)) return;
+  pr.stage++; auApplyFx(st.fx); save(); render(); showToast(pr.stage >= P.stages.length ? `${P.name} is open` : `${st.name} complete`);
+}
+function auProjectsHtml() {
+  const f = auRealm().treasury, have = auRealmCount("supply");
+  return AU_PROJECTS.map(P => {
+    const pr = auProject(P.id);
+    const stages = P.stages.map((st, i) => {
+      const done = i < pr.stage, cur = i === pr.stage, ok = cur && have >= st.supply && f >= st.cost;
+      const need = cur ? `<div style="font-size:10.5px;color:${C.inkSoft};margin-top:2px">Needs ${st.supply} supply commission${st.supply > 1 ? "s" : ""} completed (${Math.min(have, st.supply)}/${st.supply}) and ${st.cost} funds</div>` : "";
+      return `<div style="padding:10px;border-radius:12px;background:${C.card};margin-top:8px;${!done && !cur ? "opacity:.55" : ""}"><b class="disp" style="font-size:12px">${done ? "\u2705 " : ""}${st.name}</b>
+        <div style="font-size:10.5px;margin-top:3px">${auFxText(st.fx)}</div>${need}
+        ${cur ? `<button data-act="fundProject" data-arg="${P.id}" ${ok ? "" : "disabled"} class="disp" style="width:100%;padding:9px;border-radius:10px;font-weight:700;font-size:12px;margin-top:6px;background:${ok ? C.mageDeep : C.creamDeep};color:${ok ? "white" : C.inkSoft}">Fund this stage</button>` : ""}</div>`;
+    }).join("");
+    return `<div style="padding:14px;border-radius:16px;background:${C.creamDeep};text-align:left"><b class="disp" style="font-size:14px">${P.icon} ${P.name}</b>
+      <div style="font-size:11.5px;color:${C.inkSoft};margin-top:4px">${P.text}</div>${pr.stage >= P.stages.length ? `<div style="font-size:11px;margin-top:6px;color:${C.sage}"><b>Complete</b></div>` : ""}${stages}</div>`;
+  }).join("");
+}
+const AU_BATTLE_REALM = { shadowwisps: { funds: 80, text: "Northern Road patrol", fx: { security: 5, merits: 5, trust: 1 } } };
+function auBattleRealmReward(id) {
+  const b = AU_BATTLE_REALM[id]; if (!b) return;
+  auRealmAdd(b.funds, b.text); auApplyFx(b.fx);
 }

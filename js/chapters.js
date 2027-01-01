@@ -340,7 +340,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch054", num: 54, title: "The Northern Road", arc: "Arc 6",
-    pages: ["assets/comics/arc06/aj-ch054-the-northern-road.webp"], text: null, trial: "t54",
+    pages: ["assets/comics/arc06/aj-ch054-the-northern-road.webp"], text: null, trial: "t54", battle: "shadowwisps",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch053" },
   },
@@ -456,7 +456,7 @@ function auStoryBattles() {
 }
 const auBattleWon = id => !!auStoryBattles().done[id];
 const auChapterIsDone = id => !!(state.chapters && state.chapters.done && state.chapters.done[id]);
-const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian" };
+const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian", shadowwisps: "Shadow Wisps" };
 function openStoryBattle(id) { if (!AU_BATTLE_NAMES[id]) return; ui.storyBattle = id; render(); }
 function closeStoryBattle() { ui.storyBattle = null; render(); }
 function renderStoryBattleModal() {
@@ -470,6 +470,7 @@ window.addEventListener("message", ev => {
   if (ev.origin !== location.origin || !d || d.source !== "aurelune-battle" || d.result !== "win" || !AU_BATTLE_NAMES[d.id]) return;
   const sb = auStoryBattles(), first = !sb.done[d.id];
   if (first) sb.done[d.id] = Date.now();
+  if (first && typeof auBattleRealmReward === "function") auBattleRealmReward(d.id);
   ui.storyBattle = null; save(); render();
   showToast(first ? `Victory: ${AU_BATTLE_NAMES[d.id]}.` : "Practice battle won.");
 });

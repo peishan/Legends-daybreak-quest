@@ -12,6 +12,9 @@ Match the existing `drake.png` / `wisp.png` style: painted, soft rim light, same
 | `enemy-crab.png` | 029 Coastal Expedition | A giant teal-and-coral sea crab with barnacles, big claws raised, water streaming off it. | front view, claws raised, shallow sea splash at the feet |
 | `enemy-guardian.png` | 036 The Mountain Guardian | An ancient stone guardian covered in glowing **gold runes** on a weathered stone body, overgrown with moss and small pink flowers, golden eyes. | front view, huge arch-like shoulders, one fist lifted |
 
+### Added for chapter 054
+| `enemy-shadowwisps.png` | 054 The Northern Road | Three dark-violet flame-like wisps with glowing yellow-white eyes, drifting together over a forest road (they look like the crystal wisps but darker and shadowy). | three wisps grouped, facing left |
+
 ## Backgrounds (WebP, 1280 x 720, landscape, no characters)
 Keep the lower third calm and low-contrast (San and Joel stand there). Match `bg-mountain.webp` and `bg-cavern.webp` in style.
 
@@ -27,3 +30,5 @@ Keep the lower third calm and low-contrast (San and Joel stand there). Match `bg
 - Choosing-era outfits for San and Joel (lilac capelet and burgundy cloak are used now).
 
 Current placeholders: flat dark silhouettes with glowing eyes, and plain gradient backgrounds. The fights are fully playable with them.
+
+The 054 fight reuses `bg-forest.webp` (a forest road with wisteria would suit it).

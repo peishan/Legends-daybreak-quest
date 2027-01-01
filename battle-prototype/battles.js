@@ -122,5 +122,25 @@ window.AU_BATTLES = [
       text: "The stones are silent again."
     },
     ai: { basic: { log: "The guardian brings its fist down!", name: "Rune fist", dmg: [9, 13] }, heavy: { chance: 0.2, log: "The guardian sweeps its arm across the ground!", name: "Stone sweep", dmg: [13, 17] }, special: { chance: 0.28, bolt: "stone", log: "Rune light flares and stone shards burst outward!", name: "Rune burst", dmg: [5, 9] } }
+  },
+  {
+    id: "shadowwisps", scene: "forest", enemyKind: "shadowwisps", enemyImg: "assets/enemy-shadowwisps.png", chapter: "ch054",
+    kicker: "Chapter 054", title: "The Northern Road",
+    enemyName: "Shadow Wisps", enemyLv: "Elite \u00B7 Lv 8", enemyMax: 140,
+    introKicker: "Chapter 054 \u00B7 The Northern Road",
+    introTitle: "\u201CStay behind me.\u201D",
+    intro: "\u201CSomething has been frightening the caravans.\u201D The next commission was Joel\u2019s to lead.",
+    introBtn: "Clear the road", skip: false,
+    startLog: "Dark wisps drift out of the trees beside the road, eyes glowing.",
+    prompt: "The wisps gather over the road\u2026",
+    xp: 70, gold: 50, extra: null,
+    win: {
+      log: "The wisps scatter into the trees. <strong>The road is clear.</strong>",
+      banner: "Road clear!", fx: "dissolve", wait: 1400,
+      kicker: "Chapter 054 \u00B7 The Northern Road", title: "Road clear.",
+      quote: "\u201CI\u2019ll cover the caravan.\u201D<br>\u201CRoad clear.\u201D",
+      text: "The caravan rolls on."
+    },
+    ai: { basic: { log: "A shadow wisp darts in, dark flame trailing!", name: "Shadow flame", dmg: [9, 14] }, heavy: { chance: 0.2, log: "A wisp dives, trailing dark flame!", name: "Shadow dive", dmg: [13, 18] }, special: { chance: 0.3, bolt: "shadow", log: "The wisps flare together!", name: "Shadow flare", dmg: [5, 9] } }
   }
 ];
