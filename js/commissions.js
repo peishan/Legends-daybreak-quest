@@ -12,6 +12,7 @@ const AU_MILESTONES = {
   administration: { chapter: "ch052" },   // opens the Royal Commission Board
   treasury:       { chapter: "ch055" },   // opens the Royal Treasury page
   decree:         { chapter: "ch057" },   // Decree of Freedom and Renewal can be enacted
+  advisor:        { chapter: "ch070" },   // Advisor Inbox (Joy)
   family:         { chapter: "ch064" },   // Family & Correspondence
   projects:       { chapter: "ch053" },   // Royal Projects (the bridge)
   petitions:      { chapter: "ch060" },   // Royal Petitions established
@@ -287,6 +288,7 @@ function auRealmCardHtml() {
 }
 function renderRealmModal() {
   if (!ui.realm || !auMilestoneReached("palace")) return "";
+  if (ui.realmView === "advisor" && auMilestoneReached("advisor")) return auRealmShell("\uD83D\uDCDC Advisor Inbox", auAdvisorHtml());
   if (ui.realmView === "family" && auMilestoneReached("family")) return auRealmShell("\u2709\uFE0F Family & Correspondence", auFamilyHtml(), true);
   if (ui.realmView === "projects" && auMilestoneReached("projects")) return auRealmShell("\uD83C\uDF09 Royal Projects", auProjectsHtml());
   if (ui.realmView === "decrees" && auMilestoneReached("decree")) return auRealmShell("\uD83D\uDCDC Royal Decrees", auDecreesHtml());
@@ -317,6 +319,7 @@ function renderRealmModal() {
   } else if (auMilestoneReached("administration")) {
     body += row("\uD83C\uDFDB\uFE0F", "Royal Funds", "The palace stewards hold the kingdom\u2019s funds.", "", "");
   }
+  if (auMilestoneReached("advisor")) { const n = auAdvisorProposals().filter(p => auAdvisorStatus(p.key) === "pending").length; body += row("\uD83D\uDCDC", "Advisor Inbox", n ? `${n} awaiting your decision` : "Reports from Joy, nothing waiting", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="advisor"'); }
   if (auMilestoneReached("family")) { const n = auLettersUnread(); body += row("\u2709\uFE0F", "Family & Correspondence", n ? `${n} unread` : "Letters and small gifts from home", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="family"'); }
   if (auMilestoneReached("projects")) body += row("\uD83C\uDF09", "Royal Projects", auProjectDone("bridge") ? "The Old Stone Bridge is open" : "Repair the old stone bridge", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="projects"');
   if (auMilestoneReached("decree")) body += row("\uD83D\uDCDC", "Royal Decrees", auDecreeOf("freedom").enacted ? "The Decree of Freedom and Renewal is in force" : "A law for the kingdom awaits your seal", "openRealmView", "Open").replace('data-act="openRealmView"', 'data-act="openRealmView" data-arg="decrees"');
@@ -617,5 +620,83 @@ function auFamilyHtml() {
   }
   if (done("ch068")) out += `<p style="font-size:11px;color:${C.inkSoft};text-align:center;margin:12px 0 0">\u201CWe can stay close to our families.\u201D</p>`;
   if (!letters.length && !done("ch065")) out += `<p style="font-size:12px;color:${C.inkSoft}">No letters have arrived yet.</p>`;
+  return out;
+}
+
+
+/* =====================================================================
+   Advisor Inbox (unlocks with ch070). Joy handles routine administration; royal decisions arrive here.
+   It is a VIEW over the existing petitions, projects and decrees: approving calls the same actions
+   (resolvePetition / fundProject / enactDecree / fundDecree), so nothing is queued or charged twice.
+   Defer keeps an item pending; decline only hides it from this inbox (it can be reconsidered, and
+   the item stays in its own screen). Confidential petitions are never named in reports.
+   Before ch079 San is the approving sovereign and Joel answers defence matters; from ch079 the two are equal.
+   ===================================================================== */
+function auAdvisorState() {
+  if (!state.advisor || typeof state.advisor !== "object") state.advisor = {};
+  if (!state.advisor.status || typeof state.advisor.status !== "object") state.advisor.status = {};
+  return state.advisor.status;
+}
+const auAdvisorStatus = key => auAdvisorState()[key] || "pending";
+const auEqualSovereigns = () => !!(state.chapters && state.chapters.done && state.chapters.done.ch079);
+function auApprover(p) {
+  if (p.who === "joel") return "Joel";
+  return auEqualSovereigns() && p.type !== "petition" ? "San and Joel, jointly" : "San";
+}
+function auAdvisorProposals() {
+  const out = [], r = auRealm(), f = r.treasury;
+  if (auMilestoneReached("decree")) Object.keys(AU_ROYAL_DECREES).forEach(id => {
+    const D = AU_ROYAL_DECREES[id], d = auDecreeOf(id);
+    if (!d.enacted) out.push({ key: `decree:${id}`, type: "decree", who: "san", title: D.name, sub: D.text, options: [{ label: D.enact.label, cost: D.enact.cost, fx: D.enact.fx, ok: f >= D.enact.cost, why: "Not enough royal funds" }] });
+    else { const t = D.tiers[d.tier]; if (t) out.push({ key: `decree:${id}`, type: "decree", who: "san", title: `${D.name}: ${t.name}`, sub: t.text, options: [{ label: "Establish", cost: t.cost, fx: t.fx, ok: f >= t.cost, why: "Not enough royal funds" }] }); }
+  });
+  if (auMilestoneReached("projects")) AU_PROJECTS.forEach(P => {
+    const pr = auProject(P.id), st = P.stages[pr.stage]; if (!st) return;
+    const have = auRealmCount("supply"), ok = have >= st.supply && f >= st.cost;
+    out.push({ key: `project:${P.id}`, type: "project", who: "san", title: `${P.name}: ${st.name}`, sub: P.text, options: [{ label: "Fund this stage", cost: st.cost, fx: st.fx, ok, why: have < st.supply ? `Needs ${st.supply} supply commissions (${have} done)` : "Not enough royal funds" }] });
+  });
+  if (auMilestoneReached("petitions")) AU_PETITIONS.filter(auPetitionVisible).forEach(q => {
+    if (r.petitions[q.id]) return;
+    out.push({ key: `petition:${q.id}`, type: "petition", who: q.who, conf: !!q.confidential, title: q.confidential ? "Confidential petition" : q.title, sub: q.confidential ? q.cat : `${q.cat}. ${q.text}`, pid: q.id,
+      options: q.options.map((o, i) => ({ label: o.label, cost: o.cost, fx: o.fx, arg: `${q.id}:${i}`, ok: f >= o.cost && !(o.needsTier && auDecreeTier(q.needs) < o.needsTier), why: o.needsTier && auDecreeTier(q.needs) < o.needsTier ? "Needs the Legal Aid Office" : "Not enough royal funds" })) });
+  });
+  return out;
+}
+function advisorPick(k) { ui.advPick = ui.advPick === k ? null : k; render(); }
+function advisorSet(a) { const [key, st] = String(a).split("|"); const s = auAdvisorState(); if (st === "pending") delete s[key]; else s[key] = st; ui.advPick = null; save(); render(); }
+function advisorApprove(k) {
+  const parts = String(k).split(":"); const type = parts[0];
+  if (!auMilestoneReached("advisor")) return;
+  const before = auRealm().treasury;
+  if (type === "decree") { const id = parts[1], d = auDecreeOf(id); d.enacted ? fundDecree(id) : enactDecree(id); }
+  else if (type === "project") fundProject(parts[1]);
+  else if (type === "petition") resolvePetition(`${parts[1]}:${parts[2]}`);
+  ui.advPick = null; render();
+}
+function auAdvisorHtml() {
+  const r = auRealm(), props = auAdvisorProposals(), st = props.map(p => [p, auAdvisorStatus(p.key)]);
+  const box = inner => `<div style="padding:12px;border-radius:14px;background:${C.creamDeep};margin-bottom:10px;text-align:left">${inner}</div>`;
+  const stats = Object.keys(AU_STATS).filter(k => k !== "welfare" || auMilestoneReached("decree")).map(k => `${AU_STATS[k].icon} ${AU_STATS[k].name} ${r.stats[k]}`).join(" \u00B7 ");
+  const answered = Object.keys(r.petitions).length, done = Object.values(r.done).reduce((a, b) => a + b, 0);
+  const lines = [`Royal funds: ${r.treasury.toLocaleString()}`, stats, `Commissions completed: ${done}`, `Petitions answered: ${answered}`].filter(Boolean);
+  let out = box(`<b class="disp" style="font-size:12.5px">\uD83D\uDCCB Routine report</b><div style="font-size:10.5px;color:${C.inkSoft};margin:2px 0 6px">Imperial Advisor Joy \u00B7 administration, officials and couriers are in hand.</div>${lines.map(l => `<div style="font-size:11.5px">${l}</div>`).join("")}`);
+  const card = (p, status) => {
+    const picked = key => ui.advPick === key;
+    const opts = p.options.map((o, i) => {
+      const key = p.type === "petition" ? `${p.key}:${i}` : p.key, pk = picked(key);
+      return `<div style="padding:9px;border-radius:12px;background:${pk ? C.mageSoft : C.card};margin-top:8px"><b class="disp" style="font-size:12px">${o.label}</b> <span style="font-size:11px;color:${C.inkSoft}">\u00B7 ${o.cost} funds</span>
+        <div style="font-size:10.5px;margin-top:2px">${auFxText(o.fx)}</div>
+        ${status !== "pending" ? "" : pk ? `<button data-act="advisorApprove" data-arg="${key}" ${o.ok ? "" : "disabled"} class="disp" style="width:100%;padding:8px;border-radius:10px;font-weight:700;font-size:12px;margin-top:6px;background:${o.ok ? C.mageDeep : C.creamDeep};color:${o.ok ? "white" : C.inkSoft}">${o.ok ? `Approve \u00B7 ${auApprover(p)}` : o.why}</button>` :
+        `<button data-act="advisorPick" data-arg="${key}" class="disp" style="width:100%;padding:7px;border-radius:10px;font-weight:700;font-size:11.5px;margin-top:6px;background:${C.creamDeep};color:${C.ink}">Review</button>`}</div>`;
+    }).join("");
+    const acts = status === "pending" ? `<div style="display:flex;gap:6px;margin-top:8px"><button data-act="advisorSet" data-arg="${p.key}|deferred" class="disp" style="flex:1;padding:7px;border-radius:10px;font-size:11px;font-weight:700;background:${C.card};color:${C.ink}">Defer</button><button data-act="advisorSet" data-arg="${p.key}|declined" class="disp" style="flex:1;padding:7px;border-radius:10px;font-size:11px;font-weight:700;background:${C.card};color:${C.inkSoft}">Decline</button></div>`
+      : `<button data-act="advisorSet" data-arg="${p.key}|pending" class="disp" style="width:100%;padding:7px;border-radius:10px;font-size:11px;font-weight:700;margin-top:8px;background:${C.card};color:${C.ink}">${status === "deferred" ? "Bring back to the top" : "Reconsider"}</button>`;
+    return box(`<div style="display:flex;justify-content:space-between;align-items:center;gap:6px"><b class="disp" style="font-size:12.5px">${p.conf ? "\uD83D\uDD12 " : ""}${p.title}</b><span style="font-size:10px;color:${C.inkSoft}">${p.type}</span></div>
+      <div style="font-size:11px;color:${C.inkSoft};margin-top:3px">${p.sub}</div><div style="font-size:10.5px;color:${C.inkSoft};margin-top:3px">For the decision of ${auApprover(p)}</div>${opts}${acts}`);
+  };
+  const sect = (title, rows, status) => rows.length ? `<p class="disp" style="font-size:11px;font-weight:700;color:${C.inkSoft};margin:12px 0 6px">${title}</p>${rows.map(([p]) => card(p, status)).join("")}` : "";
+  const pend = st.filter(x => x[1] === "pending"), def = st.filter(x => x[1] === "deferred"), dec = st.filter(x => x[1] === "declined");
+  out += pend.length ? sect("AWAITING YOUR DECISION", pend, "pending") : `<p style="font-size:12px;color:${C.inkSoft};margin:0 0 10px">Nothing needs a royal decision right now.</p>`;
+  out += sect("DEFERRED", def, "deferred") + sect("DECLINED", dec, "declined");
   return out;
 }

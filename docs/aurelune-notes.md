@@ -206,3 +206,10 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 - The advisor inbox (070), 077 Proceed/Decide Later, 078 gating and 079 merit requirement from the systems handoff are still to build.
 - Hub modals now keep their scroll position when you tap inside them (ids `auRealmScroll`).
 - Bramble beast and forest road art installed; gift prices and the goal's default (300) are guesses.
+
+## Advisor Inbox (v23.5)
+- Hub row after ch070 (derived, so old saves get it). It is a view over existing petitions, the bridge project and the Freedom decree/tiers; Approve calls the same actions (resolvePetition, fundProject, enactDecree, fundDecree), so nothing is charged twice. Defer keeps an item pending (moved to "Deferred"); Decline hides it from the inbox only (Reconsider brings it back, and it stays in its own screen). State: `state.advisor.status[key]`.
+- Confidential petitions show as "Confidential petition" with only their category; never named in the routine report.
+- Approver label: San before ch079 (Joel for defence matters); "San and Joel, jointly" for projects/decrees from ch079. No extra clicks.
+- Routine report is read-only and derived (funds, stats, commissions done, petitions answered).
+- Not built: advisor proposals for commissions, alliance content, anything from later arcs.
