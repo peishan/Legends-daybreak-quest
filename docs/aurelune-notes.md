@@ -105,3 +105,10 @@ Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, 
 - All ten chapters are story-only (no trials; 100g/50xp once). Joy's appointment as Imperial Advisor (ch070) is recorded in Royal Records using the page wording; remove `joy_advisor` in AU_APPOINTMENTS if San doesn't want it.
 - Lettering check for San: the brother is "Kyle" in 061/062/063 but "Klyde" in 066.
 - Unbuilt Arc 7 mechanics (GPT): family correspondence/letters, couriers (066), gifts and personal spending (066-068: save before spending; no dependence either way), Joy handling everyday administration and sending approval requests (069-070).
+
+## Battle engine refactor (v22.2)
+- The prototype is now split: `battle-prototype/index.html` (shell + CSS), `engine.js` (mechanics, unchanged values), `battles.js` (data: `AU_BATTLES`, one entry per fight with chapter, scene, enemyKind, intro text, win text, rewards), and `assets/` (the ten inlined images extracted as files; the three identical wisp images share one file). Party is San and Joel only, by design.
+- The standalone page behaves as before. With `?embed=1&battle=<id>` it hides the prototype chrome, shows no prototype XP/gold, and on victory posts `{source:"aurelune-battle", id, result:"win"}` to the parent.
+- In the game, chapters carry `battle: "<id>"` (ch017 drake, ch018 wisps). The chapter reader shows a "Story battle" box with a Fight button; the fight opens in a full-screen iframe. A win is saved once in `state.storyBattles.done` and passes that chapter's trial (t17, t18). Replays are practice only. Saves that already completed ch017/ch018 keep the trial passed.
+- To add a fight: add an entry to `AU_BATTLES`, set `battle` on the chapter, add the name in `AU_BATTLE_NAMES` (chapters.js) and a trial that checks `auBattleWon(id)`. New scenes/enemies need their CSS scene rule and art; enemy behaviour is keyed on `enemyKind` in `engine.js` (enemyTurn).
+- Not done: Choosing-era outfits/ring-magic poses, extra scenes, per-battle party/actions, offline caching of the battle assets (not precached), level scaling.

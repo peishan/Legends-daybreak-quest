@@ -117,13 +117,13 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch017", num: 17, title: "Hold On", arc: "Arc 2",
-    pages: ["assets/comics/arc03/aj-ch017-hold-on.webp"], text: null, trial: "t17",
+    pages: ["assets/comics/arc03/aj-ch017-hold-on.webp"], text: null, trial: "t17", battle: "drake",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch016" },
   },
   {
     id: "ch018", num: 18, title: "Beyond the Cave Entrance", arc: "Arc 2",
-    pages: ["assets/comics/arc03/aj-ch018-beyond-the-cave-entrance.webp"], text: null, trial: "t18",
+    pages: ["assets/comics/arc03/aj-ch018-beyond-the-cave-entrance.webp"], text: null, trial: "t18", battle: "wisps",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch017" },
   },
@@ -448,6 +448,39 @@ function auChapterState() {
   if (!state.chapters.done) state.chapters.done = {};
   return state.chapters;
 }
+/* ---------- Story battles (engine lives in battle-prototype/, opened in an iframe) ---------- */
+function auStoryBattles() {
+  if (!state.storyBattles || typeof state.storyBattles !== "object") state.storyBattles = {};
+  if (!state.storyBattles.done || typeof state.storyBattles.done !== "object") state.storyBattles.done = {};
+  return state.storyBattles;
+}
+const auBattleWon = id => !!auStoryBattles().done[id];
+const auChapterIsDone = id => !!(state.chapters && state.chapters.done && state.chapters.done[id]);
+const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps" };
+function openStoryBattle(id) { if (!AU_BATTLE_NAMES[id]) return; ui.storyBattle = id; render(); }
+function closeStoryBattle() { ui.storyBattle = null; render(); }
+function renderStoryBattleModal() {
+  const id = ui.storyBattle; if (!id) return "";
+  return `<div style="position:fixed;inset:0;z-index:80;background:#1c1530">
+    <iframe src="battle-prototype/index.html?embed=1&battle=${id}" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+    <button data-act="closeStoryBattle" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button></div>`;
+}
+window.addEventListener("message", ev => {
+  const d = ev.data;
+  if (ev.origin !== location.origin || !d || d.source !== "aurelune-battle" || d.result !== "win" || !AU_BATTLE_NAMES[d.id]) return;
+  const sb = auStoryBattles(), first = !sb.done[d.id];
+  if (first) sb.done[d.id] = Date.now();
+  ui.storyBattle = null; save(); render();
+  showToast(first ? `Victory: ${AU_BATTLE_NAMES[d.id]}. Trial passed.` : "Practice battle won.");
+});
+function auBattleBoxHtml(c) {
+  if (!c.battle) return "";
+  const won = auBattleWon(c.battle), n = AU_BATTLE_NAMES[c.battle];
+  return `<div style="padding:10px 12px;border-radius:12px;background:${C.mageSoft};margin:10px 0;font-size:12px">
+    <b>\u2694\uFE0F Story battle \u00B7 ${n}</b><br><span style="color:${C.inkSoft}">San and Joel fight together. ${won ? "Victory recorded. Replays are practice only." : "Win it to pass this chapter\u2019s trial."}</span>
+    <div style="margin-top:8px"><button data-act="openStoryBattle" data-arg="${c.battle}" class="disp" style="padding:8px 16px;border-radius:9999px;font-size:12px;font-weight:700;background:${C.mageDeep};color:white">${won ? "Practice again" : "Fight"}</button></div></div>`;
+}
+
 function auChapterIndex(id) { return AU_CHAPTERS.findIndex(c => c.id === id); }
 function auChapterLock(c) {
   if (c.pending && !(c.pages && c.pages.length)) return "Awaiting artwork";
@@ -540,7 +573,7 @@ function renderChaptersModal() {
     <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 6px">Tap a page to zoom.</p>
     ${c.pages.map((p, n) => `<img src="${p}" data-act="zoomComic" data-arg="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px;cursor:zoom-in" />`).join("")}
     ${c.text ? `<p style="font-size:12.5px;line-height:1.55;margin:10px 0">${c.text}</p>` : ""}
-    ${c.trial ? auTrialBoxHtml(c.trial, isDone) : ""}
+    ${auBattleBoxHtml(c)}${c.trial ? auTrialBoxHtml(c.trial, isDone) : ""}
     ${isDone
       ? `<p style="text-align:center;font-size:11.5px;color:${C.inkSoft};margin:10px 0">✅ Chapter complete</p>`
       : `<button data-act="completeChapter" ${c.trial && !auTrialDone(c.trial) ? "disabled" : ""} data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
