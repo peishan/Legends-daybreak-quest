@@ -138,8 +138,8 @@ const AU_TRIALS = {
   t52: { apt: "explore",  name: "Beyond the Palace",  text: "Visit 22 locations",                  goal: 22, calc: auZonesVisited },
   t53: { apt: "resource", name: "Stone and Timber",  text: "Complete 3 supply commissions",        goal: 3,  calc: () => (typeof auRealmCount === "function" ? auRealmCount("supply") : 0) + (auChapterIsDone("ch053") ? 3 : 0) },
   t54: { apt: "coop",     name: "Road Clear",        text: "Win the fight on the Northern Road", goal: 1, calc: () => (auBattleWon("shadowwisps") || auChapterIsDone("ch054")) ? 1 : 0 },
-  t55: { apt: "resource", name: "Every Coin",        text: "Open 6 Daily Journey Chests",          goal: 6,  calc: () => (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0 },
-  t57: { apt: "diplomacy",name: "A Law for Everyone", text: "Refine 8 materials",                  goal: 8,  calc: () => state.refineCount || 0 },
+  t55: { apt: "resource", name: "Every Coin",        text: "Complete 6 commissions for the crown", goal: 6,  calc: () => auChapterIsDone("ch055") ? 6 : (typeof auRealm === "function" ? Object.values(auRealm().done).reduce((a, b) => a + b, 0) : 0) },
+  t57: { apt: "diplomacy",name: "A Law for Everyone", text: "Give 200 gold to the royal treasury", goal: 200, calc: () => auChapterIsDone("ch057") ? 200 : (typeof auRealm === "function" ? Math.min(200, auRealm().given || 0) : 0) },
 };
 function auTrialProgress(id) { const t = AU_TRIALS[id]; if (!t) return [0, 0]; return [Math.min(t.goal, t.calc()), t.goal]; }
 function auTrialDone(id) { const p = auTrialProgress(id); return p[1] > 0 && p[0] >= p[1]; }

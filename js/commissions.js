@@ -244,6 +244,7 @@ function auRealm() {
   if (!r.stats || typeof r.stats !== "object") r.stats = {};
   Object.keys(AU_STATS).forEach(k => { if (typeof r.stats[k] !== "number") r.stats[k] = 0; });
   if (typeof r.merits !== "number") r.merits = 0;
+  if (typeof r.given !== "number") r.given = 0;
   if (!r.decrees || typeof r.decrees !== "object") r.decrees = {};
   if (!r.petitions || typeof r.petitions !== "object") r.petitions = {};
   if (!r.projects || typeof r.projects !== "object") r.projects = {};
@@ -271,7 +272,7 @@ function auRealmAdd(n, text) {
 function contributeTreasury(n) {
   n = parseInt(n, 10); if (!n || n < 1 || !auMilestoneReached("treasury")) return;
   if (state.player.gold < n) { showToast("Not enough personal gold."); return; }
-  state.player.gold -= n; auRealmAdd(n, "Personal contribution"); save(); render(); showToast(`${n} gold given to the royal treasury`);
+  state.player.gold -= n; auRealm().given += n; auRealmAdd(n, "Personal contribution"); save(); render(); showToast(`${n} gold given to the royal treasury`);
 }
 function openRealm() { ui.realm = true; ui.realmView = null; ui.petPick = null; render(); }
 function closeRealm() { ui.realm = false; ui.realmView = null; ui.petPick = null; render(); }

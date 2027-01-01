@@ -586,6 +586,7 @@ function renderChaptersModal() {
 /* ---------- Camp objective line ---------- */
 function auTrialWhere(text) {
   const t = text.toLowerCase();
+  if (/treasury/.test(t)) return "Open the Kingdom of Aurelune card in Guild & Adventures, then Royal Treasury.";
   if (/commission/.test(t)) return "Open the Kingdom of Aurelune card in Guild & Adventures, then Royal Commissions.";
   if (/soel/.test(t) && /play/.test(t)) return "Open Soel\u2019s card on the Party tab and tap Play.";
   if (/trinket/.test(t)) return "Craft one in the Forge tab (Soel\u2019s Trinkets) once you have the materials.";

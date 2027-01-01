@@ -176,3 +176,8 @@ Fights: wolf (ch012, optional), golem (ch025), crab (ch029), guardian (ch036); t
 - Royal Projects (hub row after ch053): The Old Stone Bridge, 3 stages (100/250/400 funds, needing 1/3/5 completed supply commissions). Stats on each stage.
 - ch054 now has an elite fight, Shadow Wisps (Lv 8, 140 HP). t54 = win it (grandfathered). First win pays a one-time realm reward (80 funds, Security +5, Trust +1, 5 merits) via `AU_BATTLE_REALM`.
 - t53 stays "Complete 3 supply commissions"; the bridge itself cannot be a 053 trial because the treasury only opens at 055.
+
+## Trials for ch055 and ch057 (v22.8)
+- t55 "Every Coin": complete 6 commissions for the crown (total of realm commissions, retroactive; ch055 done counts).
+- t57 "A Law for Everyone": give 200 gold from your own purse to the royal treasury (`auRealm().given`, counted from this version; ch057 done counts). The treasury is open by ch057, but the decree itself opens only after 057, so it cannot be the trial.
+- All trials now have real objectives; no placeholder trials remain.
