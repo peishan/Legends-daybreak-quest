@@ -608,7 +608,7 @@
     var buttons;
     if(EMBED) buttons='<button class="btn-primary" id="contBtn">Continue</button>';
     else if(w.next) buttons='<button class="btn-primary" id="nextBtn">'+w.nextBtn+'</button>';
-    else buttons='<button class="btn-primary" id="againBtn">Play again</button><button class="btn-ghost" id="replayCaveBtn">Replay cavern</button>';
+    else buttons='<button class="btn-primary" id="homeBtn">Back to Aurelune Journey</button><button class="btn-ghost" id="againBtn">Play again</button><button class="btn-ghost" id="replayCaveBtn">Replay cavern</button>';
     showOverlay(
       '<div class="kicker">'+w.kicker+'</div>'+
       '<h2>'+w.title+'</h2>'+
@@ -626,6 +626,7 @@
         startBattle(battleIndex(w.next),true);
       });
     }else{
+      $("homeBtn").addEventListener("click",function(){ location.href="../"; });
       $("againBtn").addEventListener("click",function(){ resetAll(0); });
       $("replayCaveBtn").addEventListener("click",function(){
         state.san.hp=state.san.max; state.joel.hp=state.joel.max;
