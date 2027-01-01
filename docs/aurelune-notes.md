@@ -181,3 +181,6 @@ Fights: wolf (ch012, optional), golem (ch025), crab (ch029), guardian (ch036); t
 - t55 "Every Coin": complete 6 commissions for the crown (total of realm commissions, retroactive; ch055 done counts).
 - t57 "A Law for Everyone": give 200 gold from your own purse to the royal treasury (`auRealm().given`, counted from this version; ch057 done counts). The treasury is open by ch057, but the decree itself opens only after 057, so it cannot be the trial.
 - All trials now have real objectives; no placeholder trials remain.
+
+## Battle restart bug (v22.9)
+The game re-renders #app every 20 s (and on toasts), which rebuilt the battle iframe and restarted the fight from the intro. The battle window is now mounted outside #app (`#auBattleHost`, js/chapters.js), so render() cannot touch it. Rule: anything with live state (iframes, timers, media) must live outside the render() tree.

@@ -457,21 +457,27 @@ function auStoryBattles() {
 const auBattleWon = id => !!auStoryBattles().done[id];
 const auChapterIsDone = id => !!(state.chapters && state.chapters.done && state.chapters.done[id]);
 const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian", shadowwisps: "Shadow Wisps" };
-function openStoryBattle(id) { if (!AU_BATTLE_NAMES[id]) return; ui.storyBattle = id; render(); }
-function closeStoryBattle() { ui.storyBattle = null; render(); }
-function renderStoryBattleModal() {
-  const id = ui.storyBattle; if (!id) return "";
-  return `<div style="position:fixed;inset:0;z-index:80;background:#1c1530">
-    <iframe src="battle-prototype/index.html?embed=1&battle=${id}" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
-    <button data-act="closeStoryBattle" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button></div>`;
+/* The battle window lives outside #app so the game's periodic render() can never rebuild it (that used to reload the iframe and restart the fight). */
+function auUnmountBattle() { const h = document.getElementById("auBattleHost"); if (h) h.remove(); }
+function openStoryBattle(id) {
+  if (!AU_BATTLE_NAMES[id]) return;
+  ui.storyBattle = id; auUnmountBattle();
+  const h = document.createElement("div");
+  h.id = "auBattleHost"; h.style.cssText = "position:fixed;inset:0;z-index:80;background:#1c1530";
+  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=22.9" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+    <button type="button" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button>`;
+  h.querySelector("button").addEventListener("click", closeStoryBattle);
+  document.body.appendChild(h);
 }
+function closeStoryBattle() { ui.storyBattle = null; auUnmountBattle(); render(); }
+function renderStoryBattleModal() { return ""; }
 window.addEventListener("message", ev => {
   const d = ev.data;
   if (ev.origin !== location.origin || !d || d.source !== "aurelune-battle" || d.result !== "win" || !AU_BATTLE_NAMES[d.id]) return;
   const sb = auStoryBattles(), first = !sb.done[d.id];
   if (first) sb.done[d.id] = Date.now();
   if (first && typeof auBattleRealmReward === "function") auBattleRealmReward(d.id);
-  ui.storyBattle = null; save(); render();
+  ui.storyBattle = null; auUnmountBattle(); save(); render();
   showToast(first ? `Victory: ${AU_BATTLE_NAMES[d.id]}.` : "Practice battle won.");
 });
 function auBattleBoxHtml(c) {
