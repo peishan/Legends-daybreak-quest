@@ -149,10 +149,10 @@ Build notes for when chapters arrive:
 - Ch011's trial asked for a "Focus session", but the Focus Mode timer card was retired with the lifestyle cards (commit fedd555) and `claimFocusReward` was the only source of the `training` counter, so the trial could not be finished. It is now "Equip a crafted item and win a Skirmish"; saves with a training count still get credit.
 
 ## Choosing-era fights, extracted from the comic pages (ch011-049)
-Read every page of ch011-016 and ch019-049. Ch017 (drake) and ch018 (wisps) are already built. Only ch017, ch018 and ch020-era camp scenes were not re-read here.
+Read the pages of ch011-016 and ch019-049. Ch017 (drake) and ch018 (wisps) were not re-read; they are already built.
 Real fights (enemy is shown on the page and the chapter ends with the fight resolved):
 - ch012 "Beyond the Gates": shadow wolf on the forest trail. Joel and San cast together. Tutorial-scale fight.
-- ch016 "The Road Ahead": purple dragon on a snow cliff. It is the dragon used in the drake fight's story context; the page is a fall/rescue scene, the fight itself is in ch017.
+- ch016 "The Road Ahead": a purple dragon appears on a snow cliff and the ground gives way. The page is a rescue scene, not a fight; the fight is the already-built ch017 drake battle.
 - ch025 "Guardian of the Ruins": stone golem with a green crystal core. The page says the crystal is its source of power, so the weak point is the crystal. Joel shields, San attacks.
 - ch029 "Coastal Expedition": giant sea crab at the dock. San attacks and Joel shields ("Joel, now!"). Defend-the-dock theme.
 - ch036 "The Mountain Guardian": runed stone guardian. Joel shields ("Stay behind me"), then "Together, then". Soel is on the page but only reacts.
