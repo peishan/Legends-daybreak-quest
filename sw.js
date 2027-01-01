@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v23.1";
+const CACHE="aurelune-journey-v23.2";
 const CORE=[
   "./",
   "./index.html",
@@ -20,6 +20,25 @@ const CORE=[
   "./assets/maps/reaches.webp",
   "./assets/maps/heights.webp",
   "./assets/maps/beyond.webp",
+  "./battle-prototype/assets/bg-cavern.webp",
+  "./battle-prototype/assets/bg-coast.webp",
+  "./battle-prototype/assets/bg-forest-road.webp",
+  "./battle-prototype/assets/bg-forest.webp",
+  "./battle-prototype/assets/bg-highlands.webp",
+  "./battle-prototype/assets/bg-mountain.webp",
+  "./battle-prototype/assets/bg-ruins.webp",
+  "./battle-prototype/assets/drake.png",
+  "./battle-prototype/assets/enemy-bramble-beast.png",
+  "./battle-prototype/assets/enemy-crab.png",
+  "./battle-prototype/assets/enemy-golem.png",
+  "./battle-prototype/assets/enemy-guardian.png",
+  "./battle-prototype/assets/enemy-shadowwisps.png",
+  "./battle-prototype/assets/enemy-wolf.png",
+  "./battle-prototype/assets/joel-attack.png",
+  "./battle-prototype/assets/joel-idle.png",
+  "./battle-prototype/assets/san-attack.png",
+  "./battle-prototype/assets/san-idle.png",
+  "./battle-prototype/assets/wisp.png",
   "./assets/battle/forest.webp",
   "./assets/battle/ruins.webp",
   "./assets/battle/cave.webp",
@@ -69,7 +88,7 @@ const CORE=[
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
-  "./js/chapters.js?v=20270101-23.1",
+  "./js/chapters.js?v=20270101-23.2",
   "./js/app.js?v=20270101-22.7",
   "./manifest.json"
 ];

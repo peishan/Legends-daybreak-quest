@@ -196,3 +196,6 @@ The game re-renders #app every 20 s (and on toasts), which rebuilt the battle if
 - ch073 now has an elite fight, Bramble Beast (Lv 9, 160 HP): t73 = win it (grandfathered). First win: 60 funds, Security +4, Trust +1, 5 merits (`AU_BATTLE_REALM.bramble`). Beast is driven back, not killed. Placeholder art `enemy-bramble-beast.png` and `bg-forest-road.webp` use the filenames from the handoff.
 - Handoffs saved in docs/handoffs/ (celestial + relationship canon; gameplay systems 061-080). Canon: the higher authorities and the Fate Mirror must not be identified or shown; parents never relocate; reasons unspecified; Lewis's ambiguity is deliberate; affectionate names Darling/Mahal after the wedding only.
 - Not yet built from the systems handoff: Family & Correspondence (064-068), Advisor Inbox (070), the 077 Proceed / Decide Later gate, 078 marriage gating on the 058 flag, 079 requiring the 100-merit threshold, 074 recognition display. Currently 077-079 read freely and award titles on claim.
+
+## Choosing-era battle art installed (v23.2)
+Nine generated assets replace the placeholders (same filenames). All battle-prototype assets are now in the service-worker precache so battles work offline. Remaining placeholders: bramble beast and forest road (ch073).
