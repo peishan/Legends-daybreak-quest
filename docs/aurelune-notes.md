@@ -100,3 +100,8 @@ Open questions for San: which of 051–056 already cover the Arc 6 hub (palace, 
 - `battle-prototype/index.html` is the supplied standalone prototype (Chapters 16-18: mountain drake, crystal wisps, campfire), unchanged except one fixed "Back to Aurelune Journey" link (bottom-left, points to ../). Entry link sits at the bottom of the Chapters list ("Battle Prototype").
 - It has its own state (San 80 HP, Joel 95 HP, Lv 5) and does not touch the save; XP/gold shown there do not carry over.
 - Option B (later): re-implement Together!, Bond and mending inside the real combat with the Sovereign art, one-time rewards through the normal system, drake leaves alive; tie to boss/elite fight idea.
+
+## Arc 7 (061-070, Family Reunion) installed, v22.1
+- All ten chapters are story-only (no trials; 100g/50xp once). Joy's appointment as Imperial Advisor (ch070) is recorded in Royal Records using the page wording; remove `joy_advisor` in AU_APPOINTMENTS if San doesn't want it.
+- Lettering check for San: the brother is "Kyle" in 061/062/063 but "Klyde" in 066.
+- Unbuilt Arc 7 mechanics (GPT): family correspondence/letters, couriers (066), gifts and personal spending (066-068: save before spending; no dependence either way), Joy handling everyday administration and sending approval requests (069-070).

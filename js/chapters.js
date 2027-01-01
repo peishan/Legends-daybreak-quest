@@ -380,7 +380,67 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch059" },
   },
-  // 061 onward awaiting supplied chapters
+  {
+    id: "ch061", num: 61, title: "A Familiar Voice", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch061-a-familiar-voice.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch060" },
+  },
+  {
+    id: "ch062", num: 62, title: "The Weight of Responsibility", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch062-the-weight-of-responsibility.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch061" },
+  },
+  {
+    id: "ch063", num: 63, title: "The Cost of the Epidemic", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch063-the-cost-of-the-epidemic.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch062" },
+  },
+  {
+    id: "ch064", num: 64, title: "Letters from Home", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch064-letters-from-home.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch063" },
+  },
+  {
+    id: "ch065", num: 65, title: "A Father\u2019s Choice", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch065-a-fathers-choice.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch064" },
+  },
+  {
+    id: "ch066", num: 66, title: "Gifts Across Kingdoms", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch066-gifts-across-kingdoms.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch065" },
+  },
+  {
+    id: "ch067", num: 67, title: "Let Us Save First", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch067-let-us-save-first.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch066" },
+  },
+  {
+    id: "ch068", num: 68, title: "Bonds Without Dependence", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch068-bonds-without-dependence.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch067" },
+  },
+  {
+    id: "ch069", num: 69, title: "An Advisor\u2019s Eye", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch069-an-advisors-eye.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch068" },
+  },
+  {
+    id: "ch070", num: 70, title: "The Imperial Advisor", arc: "Arc 7",
+    pages: ["assets/comics/arc07/aj-ch070-the-imperial-advisor.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch069" },
+  },
+  // 071 onward awaiting supplied chapters
 ];
 
 function auChapterState() {
@@ -569,6 +629,7 @@ const AU_APPOINTMENTS = [
   { id: "san_designate",   chapter: "ch045", who: "san",   name: "San",    title: "Sovereign-designate of Aurelune", kingdom: "Aurelune",  icon: "\uD83D\uDCDC" },
   { id: "joel_guardian",   chapter: "ch046", who: "joel",  name: "Joel",   title: "Guardian of Aurelune",            kingdom: "Aurelune",  icon: "\uD83D\uDEE1\uFE0F" },
   { id: "san_queen",       chapter: "ch050", who: "san",   name: "San",    title: "Queen of Aurelune",               kingdom: "Aurelune",  icon: "\uD83D\uDC51", supersedes: "san_designate" },
+  { id: "joy_advisor",    chapter: "ch070", who: "joy",   name: "Joy",    title: "Imperial Advisor",                kingdom: "Aurelune",  icon: "\uD83D\uDCDC" },
 ];
 /* Permanent narrative flags (no UI, no abilities): chapter -> flag */
 const AU_STORY_FLAGS = { ch056: "vowsProceedingsBegun", ch058: "vowsDissolved" };
