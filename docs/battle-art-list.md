@@ -14,6 +14,7 @@ Match the existing `drake.png` / `wisp.png` style: painted, soft rim light, same
 
 ### Added for chapter 054
 | `enemy-shadowwisps.png` | 054 The Northern Road | Three dark-violet flame-like wisps with glowing yellow-white eyes, drifting together over a forest road (they look like the crystal wisps but darker and shadowy). | three wisps grouped, facing left |
+| `enemy-bramble-beast.png` | 073 The Guardian's Resolve | A large bramble-and-stone beast: mossy angular grey stone plates, thorny vines wrapped around it, glowing **violet** eyes, small purple flowers. The comic shows smaller companion beasts behind it (not needed as separate art). | side/three-quarter view, snarling, facing left |
 
 ## Backgrounds (WebP, 1280 x 720, landscape, no characters)
 Keep the lower third calm and low-contrast (San and Joel stand there). Match `bg-mountain.webp` and `bg-cavern.webp` in style.
@@ -30,5 +31,7 @@ Keep the lower third calm and low-contrast (San and Joel stand there). Match `bg
 - Choosing-era outfits for San and Joel (lilac capelet and burgundy cloak are used now).
 
 Current placeholders: flat dark silhouettes with glowing eyes, and plain gradient backgrounds. The fights are fully playable with them.
+
+| `bg-forest-road.webp` | 073 | A woodland supply road under wisteria and big trees, soft purple light, a few covered wagons optional in the distance. |
 
 The 054 fight reuses `bg-forest.webp` (a forest road with wisteria would suit it).

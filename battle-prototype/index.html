@@ -72,7 +72,10 @@
   .stage .bg.cavern{opacity:0}
   .stage[data-scene="cavern"] .bg.cavern{opacity:1}
   .stage[data-scene="cavern"] .bg.mountain{opacity:0}
-  .stage .bg.forest,.stage .bg.ruins,.stage .bg.coast,.stage .bg.highlands{opacity:0}
+  .stage .bg.forest,.stage .bg.ruins,.stage .bg.coast,.stage .bg.highlands,.stage .bg.forestroad{opacity:0}
+  .stage[data-scene="forestroad"] .bg.forestroad{opacity:1}
+  .stage[data-scene="forestroad"] .bg.mountain{opacity:0}
+  .stage[data-scene="forestroad"] .particle{background:#f6efd0;animation-name:drift}
   .stage[data-scene="forest"] .bg.forest,.stage[data-scene="ruins"] .bg.ruins,.stage[data-scene="coast"] .bg.coast,.stage[data-scene="highlands"] .bg.highlands{opacity:1}
   .stage[data-scene="forest"] .bg.mountain,.stage[data-scene="ruins"] .bg.mountain,.stage[data-scene="coast"] .bg.mountain,.stage[data-scene="highlands"] .bg.mountain{opacity:0}
   .stage[data-scene="forest"] .particle,.stage[data-scene="ruins"] .particle,.stage[data-scene="coast"] .particle,.stage[data-scene="highlands"] .particle{background:#f6efd0;animation-name:drift}
@@ -385,6 +388,7 @@
       <img class="bg forest" src="assets/bg-forest.webp" alt="" aria-hidden="true">
       <img class="bg ruins" src="assets/bg-ruins.webp" alt="" aria-hidden="true">
       <img class="bg coast" src="assets/bg-coast.webp" alt="" aria-hidden="true">
+      <img class="bg forestroad" src="assets/bg-forest-road.webp" alt="" aria-hidden="true">
       <img class="bg highlands" src="assets/bg-highlands.webp" alt="" aria-hidden="true">
 
       <div class="particles" id="particles" aria-hidden="true"></div>
@@ -497,7 +501,7 @@
   as they travel now, with the journey at Chapter 60. Neither of them could face this alone.</p>
 </div>
 
-<script src="battles.js?v=22.8"></script>
-<script src="engine.js?v=22.8"></script>
+<script src="battles.js?v=23.1"></script>
+<script src="engine.js?v=23.1"></script>
 </body>
 </html>

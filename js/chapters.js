@@ -454,7 +454,7 @@ const AU_CHAPTERS = [
   },
   {
     id: "ch073", num: 73, title: "The Guardian\u2019s Resolve", arc: "Arc 8",
-    pages: ["assets/comics/arc08/aj-ch073-the-guardians-resolve.webp"], text: null, trial: null,
+    pages: ["assets/comics/arc08/aj-ch073-the-guardians-resolve.webp"], text: null, trial: "t73", battle: "bramble",
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch072" },
   },
@@ -516,7 +516,7 @@ function auStoryBattles() {
 }
 const auBattleWon = id => !!auStoryBattles().done[id];
 const auChapterIsDone = id => !!(state.chapters && state.chapters.done && state.chapters.done[id]);
-const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian", shadowwisps: "Shadow Wisps" };
+const AU_BATTLE_NAMES = { drake: "Mountain Drake", wisps: "Crystal Wisps", wolf: "Shadow Wolf", golem: "Ruin Guardian", crab: "Tide Crab", guardian: "Mountain Guardian", shadowwisps: "Shadow Wisps", bramble: "Bramble Beast" };
 /* The battle window lives outside #app so the game's periodic render() can never rebuild it (that used to reload the iframe and restart the fight). */
 function auUnmountBattle() { const h = document.getElementById("auBattleHost"); if (h) h.remove(); }
 function openStoryBattle(id) {
@@ -524,7 +524,7 @@ function openStoryBattle(id) {
   ui.storyBattle = id; auUnmountBattle();
   const h = document.createElement("div");
   h.id = "auBattleHost"; h.style.cssText = "position:fixed;inset:0;z-index:80;background:#1c1530";
-  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=23.0" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
+  h.innerHTML = `<iframe src="battle-prototype/index.html?embed=1&battle=${id}&v=23.1" title="${AU_BATTLE_NAMES[id]}" style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe>
     <button type="button" aria-label="Close battle" style="position:absolute;top:8px;right:8px;z-index:2;width:34px;height:34px;border-radius:50%;background:rgba(30,20,50,.8);color:#fff;font-size:15px">\u2716</button>`;
   h.querySelector("button").addEventListener("click", closeStoryBattle);
   document.body.appendChild(h);

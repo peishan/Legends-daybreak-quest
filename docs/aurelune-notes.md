@@ -191,3 +191,8 @@ The game re-renders #app every 20 s (and on toasts), which rebuilt the battle if
 - Story flags (no UI): royalLetterReceived (075), marriageChosen (077), wedded (078), dualSovereignty (079).
 - Fight candidates: 072/073 show thorn-wrapped stone wolves blocking the supply road; Joel shields the caravan, San casts, "Together, Joel!" (same party pattern as the existing fights). Not built; would need enemy art (thorned stone wolf) and a background (forest road).
 - The hidden `auJoelMeritsReady` hook is still unused: ch074 says Joel's achievements are recorded, ch079 says he earned the crown through service. Not gated, because the merits grind would lock the story. Could show a "Recorded achievements" line in the hub after 074 if wanted.
+
+## Bramble Beast fight (v23.1)
+- ch073 now has an elite fight, Bramble Beast (Lv 9, 160 HP): t73 = win it (grandfathered). First win: 60 funds, Security +4, Trust +1, 5 merits (`AU_BATTLE_REALM.bramble`). Beast is driven back, not killed. Placeholder art `enemy-bramble-beast.png` and `bg-forest-road.webp` use the filenames from the handoff.
+- Handoffs saved in docs/handoffs/ (celestial + relationship canon; gameplay systems 061-080). Canon: the higher authorities and the Fate Mirror must not be identified or shown; parents never relocate; reasons unspecified; Lewis's ambiguity is deliberate; affectionate names Darling/Mahal after the wedding only.
+- Not yet built from the systems handoff: Family & Correspondence (064-068), Advisor Inbox (070), the 077 Proceed / Decide Later gate, 078 marriage gating on the 058 flag, 079 requiring the 100-merit threshold, 074 recognition display. Currently 077-079 read freely and award titles on claim.

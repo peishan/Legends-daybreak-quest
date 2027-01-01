@@ -513,7 +513,7 @@ function auProjectsHtml() {
       <div style="font-size:11.5px;color:${C.inkSoft};margin-top:4px">${P.text}</div>${pr.stage >= P.stages.length ? `<div style="font-size:11px;margin-top:6px;color:${C.sage}"><b>Complete</b></div>` : ""}${stages}</div>`;
   }).join("");
 }
-const AU_BATTLE_REALM = { shadowwisps: { funds: 80, text: "Northern Road patrol", fx: { security: 5, merits: 5, trust: 1 } } };
+const AU_BATTLE_REALM = { bramble: { funds: 60, text: "Supply road defence", fx: { security: 4, merits: 5, trust: 1 } }, shadowwisps: { funds: 80, text: "Northern Road patrol", fx: { security: 5, merits: 5, trust: 1 } } };
 function auBattleRealmReward(id) {
   const b = AU_BATTLE_REALM[id]; if (!b) return;
   auRealmAdd(b.funds, b.text); auApplyFx(b.fx);

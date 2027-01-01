@@ -142,5 +142,25 @@ window.AU_BATTLES = [
       text: "The caravan rolls on."
     },
     ai: { basic: { log: "A shadow wisp darts in, dark flame trailing!", name: "Shadow flame", dmg: [9, 14] }, heavy: { chance: 0.2, log: "A wisp dives, trailing dark flame!", name: "Shadow dive", dmg: [13, 18] }, special: { chance: 0.3, bolt: "shadow", log: "The wisps flare together!", name: "Shadow flare", dmg: [5, 9] } }
+  },
+  {
+    id: "bramble", scene: "forestroad", enemyKind: "bramble", enemyImg: "assets/enemy-bramble-beast.png", chapter: "ch073",
+    kicker: "Chapter 073", title: "The Guardian\u2019s Resolve",
+    enemyName: "Bramble Beast", enemyLv: "Elite \u00B7 Lv 9", enemyMax: 160,
+    introKicker: "Chapter 073 \u00B7 The Guardian\u2019s Resolve",
+    introTitle: "\u201CStay behind me!\u201D",
+    intro: "\u201CKeep the people and supplies safe.\u201D \u201CWe\u2019ll handle the threat.\u201D",
+    introBtn: "Protect the road", skip: false,
+    startLog: "A bramble-wrapped stone beast blocks the supply road, violet eyes glowing.",
+    prompt: "The beast blocks the road\u2026",
+    xp: 75, gold: 55, extra: null,
+    win: {
+      log: "The beast is <strong>driven back</strong> into the trees.",
+      banner: "Driven back!", fx: "flee", wait: 1800,
+      kicker: "Chapter 073 \u00B7 The Guardian\u2019s Resolve", title: "The threat was driven back.",
+      quote: "\u201CTogether, Joel!\u201D<br>\u201CYou kept everyone safe.\u201D",
+      text: "The Guardian had earned their respect."
+    },
+    ai: { basic: { log: "The bramble beast swipes with a stone claw!", name: "Stone claw", dmg: [10, 15] }, heavy: { chance: 0.2, log: "The beast lunges, thorned vines lashing out!", name: "Bramble lash", dmg: [14, 19] }, special: { chance: 0.28, bolt: "stone", log: "Thorns and stone shards burst from the beast!", name: "Thorn burst", dmg: [5, 9] } }
   }
 ];
