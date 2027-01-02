@@ -70,9 +70,16 @@ const AU_APTITUDES = {
   magic: "Magical", martial: "Martial", coop: "Cooperation", explore: "Exploration",
   resource: "Resourcefulness", diplomacy: "Diplomacy", lead: "Leadership",
 };
+const AU_COOP_CATCHUP = 5;
 function auChoosing() {
   if (!state.choosing || typeof state.choosing !== "object") state.choosing = {};
   if (!state.choosing.counters) state.choosing.counters = { training: 0, coop: 0 };
+  const cn = state.choosing.counters;
+  if (typeof cn.coopCatchup !== "number") {   // one-time small catch-up for skirmish/expedition wins made before those counted
+    const lifetime = (state.skirmishCount || 0) + (state.expeditionsCompleted || 0);
+    cn.coopCatchup = Math.min(AU_COOP_CATCHUP, lifetime);
+    cn.coop = (cn.coop || 0) + cn.coopCatchup;
+  }
   return state.choosing;
 }
 function auNote(kind) { const c = auChoosing().counters; c[kind] = (c[kind] || 0) + 1; }

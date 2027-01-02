@@ -234,3 +234,6 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 ## Co-op fight counter (v23.9)
 - The "fights with 2+ companions" counter (ch037 25 fights, ch046 40 fights) now also counts won Skirmishes and completed Expeditions when 2+ companions are in the active party, in addition to claimed boss/raid/dragon/hunt/regular fights. Free Wilds fights and story battles still do not count. No retroactive catch-up (counting starts at this version).
 - ch012's trial ("Complete an Expedition and win a fight with 2+ companions") would have been satisfied by an expedition alone, so expeditions also bump `counters.coopExp` and the trial subtracts it: it still needs one expedition plus one non-expedition fight.
+
+## Co-op catch-up (v23.10)
+- One-time +5 on the co-op counter (`AU_COOP_CATCHUP`, stored as `counters.coopCatchup`, capped by lifetime skirmishes+expeditions, applied once when the counter is first read). A save at 14/25 goes to 19/25, then continues normally. Deliberately small so it cannot complete a trial on its own.
