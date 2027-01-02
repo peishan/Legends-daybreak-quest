@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v23.7";
+const CACHE="aurelune-journey-v23.8";
 const CORE=[
   "./",
   "./index.html",
@@ -73,7 +73,7 @@ const CORE=[
   "./assets/fonts/nunito-latin-800-normal.woff2",
   "./assets/fonts/cinzel-latin-600-normal.woff2",
   "./assets/fonts/cinzel-latin-700-normal.woff2",
-  "./js/commissions.js?v=20270101-23.5",
+  "./js/commissions.js?v=20270101-23.8",
   "./icon-192.png",
   "./icon-512.png",
   "./assets/icons/aurelune-192.png",
@@ -88,8 +88,8 @@ const CORE=[
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
-  "./js/chapters.js?v=20270101-23.7",
-  "./js/app.js?v=20270101-23.7",
+  "./js/chapters.js?v=20270101-23.8",
+  "./js/app.js?v=20270101-23.8",
   "./manifest.json"
 ];
 

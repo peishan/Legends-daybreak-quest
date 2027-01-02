@@ -225,3 +225,8 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 - Decide later: nothing is lost, no timer, no fine. The Royal Records window shows "A decision is waiting" with an Open button while it is pending; the camp objective also says it awaits a decision. Commissions, advisor inbox, family mail and projects are unaffected. Proceed (even after a reload) shows the comic normally; claiming works once.
 - Saves that already finished ch077 are grandfathered (no gate). ch078 already needs ch077 done, and ch058 (vowsDissolved) is earlier in the same chain, so the wedding cannot be reached without it. An explicit 058-flag gate on 078 was not added (redundant with the chain).
 - Not built: 079 King requires the 100-merit threshold; equalKing milestone.
+
+## Merit rebalance and King gate (v23.8)
+- Estimate: fixed merit sources total about 24 (two battle first-wins 10, petitions up to 14); merit commissions appear about 0.8/day (3 of up to 11 templates, 3 offered a day). At the old values 100 merits took about 30 days of daily play.
+- Changes: one-time +20 service merits when ch074 is read (`AU_SERVICE_MERITS`, `realm.serviceRecorded`, applied from auRoyalSync, retroactive and idempotent); commission merits x1.5 (patrol 3, escort 5, omens 6). Threshold stays 100. Target: about 2 weeks of casual daily play.
+- ch079 ("A King in His Own Right") stays locked until ch078 is done AND merits >= 100, with the lock line "Joel's service is still being recorded (n/100)". Saves that already finished 079 are untouched. equalKing milestone now tied to ch079. Because chapters unlock in order, ch080-090 wait behind 079 for anyone who has not read it.

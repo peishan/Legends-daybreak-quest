@@ -17,7 +17,7 @@ const AU_MILESTONES = {
   projects:       { chapter: "ch053" },   // Royal Projects (the bridge)
   petitions:      { chapter: "ch060" },   // Royal Petitions established
   reunion:        { chapter: null },   // planned Arc VII
-  equalKing:      { chapter: null },   // planned Arc VIII
+  equalKing:      { chapter: "ch079" },
   alliances:      { chapter: null },   // planned Arc IX
 };
 function auCaelora() {
@@ -78,11 +78,11 @@ const AU_COMM_TEMPLATES = [
   { id: "aur_salvage",  kingdom: "aurelune", local: true, cat: "supply", minLevel: 1, title: "Gather Materials",
     text: "Builders are asking for Slime Gel.", needs: { "Slime Gel": 8 }, reward: { xp: 25, treasury: 35, stat: { prosperity: 2, trust: 1 } } },
   { id: "aur_patrol",   kingdom: "aurelune", local: true, cat: "security", minLevel: 1, title: "Patrol the Roads",
-    text: "Keep the roads clear: win 5 Skirmishes.", goal: 5, counter: "totalCheckIns", reward: { xp: 40, treasury: 30, stat: { security: 3, trust: 1 }, merits: 2 } },
+    text: "Keep the roads clear: win 5 Skirmishes.", goal: 5, counter: "totalCheckIns", reward: { xp: 40, treasury: 30, stat: { security: 3, trust: 1 }, merits: 3 } },
   { id: "aur_escort",   kingdom: "aurelune", local: true, cat: "expedition", minLevel: 5, title: "Escort the Caravan",
-    text: "Complete an Expedition on a merchant's behalf.", goal: 1, counter: "expeditionsCompleted", reward: { xp: 70, treasury: 60, stat: { prosperity: 2, security: 2, trust: 1 }, merits: 3 } },
+    text: "Complete an Expedition on a merchant's behalf.", goal: 1, counter: "expeditionsCompleted", reward: { xp: 70, treasury: 60, stat: { prosperity: 2, security: 2, trust: 1 }, merits: 5 } },
   { id: "aur_omens",    kingdom: "aurelune", local: true, cat: "emergency", minLevel: 10, title: "Disturbance in the Hills",
-    text: "Something is troubling the hills: defeat a boss.", goal: 1, counter: "bossesDefeated", reward: { xp: 90, materials: { "Ember Shard": 2 }, treasury: 70, stat: { security: 4, trust: 1 }, merits: 4 } },
+    text: "Something is troubling the hills: defeat a boss.", goal: 1, counter: "bossesDefeated", reward: { xp: 90, materials: { "Ember Shard": 2 }, treasury: 70, stat: { security: 4, trust: 1 }, merits: 6 } },
   // ---- scaffolded, not yet supportable by existing systems ----
   { id: "x_research",  kingdom: "sylvarenth", cat: "research",  enabled: false, title: "Research sample", needs: {}, reward: {} },
   { id: "x_diplomacy", kingdom: "valtheris",  cat: "diplomacy", enabled: false, title: "State visit",    needs: {}, reward: {} },
@@ -266,6 +266,7 @@ const auStatsVisible = () => auMilestoneReached("administration");
 const auMeritsVisible = () => !!(state.chapters && state.chapters.done && state.chapters.done.ch054);   // Joel's merits appear once the Northern Road story is read
 /* Hidden for now: Joel's standing toward equal sovereignty. Never shown until the story reveals it. */
 const AU_MERITS_RECOGNITION = 100;
+const AU_SERVICE_MERITS = 20;   // one-time record of Joel\u2019s service when ch074 is read
 const auJoelMeritsReady = () => auRealm().merits >= AU_MERITS_RECOGNITION;
 const auRealmCount = (...cats) => cats.reduce((n, k) => n + (auRealm().done[k] || 0), 0);
 function auRealmAdd(n, text) {

@@ -611,6 +611,7 @@ function auBattleBoxHtml(c) {
 function auChapterIndex(id) { return AU_CHAPTERS.findIndex(c => c.id === id); }
 function auChapterLock(c) {
   if (c.pending && !(c.pages && c.pages.length)) return "Awaiting artwork";
+  if (c.id === "ch079" && !auChapterIsDone("ch079") && auChapterIsDone("ch078") && typeof auJoelMeritsReady === "function" && !auJoelMeritsReady()) return `Joel\u2019s service is still being recorded (${Math.min(auRealm().merits, AU_MERITS_RECOGNITION)}/${AU_MERITS_RECOGNITION})`;
   const r = c.requires; if (!r) return null;
   if (r.level && state.player.level < r.level) return `Reach Level ${r.level}`;
   if (r.chapter && !auChapterState().done[r.chapter]) {
@@ -834,6 +835,7 @@ function auRoyalSync() {
     }
   });
   Object.keys(AU_STORY_FLAGS).forEach(ch => { const f = AU_STORY_FLAGS[ch]; if (done[ch] && !r.flags[f]) { r.flags[f] = done[ch]; changed = true; } });
+  if (done.ch074 && typeof auRealm === "function") { const rl = auRealm(); if (!rl.serviceRecorded) { rl.serviceRecorded = done.ch074; rl.merits += AU_SERVICE_MERITS; changed = true; } }
   if (changed) save();
 }
 const auAppointment = id => AU_APPOINTMENTS.find(a => a.id === id);
