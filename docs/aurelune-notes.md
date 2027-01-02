@@ -237,3 +237,11 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 
 ## Co-op catch-up (v23.10)
 - One-time +5 on the co-op counter (`AU_COOP_CATCHUP`, stored as `counters.coopCatchup`, capped by lifetime skirmishes+expeditions, applied once when the counter is first read). A save at 14/25 goes to 19/25, then continues normally. Deliberately small so it cannot complete a trial on its own.
+
+## Background music (v23.11)
+- Five recorded loops in assets/audio (re-encoded to 96 kbps mp3, about 1 MB each), generated with DaVinci AI (Lyria 3 Pro), instrumental: camp "Duskwood Hearth", kingdom "Crownlit Dawn", reading "Moonlit Pages", battle "Brightsteel Clash", gentle "Hearthlight Embrace". Check the service's licence terms before sharing the game publicly.
+- Mode picked by screen (`auBgmMode` in js/rpg2.js): story battle or any fight/expedition/dungeon = battle; chapter reader = reading, except ch078 and ch090 = gentle; Kingdom hub = kingdom, Family & Correspondence = gentle; everything else = camp. About 1 s crossfade, music off by default, paused when the tab is hidden, starts after the first tap (browser rule).
+- Volume: Settings has Quieter/Louder in 10% steps (`state.settings.musicVolume`, default 60%, output x0.8). The 🎵 button toggles on/off.
+- If a file fails to load the old synth tune is used as a fallback.
+- sw.js: audio files are precached best-effort (install does not fail if one is missing) and served with byte-range (206) support, which Safari needs for cached audio. Verified with a node test of the handler; not verified on a real iPhone.
+- Not built: the sixth track (Choosing fights); loops have a tiny gap at the loop point (mp3 encoder padding).

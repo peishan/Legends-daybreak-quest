@@ -217,7 +217,7 @@ function musicNote(freq, t, dur, type, vol) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(musicGain); o.start(t); o.stop(t + dur + 0.05);
 }
-function musicTick() {
+function synthTick() {
   const ctx = rpgCtx();
   if (!ctx || !musicWanted()) return;
   const want = (ui.encounter || ui.expedition || (ui.dungeon && ui.dungeon.roomState)) ? "battle" : "camp";
@@ -234,13 +234,52 @@ function musicTick() {
     musicNext += stepDur; musicStep++;
   }
 }
+/* ---- recorded background music (assets/audio). The synth above is only a fallback if a file cannot load. ---- */
+const AU_BGM = { camp: "assets/audio/bgm-camp.mp3", kingdom: "assets/audio/bgm-kingdom.mp3", reading: "assets/audio/bgm-reading.mp3", battle: "assets/audio/bgm-battle.mp3", gentle: "assets/audio/bgm-gentle.mp3" };
+let bgmPlayers = [], bgmKey = null, bgmBroken = false;
+function auBgmMode() {
+  if (ui.storyBattle) return "battle";
+  if (ui.encounter || ui.expedition || (ui.dungeon && ui.dungeon.roomState)) return "battle";
+  if (ui.chapters) { const id = ui.chapters.view === "read" ? ui.chapters.id : null; return (id === "ch078" || id === "ch090") ? "gentle" : "reading"; }
+  if (ui.realm) return ui.realmView === "family" ? "gentle" : "kingdom";
+  return "camp";
+}
+const auBgmVolume = () => { const v = state.settings && state.settings.musicVolume; return Math.max(0, Math.min(1, typeof v === "number" ? v : 0.6)); };
+function bgmPauseAll() { bgmPlayers.forEach(p => { try { p.el.pause(); } catch (e) {} }); bgmPlayers = []; bgmKey = null; }
+function bgmTick() {
+  const want = auBgmMode(), target = auBgmVolume() * 0.8;
+  if (want !== bgmKey) {
+    bgmKey = want;
+    const el = new Audio(AU_BGM[want]); el.loop = true; el.volume = 0; el.preload = "auto";
+    const rec = { key: want, el };
+    el.addEventListener("error", () => { if (bgmKey === want) { bgmBroken = true; bgmPauseAll(); musicStep = 0; } });
+    bgmPlayers.push(rec);
+    const pr = el.play(); if (pr && pr.catch) pr.catch(() => {});
+  }
+  bgmPlayers = bgmPlayers.filter(p => {
+    const up = p.key === bgmKey, step = Math.max(0.02, target * 0.2);
+    p.el.volume = Math.max(0, Math.min(1, up ? Math.min(target, p.el.volume + step) : Math.max(0, p.el.volume - step)));
+    if (!up && p.el.volume <= 0) { try { p.el.pause(); } catch (e) {} return false; }
+    if (up && p.el.paused && p.el.readyState > 1) { const pr = p.el.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    return true;
+  });
+}
+function musicTick() {
+  if (!musicWanted()) return;
+  if (bgmBroken) return synthTick();
+  bgmTick();
+}
+function musicVol(d) {
+  const v = Math.max(0, Math.min(1, Math.round((auBgmVolume() + d * 0.1) * 10) / 10));
+  state.settings.musicVolume = v; save(); render();
+}
 function musicStart() {
   const ctx = rpgCtx(); if (!ctx) return;
   if (!musicGain) { musicGain = ctx.createGain(); musicGain.gain.value = 1; musicGain.connect(ctx.destination); }
   musicNext = ctx.currentTime + 0.05; musicMode = null; clearInterval(musicTimer);
   musicTimer = setInterval(musicTick, 180);
 }
-function musicStop() { clearInterval(musicTimer); musicTimer = null; }
+function musicStop() { clearInterval(musicTimer); musicTimer = null; bgmPauseAll(); }
 function toggleMusic() {
   state.settings.music = !state.settings.music;
   save();
@@ -253,8 +292,9 @@ document.addEventListener("click", () => { if (musicWanted() && !musicTimer) mus
 function rpg2SettingsHtml() {
   const on = !!state.settings.music;
   return `<p class="disp" style="font-weight:700;font-size:12.5px;color:${C.mageDeep};margin:0 0 6px">🎵 Music</p>
-    <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">A soft, procedurally generated camp tune that picks up the pace in battle. Off by default; it starts after your first tap.</p>
-    <div style="display:flex;gap:6px;margin-bottom:16px"><button data-act="toggleMusic" class="disp" style="flex:1;padding:9px 4px;border-radius:12px;font-size:12px;font-weight:700;background:${on ? C.sage : C.creamDeep};color:${on ? "white" : C.ink}">${on ? "Music: On" : "Music: Off"}</button></div>`;
+    <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 8px">Background music for the camp, kingdom, chapters and battles. Off by default; it starts after your first tap.</p>
+    <div style="display:flex;gap:6px;margin-bottom:16px"><button data-act="toggleMusic" class="disp" style="flex:1;padding:9px 4px;border-radius:12px;font-size:12px;font-weight:700;background:${on ? C.sage : C.creamDeep};color:${on ? "white" : C.ink}">${on ? "Music: On" : "Music: Off"}</button></div>
+    <div style="display:flex;align-items:center;gap:8px;margin:-8px 0 16px"><span style="font-size:11px;color:${C.inkSoft};flex:1">Volume ${Math.round(auBgmVolume() * 100)}%</span><button data-act="musicVolDown" aria-label="Quieter" class="disp" style="width:38px;padding:8px 0;border-radius:12px;font-weight:700;background:${C.creamDeep};color:${C.ink}">\u2212</button><button data-act="musicVolUp" aria-label="Louder" class="disp" style="width:38px;padding:8px 0;border-radius:12px;font-weight:700;background:${C.creamDeep};color:${C.ink}">+</button></div>`;
 }
 
 /* ---------------- portraits for cards ---------------- */

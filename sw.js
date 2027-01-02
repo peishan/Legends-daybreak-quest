@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v23.10";
+const CACHE="aurelune-journey-v23.11";
 const CORE=[
   "./",
   "./index.html",
@@ -83,20 +83,34 @@ const CORE=[
   "./assets/icons/aurelune-favicon-32.png",
   "./js/journey.js?v=20270101-23.10",
   "./js/rpg.js?v=20270101-22.4",
-  "./js/rpg2.js?v=20261229-20.8",
+  "./js/rpg2.js?v=20270101-23.11",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
   "./js/chapters.js?v=20270101-23.8",
-  "./js/app.js?v=20270101-23.10",
+  "./js/app.js?v=20270101-23.11",
   "./manifest.json"
 ];
 
+const AUDIO=["./assets/audio/bgm-camp.mp3","./assets/audio/bgm-kingdom.mp3","./assets/audio/bgm-reading.mp3","./assets/audio/bgm-battle.mp3","./assets/audio/bgm-gentle.mp3"];
+/* Audio needs byte-range answers (Safari asks for them), so serve cached files as 206 when a Range header is present. */
+async function audioResponse(req) {
+  const cache = await caches.open(CACHE);
+  let res = await cache.match(req.url);
+  if (!res) { const net = await fetch(req.url); if (net.ok && net.status === 200) cache.put(req.url, net.clone()); res = net; }
+  const range = req.headers.get("range");
+  if (!range || res.status !== 200) return res;
+  const buf = await res.clone().arrayBuffer(), m = /bytes=(\d*)-(\d*)/.exec(range);
+  if (!m) return res;
+  const size = buf.byteLength, start = m[1] ? parseInt(m[1], 10) : 0, end = m[2] ? Math.min(parseInt(m[2], 10), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { "Content-Range": `bytes */${size}` } });
+  return new Response(buf.slice(start, end + 1), { status: 206, headers: { "Content-Type": "audio/mpeg", "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": String(end - start + 1), "Accept-Ranges": "bytes" } });
+}
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE)
-      .then(cache => cache.addAll(CORE))
+      .then(cache => cache.addAll(CORE).then(() => Promise.allSettled(AUDIO.map(u => cache.add(u)))))
       .then(() => self.skipWaiting())
   );
 });
@@ -112,6 +126,7 @@ self.addEventListener("activate", event => {
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
+  if (url.origin === self.location.origin && url.pathname.includes("/assets/audio/")) { event.respondWith(audioResponse(event.request)); return; }
   const isAppAsset = url.origin === self.location.origin &&
     (url.pathname.endsWith("/") || url.pathname.endsWith("index.html") || url.pathname.endsWith("app.js") || url.pathname.endsWith("expansion.js") || url.pathname.endsWith("chapters.js") || url.pathname.endsWith("journey.js") || url.pathname.endsWith("commissions.js") || url.pathname.endsWith("worldmap.js") || url.pathname.endsWith("rpg.js") || url.pathname.endsWith("rpg2.js") || url.pathname.endsWith("rpg3.js") || url.pathname.endsWith("rpg4.js") || url.pathname.endsWith("rpg.css") || url.pathname.endsWith("aurelune.css") || url.pathname.endsWith("daybreak.css") || url.pathname.endsWith("adventure.css"));
 
