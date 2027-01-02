@@ -213,3 +213,9 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 - Approver label: San before ch079 (Joel for defence matters); "San and Joel, jointly" for projects/decrees from ch079. No extra clicks.
 - Routine report is read-only and derived (funds, stats, commissions done, petitions answered).
 - Not built: advisor proposals for commissions, alliance content, anything from later arcs.
+
+## Arc 9, chapters 081-090 (v23.6)
+- Story-only chapters (no trials, standard 100 gold / 50 XP one-time reward), assets/comics/arc09. Chain 081 to 090, each requiring the previous.
+- Titles as on the comic pages: Two Crowns, One Kingdom / An Invitation from Valtheris / The Imperial Table / The Wisdom of Liorenne / Opening the Trade Routes / A Request from an Ally / Beyond Their Own Borders / Two Powers in Harmony / The First Accord / Home to You.
+- Not built yet: the alliances milestone and any alliance mechanics (Valtheris and Liorenne partnerships, trade, the ch086 crystal-spring commission). The comics show these as story only. The ch087-088 spring scene has no battle and none was added. Left for a design handoff.
+- Open: chapters 084-089 show Mimi in Liorenne and ch086 names Mimi in the caption "Following Mimi's request", matching the canon (Mimi's kingdom). Ch081-082 call Joy "Ate Joy".

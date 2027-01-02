@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v23.5";
+const CACHE="aurelune-journey-v23.6";
 const CORE=[
   "./",
   "./index.html",
@@ -88,7 +88,7 @@ const CORE=[
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
   "./js/worldmap.js?v=20261226-17.9",
-  "./js/chapters.js?v=20270101-23.2",
+  "./js/chapters.js?v=20270101-23.6",
   "./js/app.js?v=20270101-23.5",
   "./manifest.json"
 ];

@@ -500,7 +500,67 @@ const AU_CHAPTERS = [
     reward: { gold: 100, xp: 50 },
     requires: { chapter: "ch079" },
   },
-  // 081 onward awaiting supplied chapters
+  {
+    id: "ch081", num: 81, title: "Two Crowns, One Kingdom", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch081-two-crowns-one-kingdom.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch080" },
+  },
+  {
+    id: "ch082", num: 82, title: "An Invitation from Valtheris", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch082-an-invitation-from-valtheris.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch081" },
+  },
+  {
+    id: "ch083", num: 83, title: "The Imperial Table", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch083-the-imperial-table.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch082" },
+  },
+  {
+    id: "ch084", num: 84, title: "The Wisdom of Liorenne", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch084-the-wisdom-of-liorenne.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch083" },
+  },
+  {
+    id: "ch085", num: 85, title: "Opening the Trade Routes", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch085-opening-the-trade-routes.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch084" },
+  },
+  {
+    id: "ch086", num: 86, title: "A Request from an Ally", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch086-a-request-from-an-ally.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch085" },
+  },
+  {
+    id: "ch087", num: 87, title: "Beyond Their Own Borders", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch087-beyond-their-own-borders.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch086" },
+  },
+  {
+    id: "ch088", num: 88, title: "Two Powers in Harmony", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch088-two-powers-in-harmony.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch087" },
+  },
+  {
+    id: "ch089", num: 89, title: "The First Accord", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch089-the-first-accord.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch088" },
+  },
+  {
+    id: "ch090", num: 90, title: "Home to You", arc: "Arc 9",
+    pages: ["assets/comics/arc09/aj-ch090-home-to-you.webp"], text: null, trial: null,
+    reward: { gold: 100, xp: 50 },
+    requires: { chapter: "ch089" },
+  },
+  // 091 onward awaiting supplied chapters
 ];
 
 function auChapterState() {
