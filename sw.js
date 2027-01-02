@@ -1,4 +1,4 @@
-const CACHE="aurelune-journey-v23.11";
+const CACHE="aurelune-journey-v23.12";
 const CORE=[
   "./",
   "./index.html",
@@ -83,7 +83,7 @@ const CORE=[
   "./assets/icons/aurelune-favicon-32.png",
   "./js/journey.js?v=20270101-23.10",
   "./js/rpg.js?v=20270101-22.4",
-  "./js/rpg2.js?v=20270101-23.11",
+  "./js/rpg2.js?v=20270101-23.12",
   "./js/rpg3.js?v=20261227-19.5.4.3.2.1.0.9.4",
   "./js/rpg4.js?v=20261025-16.3",
   "./js/expansion.js?v=20261227-18.3.0.0",
@@ -93,7 +93,7 @@ const CORE=[
   "./manifest.json"
 ];
 
-const AUDIO=["./assets/audio/bgm-camp.mp3","./assets/audio/bgm-kingdom.mp3","./assets/audio/bgm-reading.mp3","./assets/audio/bgm-battle.mp3","./assets/audio/bgm-gentle.mp3"];
+const AUDIO=["./assets/audio/bgm-camp.mp3","./assets/audio/bgm-kingdom.mp3","./assets/audio/bgm-reading.mp3","./assets/audio/bgm-battle.mp3","./assets/audio/bgm-battle-dark.mp3","./assets/audio/bgm-gentle.mp3"];
 /* Audio needs byte-range answers (Safari asks for them), so serve cached files as 206 when a Range header is present. */
 async function audioResponse(req) {
   const cache = await caches.open(CACHE);

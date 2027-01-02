@@ -245,3 +245,6 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 - If a file fails to load the old synth tune is used as a fallback.
 - sw.js: audio files are precached best-effort (install does not fail if one is missing) and served with byte-range (206) support, which Safari needs for cached audio. Verified with a node test of the handler; not verified on a real iPhone.
 - Not built: the sixth track (Choosing fights); loops have a tiny gap at the loop point (mp3 encoder padding).
+
+## Darker battle track (v23.12)
+- assets/audio/bgm-battle-dark.mp3 ("Dawn of Valor", DaVinci AI, about 172 s, 96 kbps) plays for the tougher story fights: Mountain Guardian, Shadow Wisps, Bramble Beast (`AU_DARK_BATTLES` in js/rpg2.js). Other story battles and ordinary fights keep "Brightsteel Clash". Added to the SW audio precache.

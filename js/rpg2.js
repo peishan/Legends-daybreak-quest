@@ -235,10 +235,11 @@ function synthTick() {
   }
 }
 /* ---- recorded background music (assets/audio). The synth above is only a fallback if a file cannot load. ---- */
-const AU_BGM = { camp: "assets/audio/bgm-camp.mp3", kingdom: "assets/audio/bgm-kingdom.mp3", reading: "assets/audio/bgm-reading.mp3", battle: "assets/audio/bgm-battle.mp3", gentle: "assets/audio/bgm-gentle.mp3" };
+const AU_BGM = { camp: "assets/audio/bgm-camp.mp3", kingdom: "assets/audio/bgm-kingdom.mp3", reading: "assets/audio/bgm-reading.mp3", battle: "assets/audio/bgm-battle.mp3", battleDark: "assets/audio/bgm-battle-dark.mp3", gentle: "assets/audio/bgm-gentle.mp3" };
+const AU_DARK_BATTLES = ["guardian", "shadowwisps", "bramble"];   // the tougher Choosing fights use the darker track
 let bgmPlayers = [], bgmKey = null, bgmBroken = false;
 function auBgmMode() {
-  if (ui.storyBattle) return "battle";
+  if (ui.storyBattle) return AU_DARK_BATTLES.includes(ui.storyBattle) ? "battleDark" : "battle";
   if (ui.encounter || ui.expedition || (ui.dungeon && ui.dungeon.roomState)) return "battle";
   if (ui.chapters) { const id = ui.chapters.view === "read" ? ui.chapters.id : null; return (id === "ch078" || id === "ch090") ? "gentle" : "reading"; }
   if (ui.realm) return ui.realmView === "family" ? "gentle" : "kingdom";
