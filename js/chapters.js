@@ -630,10 +630,30 @@ function openChapter(id) {
   auChapterState().last = id; save(); render();
   setTimeout(() => { const el = document.getElementById("auReader"); if (el) el.scrollTop = 0; }, 0);
 }
+/* ---------- Chapter 077 gate: Proceed / Decide Later ----------
+   Persisted in state.royal.choices.ch077 ("proceed" | "later"). Chapters already read are grandfathered.
+   Deciding later costs nothing and never expires; it is reopenable from Royal Records. */
+const AU_CHOICE_CH = "ch077";
+function auChoice() { const r = auRoyal(); if (!r.choices || typeof r.choices !== "object") r.choices = {}; return r.choices[AU_CHOICE_CH] || null; }
+function auChoiceGate(c) { return !!c && c.id === AU_CHOICE_CH && !auChapterIsDone(c.id) && auChoice() !== "proceed"; }
+function auChoicePending() { return auChapterIsDone("ch076") && !auChapterIsDone(AU_CHOICE_CH) && auChoice() !== "proceed"; }
+function chooseProceed() { auRoyal(); state.royal.choices = state.royal.choices || {}; state.royal.choices[AU_CHOICE_CH] = "proceed"; save(); render(); setTimeout(() => { const el = document.getElementById("auReader"); if (el) el.scrollTop = 0; }, 0); }
+function chooseLater() { auRoyal(); state.royal.choices = state.royal.choices || {}; state.royal.choices[AU_CHOICE_CH] = "later"; ui.chapters = { view: "list", id: null }; save(); render(); showToast("Decision kept for later. Nothing is lost."); }
+function openPendingChoice() { ui.royalRecords = false; openChapter(AU_CHOICE_CH); }
+function auChoiceHtml(c) {
+  const later = auChoice() === "later";
+  return `<div style="padding:16px;border-radius:16px;background:${C.mageSoft};text-align:center;margin:6px 0 12px">
+    <p style="font-size:26px;margin:0">\uD83D\uDC9C</p>
+    <p class="disp" style="font-weight:700;font-size:14px;margin:6px 0 4px">A decision for both of you</p>
+    <p style="font-size:12px;color:${C.inkSoft};line-height:1.5;margin:0 0 12px">The next pages follow the choice San and Joel make together. Proceed when you are both ready, or leave it for now. Deciding later costs nothing, has no deadline, and the rest of the kingdom carries on meanwhile.${later ? " You chose to wait last time." : ""}</p>
+    <button data-act="chooseProceed" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin-bottom:8px">Proceed</button>
+    <button data-act="chooseLater" class="disp" style="width:100%;padding:11px;border-radius:9999px;font-size:12.5px;font-weight:700;background:${C.creamDeep};color:${C.ink}">Decide later</button>
+  </div>`;
+}
 function chaptersBack() { ui.chapters = { view: "list", id: null }; render(); }
 function completeChapter(id) {
   const cs = auChapterState(), c = AU_CHAPTERS[auChapterIndex(id)];
-  if (!c || cs.done[id] || auChapterLock(c)) return;
+  if (!c || cs.done[id] || auChapterLock(c) || auChoiceGate(c)) return;
   if (c.trial && !auTrialDone(c.trial)) { const t = AU_TRIALS[c.trial]; showToast(`Trial first: ${t.text}`); return; }
   cs.done[id] = Date.now();
   let msg = `${auChNum(c)} complete!`;
@@ -697,13 +717,13 @@ function renderChaptersModal() {
       <button data-act="closeChapters"><span style="color:${C.inkSoft}">✖</span></button></div>
     <p style="font-size:10.5px;font-weight:700;color:${C.inkSoft};margin:0">${c.arc} · ${auChNum(c)}</p>
     <p class="disp" style="font-weight:700;font-size:17px;margin:0 0 10px">${c.title}</p>
-    <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 6px">Tap a page to zoom.</p>
+    ${auChoiceGate(c) ? auChoiceHtml(c) : `    <p style="font-size:10.5px;color:${C.inkSoft};margin:0 0 6px">Tap a page to zoom.</p>
     ${c.pages.map((p, n) => `<img src="${p}" data-act="zoomComic" data-arg="${p}" loading="lazy" alt="${c.title}, page ${n + 1}" style="width:100%;height:auto;display:block;border-radius:12px;margin-bottom:8px;cursor:zoom-in" />`).join("")}
     ${c.text ? `<p style="font-size:12.5px;line-height:1.55;margin:10px 0">${c.text}</p>` : ""}
     ${auBattleBoxHtml(c)}${c.trial ? auTrialBoxHtml(c.trial, isDone) : ""}
     ${isDone
       ? `<p style="text-align:center;font-size:11.5px;color:${C.inkSoft};margin:10px 0">✅ Chapter complete</p>`
-      : `<button data-act="completeChapter" ${c.trial && !auTrialDone(c.trial) ? "disabled" : ""} data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}
+      : `<button data-act="completeChapter" ${c.trial && !auTrialDone(c.trial) ? "disabled" : ""} data-arg="${c.id}" class="disp" style="width:100%;padding:12px;border-radius:9999px;font-size:13px;font-weight:700;background:${C.mageDeep};color:white;margin:10px 0">Finish chapter${c.reward ? ` · +${c.reward.gold || 0}g +${c.reward.xp || 0} XP` : ""}</button>`}`}
     <div style="display:flex;gap:8px">${nav(prev, prev && prev.title, t => `◀ ${t}`)}${nav(next, next && next.title, t => `${t} ▶`)}</div>
   </div>`);
 }
@@ -734,6 +754,7 @@ function auObjectiveHtml() {
   if (!c) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>You\u2019ve read every chapter so far. New chapters will appear here.`, "openChapters");
   const lock = auChapterLock(c);
   if (lock) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>${auChNum(c)} \u2014 ${lock}.`, "openChapters");
+  if (auChoiceGate(c)) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>${auChNum(c)}, \u201c${c.title}\u201d, awaits your decision. Open it when you are ready.`, "openChapters");
   const t = c.trial ? AU_TRIALS[c.trial] : null;
   if (!t || auTrialDone(c.trial)) return box(`<b class="disp" style="font-size:12.5px">\u2728 Current objective</b><br>${auChNum(c)}, \u201c${c.title}\u201d, is ready. Read it to claim <b>${c.reward.gold}g + ${c.reward.xp} XP</b>. <span style="color:${C.mageDeep};font-weight:700">Open \u25B6</span>`, "openChapters");
   const [cur, goal] = auTrialProgress(c.trial), where = auTrialWhere(t.text);
@@ -856,6 +877,7 @@ function renderRoyalModal() {
       <b class="disp" style="font-size:12.5px">${ap.icon} ${ap.name} \u2014 ${ap.title}</b>
       <div style="font-size:10.5px;color:${C.inkSoft}">${auChNum(AU_CHAPTERS[auChapterIndex(ap.chapter)])} \u00B7 ${new Date(x.ts).toLocaleDateString()}${old ? " \u00B7 superseded" : ""}</div></div>`;
   }).join("");
-  return shell(`<p class="disp" style="font-weight:700;font-size:15px;margin:0 0 12px">\uD83D\uDC51 Royal Records</p>${rows}
+  const pend = auChoicePending() ? `<div style="text-align:left;padding:10px 12px;border-radius:12px;background:${C.mageSoft};margin-bottom:8px"><b class="disp" style="font-size:12.5px">\uD83D\uDC9C A decision is waiting</b><div style="font-size:10.5px;color:${C.inkSoft};margin:2px 0 6px">${auChNum(AU_CHAPTERS[auChapterIndex(AU_CHOICE_CH)])} \u00B7 no deadline</div><button data-act="openPendingChoice" class="disp" style="width:100%;padding:8px;border-radius:10px;font-size:11.5px;font-weight:700;background:${C.mageDeep};color:white">Open it</button></div>` : "";
+  return shell(`<p class="disp" style="font-weight:700;font-size:15px;margin:0 0 12px">\uD83D\uDC51 Royal Records</p>${pend}${rows}
     <button data-act="closeRoyalRecords" class="disp" style="width:100%;padding:11px;border-radius:14px;font-weight:700;font-size:12.5px;background:${C.creamDeep};color:${C.ink};margin-top:4px">Close</button>`);
 }

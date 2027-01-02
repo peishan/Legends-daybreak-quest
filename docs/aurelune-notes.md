@@ -219,3 +219,9 @@ Nine generated assets replace the placeholders (same filenames). All battle-prot
 - Titles as on the comic pages: Two Crowns, One Kingdom / An Invitation from Valtheris / The Imperial Table / The Wisdom of Liorenne / Opening the Trade Routes / A Request from an Ally / Beyond Their Own Borders / Two Powers in Harmony / The First Accord / Home to You.
 - Not built yet: the alliances milestone and any alliance mechanics (Valtheris and Liorenne partnerships, trade, the ch086 crystal-spring commission). The comics show these as story only. The ch087-088 spring scene has no battle and none was added. Left for a design handoff.
 - Open: chapters 084-089 show Mimi in Liorenne and ch086 names Mimi in the caption "Following Mimi's request", matching the canon (Mimi's kingdom). Ch081-082 call Joy "Ate Joy".
+
+## Chapter 077 Proceed / Decide Later (v23.7)
+- Opening ch077 before the choice shows a gate instead of the comic and the Finish button: "Proceed" or "Decide later". Neutral wording, no new story. Choice persisted in `state.royal.choices.ch077` ("proceed" | "later").
+- Decide later: nothing is lost, no timer, no fine. The Royal Records window shows "A decision is waiting" with an Open button while it is pending; the camp objective also says it awaits a decision. Commissions, advisor inbox, family mail and projects are unaffected. Proceed (even after a reload) shows the comic normally; claiming works once.
+- Saves that already finished ch077 are grandfathered (no gate). ch078 already needs ch077 done, and ch058 (vowsDissolved) is earlier in the same chain, so the wedding cannot be reached without it. An explicit 058-flag gate on 078 was not added (redundant with the chain).
+- Not built: 079 King requires the 100-merit threshold; equalKing milestone.
