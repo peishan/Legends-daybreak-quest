@@ -94,7 +94,7 @@ const AU_TRIALS = {
   t11: { apt: "magic",    name: "Focus & Gear",      text: "Equip a crafted item and win a Skirmish", goal: 2,
          calc: () => Math.min(1, (auChoosing().counters.training || 0) + (state.totalCheckIns || 0)) + Math.min(1, auEquippedCount()) },
   t12: { apt: "coop",     name: "Out the Gates",     text: "Complete an Expedition and win a fight with 2+ companions", goal: 2,
-         calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, auChoosing().counters.coop || 0) },
+         calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, Math.max(0, (auChoosing().counters.coop || 0) - (auChoosing().counters.coopExp || 0))) },
   t13: { apt: "lead",     name: "Return and Claim",  text: "Complete an Expedition and open a Daily Journey Chest", goal: 2,
          calc: () => Math.min(1, state.expeditionsCompleted || 0) + Math.min(1, (typeof treasureEnsure === "function" ? treasureEnsure().total : 0) || 0) },
   t14: { apt: "resource", name: "Supplies for All",  text: "Craft 5 items at the Forge",           goal: 5,  calc: () => state.craftCount || 0 },

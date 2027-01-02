@@ -3690,6 +3690,7 @@ function claimExpedition() {
   Object.entries(exp.drops).forEach(([m,q]) => { state.materials[m] = (state.materials[m]||0) + q; state.dailyLog.materialsGathered += q; });
   gainReputation(5);
   state.expeditionsCompleted = (state.expeditionsCompleted||0) + 1;
+  if ((state.activeParty || []).length >= 2) { auNote("coop"); auNote("coopExp"); }
   const leveledUp = grantReward(exp.cumGold, exp.cumXp);
   ui.expedition = null;
   save(); render();
@@ -3719,6 +3720,7 @@ function fightSkirmish() {
   if (dropMat) { state.materials[dropMat] = (state.materials[dropMat]||0) + 1; state.dailyLog.materialsGathered += 1; }
   const leveledUp = grantReward(gold, xp);
   state.skirmishCount = (state.skirmishCount||0) + 1;
+  if ((state.activeParty || []).length >= 2) auNote("coop");
   state.dailyLog.skirmishToday = (state.dailyLog.skirmishToday||0) + 1;
   trackKill(enc.name);
   ui.skirmish = null;
